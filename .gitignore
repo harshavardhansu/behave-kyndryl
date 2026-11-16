@@ -46,3 +46,6 @@ demo-video/
 
 # Local project list (may name private repositories)
 projects.local.json
+
+# Rendered demo videos
+video-output/
