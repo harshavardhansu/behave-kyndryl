@@ -582,7 +582,14 @@ def s1(t, c):
                 ch = chip(label, (VIOLET, AMBER, GREEN)[i], 26, 60, 22, 10, "Semibold")
                 put(frame, ch, W / 2 + (i - 1) * 420, 935 + 12 * (1 - q), net * q, "mt")
     logo(frame, t, c3 - 0.05, 450, "Agentic incident resolution, built on Microsoft Azure")
+    team(frame, t, c3 + 1.3, 680)
     return frame
+
+
+def team(frame, t, start, y, size=34):
+    """Team HacKyn: 'Hac' in white, 'Kyn' in the Kyndryl red."""
+    p = ease(prog(t, start, 0.6))
+    put(frame, text((("TEAM  ", MUTED), ("Hac", WHITE), ("Kyn", ORANGE)), size, "Bold", track=3), W / 2, y + 12 * (1 - p), p, "mt")
 
 
 RECOVERY_SECONDS = 80.2   # INC-7E3546E3: detected 14:57:17.2, measured recovery 14:58:37.4
@@ -916,6 +923,7 @@ def s9(t, c):
             put(frame, w, x, 610 - 6 * (1 - on), on)
             Ink(frame).rounded_rectangle([x + 4, 690, x + 4 + (w.width - 16) * on, 696], 3, fill=cols[i] + (255,))
         x += w.width - 8 + gap
+    team(frame, t, c[9] + 0.5, 790, 40)
     p = ease(prog(t, c[9] + 0.8, 0.6))
     put(frame, text((("Recorded on the working system  ·  synthetic and authorized data only", MUTED),), 26, "Medium"), W / 2, 930, p, "mt")
     return frame
