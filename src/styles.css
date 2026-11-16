@@ -1928,7 +1928,7 @@ button.metric:hover {
 }
 
 .notice p {
-    color: #777a80;
+    color: #4f5258;   /* 7:1 on the notice backgrounds (was #777a80, below 4.5:1 on the red notice) */
     font-size: 11px;
     line-height: 1.7;
     margin-top: 4px;
@@ -7480,3 +7480,127 @@ button.metric:hover {
 .dependency-table th { text-align: left; font-weight: 700; padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--muted); }
 .dependency-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); word-break: break-word; }
 .service-basis { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+/* Shown for a moment while a page loads its code */
+.page-loading { padding: 32px 24px; color: var(--muted, #6b7280); font-size: 14px; }
+
+
+/* Loading screen: shimmering wordmark and an orbit loader (the Orchestrator with agents circling it) */
+/* One light band sweeps across the whole wordmark; each word keeps its own colour */
+.loading-shimmer .brand-mark { position: relative; display: inline-block; }
+.loading-shimmer .brand-mark::after {
+    content: "Behave Kyndryl";
+    content: "Behave Kyndryl" / "";
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.9) 50%, transparent 58%) no-repeat;
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: brand-shimmer 2.4s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes brand-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -50% 0; }
+}
+
+.orbit-loader {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    display: block;
+}
+.orbit-core {
+    position: absolute;
+    inset: 38px;
+    border-radius: 50%;
+    background: var(--kyndryl-red, #ff462d);
+    box-shadow: 0 0 0 6px rgba(255, 70, 45, 0.12), 0 0 18px rgba(255, 70, 45, 0.45);
+    animation: orbit-pulse 1.8s ease-in-out infinite;
+}
+.orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(111, 127, 134, 0.45);
+    animation: orbit-spin linear infinite;
+}
+.orbit-ring i {
+    position: absolute;
+    top: -4px;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6f7f86;
+}
+.orbit-ring-1 { inset: 26px; animation-duration: 2.2s; }
+.orbit-ring-1 i { background: var(--kyndryl-red, #ff462d); width: 6px; height: 6px; top: -3px; left: calc(50% - 3px); }
+.orbit-ring-2 { inset: 13px; animation-duration: 3.6s; animation-direction: reverse; }
+.orbit-ring-2 i:nth-child(2) { top: auto; bottom: -4px; }
+.orbit-ring-3 { inset: 0; animation-duration: 5.4s; }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-pulse { 50% { transform: scale(0.82); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit-core,
+    .orbit-ring { animation: none; }
+    .loading-shimmer .brand-mark::after { display: none; }
+}
+
+
+/* Back link, ID and badges sit inside the banner on detail pages, so the banner stays flush at the top */
+.page-header-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.page-header-top .back-link {
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12px;
+}
+.page-header-top .back-link:hover { color: #ffffff; }
+.page-header-top .detail-title-meta { margin-bottom: 0; }
+.page-header-top .detail-title-meta > .mono { color: rgba(255, 255, 255, 0.82); font-size: 12px; }
+
+
+/* Environment picker in the header */
+.header-environment {
+    border: 1px solid #dcdee1;
+    gap: 8px;
+    padding: 0 10px 0 11px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.header-environment:hover { border-color: #b9bcc1; }
+.header-environment[data-state='open'] { border-color: #29707a; box-shadow: 0 0 0 3px rgba(41, 112, 122, 0.12); }
+.header-environment > svg { color: #6b6e74; transition: transform 0.15s; }
+.header-environment[data-state='open'] > svg { transform: rotate(180deg); }
+/* One red dot only: on the button and on the selected item; the others keep the space so names line up */
+.header-environment > .environment-dot,
+.environment-menu [data-state='checked'] > .environment-dot { background: var(--kyndryl-red, #ff462d); }
+.environment-menu [data-state='unchecked'] > .environment-dot { visibility: hidden; }
+.environment-menu { min-width: 236px; }
+.environment-menu [role='menuitemradio'] {
+    outline: none;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+.environment-menu [role='menuitemradio'][data-highlighted] { background: #f3f5f6; }
+.environment-menu [role='menuitemradio'][data-state='checked'] { background: #eaf3f4; }
+.environment-menu .environment-dot { width: 8px; height: 8px; }
+.environment-option { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.environment-option strong { font-size: 13px; font-weight: 600; color: var(--text); }
+.environment-option small { font-size: 11px; color: #6b6e74; }
+.environment-check { display: flex; color: #29707a; }

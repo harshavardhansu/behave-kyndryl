@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1098" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5341d"/></marker></defs>
+<rect x="20" y="6" width="320" height="1082" rx="4" fill="#fff" stroke="#d0d0d0" stroke-width="1"/>
+<text x="180.0" y="36" font-size="14" font-weight="700" fill="#e5341d" text-anchor="middle">People decide</text>
+<rect x="340" y="6" width="320" height="1082" rx="4" fill="#fafafa" stroke="#d0d0d0" stroke-width="1"/>
+<text x="500.0" y="36" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">AI agents reason (read-only)</text>
+<rect x="660" y="6" width="320" height="1082" rx="4" fill="#fff" stroke="#d0d0d0" stroke-width="1"/>
+<text x="820.0" y="36" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">Gateway and systems act</text>
+<rect x="30" y="74" width="300" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="44" y="98.21" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">1  Report the incident</text>
+<text x="44" y="115.57" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Logs, a file, a project ZIP or a GitHub repo</text>
+<rect x="350" y="152" width="300" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="364" y="176.21" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">2  Error intelligence</text>
+<text x="364" y="193.57" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Repeated errors grouped, linked to code lines</text>
+<path d="M330,102.0 L500.0,102.0 L500.0,152" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="350" y="230" width="300" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="364" y="254.21" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">3  Orchestrator picks the team</text>
+<text x="364" y="271.57" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Only the specialists needed, each choice explained</text>
+<path d="M500.0,208 L500.0,230" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="30" y="308" width="300" height="56" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="44" y="332.21000000000004" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">Gate 1 · Approve the team</text>
+<text x="44" y="349.57000000000005" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Add or remove specialists before work starts</text>
+<path d="M350,258.0 L180.0,258.0 L180.0,308" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="350" y="386" width="300" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="364" y="410.21000000000004" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">4  Investigate in parallel</text>
+<text x="364" y="427.57000000000005" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">13 read-only tools; every call is recorded</text>
+<path d="M330,336.0 L500.0,336.0 L500.0,386" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="350" y="464" width="300" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="364" y="488.21000000000004" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">5  Name the root cause</text>
+<text x="364" y="505.57000000000005" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Evidence IDs + confidence. Below 0.6 it stops.</text>
+<path d="M500.0,442 L500.0,464" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="30" y="542" width="300" height="56" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="44" y="566.2099999999999" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">Gate 2 · Approve the root cause</text>
+<text x="44" y="583.5699999999999" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Or reject it with a reason and iterate</text>
+<path d="M350,492.0 L180.0,492.0 L180.0,542" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="350" y="620" width="300" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="364" y="644.2099999999999" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">6  Write the exact fix</text>
+<text x="364" y="661.5699999999999" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Edits must match the real file exactly once</text>
+<path d="M330,570.0 L500.0,570.0 L500.0,620" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="30" y="698" width="300" height="56" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="44" y="722.2099999999999" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">Gate 3 · A different person approves</text>
+<text x="44" y="739.5699999999999" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">The mission starter is blocked from approving</text>
+<path d="M350,648.0 L180.0,648.0 L180.0,698" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="670" y="776" width="300" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="684" y="800.2099999999999" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">7  Tool Gateway re-checks</text>
+<text x="684" y="817.5699999999999" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Stored approval, approver, SHA-256 of the change</text>
+<path d="M330,726.0 L820.0,726.0 L820.0,776" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="670" y="854" width="300" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="684" y="878.2099999999999" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">8  Change runs once, then is measured</text>
+<text x="684" y="895.5699999999999" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Pull request, or sandbox change + load test</text>
+<path d="M820.0,832 L820.0,854" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="30" y="932" width="300" height="56" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="44" y="956.2099999999999" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">Gate 4 · Decide the outcome</text>
+<text x="44" y="973.5699999999999" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Resolve (only if measured), hand over or iterate</text>
+<path d="M670,882.0 L180.0,882.0 L180.0,932" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="670" y="1010" width="300" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="684" y="1034.21" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">9  Report and memory</text>
+<text x="684" y="1051.57" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">PDF report; resolution indexed in Azure AI Search</text>
+<path d="M330,960.0 L820.0,960.0 L820.0,1010" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M30,960.0 L14,960.0 L14,244.0 L350,244.0" fill="none" stroke="#e5341d" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahr)"/>
+<text x="40" y="238.0" font-size="10.5" font-weight="600" fill="#e5341d" text-anchor="start">iterate with what was learned</text>
+</svg>

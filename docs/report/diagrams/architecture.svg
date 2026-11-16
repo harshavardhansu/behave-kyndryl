@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1160" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5341d"/></marker></defs>
+<rect x="300" y="10" width="400" height="66" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="500.0" y="39.150000000000006" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">People, in eight roles</text>
+<text x="500.0" y="56.97500000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="middle">Incident manager · change approver · engineer · knowledge owner</text>
+<path d="M500,76 L500,112" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<circle cx="530" cy="94" r="10" fill="#111111"/>
+<text x="530" y="98" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="40" y="112" width="920" height="50" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="54" y="133.2" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Microsoft Entra ID  ·  Easy Auth</text>
+<text x="54" y="150.25" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">Sign-in before any page or API is reached. Only the health check is open.</text>
+<path d="M330,162 L330,196" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<circle cx="360" cy="179" r="10" fill="#111111"/>
+<text x="360" y="183" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="40" y="196" width="620" height="586" rx="3" fill="#fafafa" stroke="#111111" stroke-width="1.8"/>
+<text x="60" y="224" font-size="13" font-weight="700" fill="#111111" text-anchor="start">Azure Container Apps  ·  one container, one revision at a time</text>
+<rect x="64" y="240" width="572" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="78" y="264.15" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Web app</text>
+<text x="78" y="281.97499999999997" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">React 19 · TypeScript · Vite · War Room, gates, reports</text>
+<path d="M350,296 L350,316" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="64" y="316" width="572" height="56" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="78" y="340.15" font-size="14" font-weight="600" fill="#111111" text-anchor="start">REST API  /api/v1</text>
+<text x="78" y="357.97499999999997" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">FastAPI · strict schemas · role permissions · CSRF · idempotency keys</text>
+<path d="M350,372 L350,392" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="64" y="392" width="572" height="66" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="78" y="421.15" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Mission engine</text>
+<text x="78" y="438.97499999999997" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Runs the Orchestrator&#x27;s plan · executes the agents&#x27; tool calls · pauses at every human gate</text>
+<path d="M200,458 L200,478" fill="none" stroke="#e5341d" stroke-width="1.8" marker-end="url(#ahr)"/>
+<path d="M500,458 L500,478" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="64" y="478" width="276" height="96" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="78" y="506.05" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Tool Gateway</text>
+<text x="78" y="523.875" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">The only way out for a change</text>
+<text x="78" y="539.975" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Re-checks approval + SHA-256</text>
+<text x="78" y="556.075" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Runs each approved action once</text>
+<rect x="360" y="478" width="276" height="96" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="374" y="506.05" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Error intelligence</text>
+<text x="374" y="523.875" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Fingerprints repeated errors</text>
+<text x="374" y="539.975" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Links stack frames to the</text>
+<text x="374" y="556.075" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">exact line in the code</text>
+<rect x="64" y="594" width="276" height="96" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="78" y="622.0500000000001" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Read-only connectors</text>
+<text x="78" y="639.8750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">GitHub snapshots, uploads, ZIPs</text>
+<text x="78" y="655.9750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">inspected in memory</text>
+<text x="78" y="672.0750000000002" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Uploaded code is never run</text>
+<rect x="360" y="594" width="276" height="96" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="374" y="622.0500000000001" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Knowledge search</text>
+<text x="374" y="639.8750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Approved resolutions, matched</text>
+<text x="374" y="655.9750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">by error fingerprint; local</text>
+<text x="374" y="672.0750000000002" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">fallback, clearly labelled</text>
+<rect x="360" y="704" width="276" height="64" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="374" y="732.1999999999999" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Store + audit trail</text>
+<text x="374" y="749.2499999999999" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">Append-only record of every decision</text>
+<rect x="690" y="196" width="270" height="300" rx="3" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="706" y="224" font-size="13" font-weight="700" fill="#111111" text-anchor="start">Azure AI Foundry</text>
+<text x="706" y="241" font-size="13" font-weight="700" fill="#111111" text-anchor="start">Agent Service</text>
+<text x="706" y="268.0" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Orchestrator + 13 specialists,</text>
+<text x="706" y="284.5" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">each a versioned Foundry agent</text>
+<text x="706" y="301.0" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Models: advanced reasoning (6 agents)</text>
+<text x="706" y="317.5" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">and fast (8), Azure OpenAI</text>
+<text x="706" y="334.0" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Agents may only ask for</text>
+<text x="706" y="350.5" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">read tools on their own list.</text>
+<text x="706" y="367.0" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">They have no write tools at all.</text>
+<rect x="706" y="406" width="238" height="74" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="720" y="431.35" font-size="12.5" font-weight="600" fill="#111111" text-anchor="start">Every answer checked</text>
+<text x="720" y="448.40000000000003" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">JSON schema · evidence IDs</text>
+<text x="720" y="463.8" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">confidence score · one retry</text>
+<path d="M636,425 L690,425" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<circle cx="663" cy="410" r="10" fill="#111111"/>
+<text x="663" y="414" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="690" y="594" width="270" height="96" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="704" y="622.0500000000001" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Azure AI Search</text>
+<text x="704" y="639.8750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Organizational memory:</text>
+<text x="704" y="655.9750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">resolutions a second person</text>
+<text x="704" y="672.0750000000002" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">approved, searchable</text>
+<path d="M636,642 L690,642" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<circle cx="663" cy="627" r="10" fill="#111111"/>
+<text x="663" y="631" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="690" y="704" width="270" height="64" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="704" y="732.1999999999999" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Azure Files</text>
+<text x="704" y="749.2499999999999" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">Database and backups, durable</text>
+<path d="M636,736 L690,736" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<circle cx="663" cy="721" r="10" fill="#111111"/>
+<text x="663" y="725" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="350" y="818" font-size="12" font-weight="600" fill="#111111" text-anchor="start">Platform services, reached with a managed identity: no keys in code</text>
+<rect x="250" y="832" width="170" height="74" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="264" y="857.35" font-size="12.5" font-weight="600" fill="#111111" text-anchor="start">Managed identity</text>
+<text x="264" y="874.4" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">Keyless access to</text>
+<text x="264" y="889.8" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">every Azure service</text>
+<rect x="430" y="832" width="170" height="74" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="444" y="857.35" font-size="12.5" font-weight="600" fill="#111111" text-anchor="start">Key Vault</text>
+<text x="444" y="874.4" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">Sign-in secret and</text>
+<text x="444" y="889.8" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">tracing connection</text>
+<rect x="610" y="832" width="170" height="74" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="624" y="857.35" font-size="12.5" font-weight="600" fill="#111111" text-anchor="start">Application Insights</text>
+<text x="624" y="874.4" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">OpenTelemetry traces:</text>
+<text x="624" y="889.8" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">agents, tools, gateway</text>
+<rect x="790" y="832" width="170" height="74" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="804" y="857.35" font-size="12.5" font-weight="600" fill="#111111" text-anchor="start">Container Registry</text>
+<text x="804" y="874.4" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">Images built by CI,</text>
+<text x="804" y="889.8" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">pulled with the identity</text>
+<path d="M335,782 L335,832" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="40" y="932" font-size="12" font-weight="600" fill="#111111" text-anchor="start">Outside Azure</text>
+<rect x="40" y="946" width="290" height="96" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="54" y="974.0500000000001" font-size="14" font-weight="600" fill="#111111" text-anchor="start">GitHub repositories</text>
+<text x="54" y="991.8750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Read as cached snapshots</text>
+<text x="54" y="1007.9750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Fixes arrive as a pull request</text>
+<text x="54" y="1024.075" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">on a new branch, never merged</text>
+<rect x="355" y="946" width="290" height="96" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="369" y="974.0500000000001" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Payment API sandbox</text>
+<text x="369" y="991.8750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Approved configuration applied,</text>
+<text x="369" y="1007.9750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">then 50 concurrent requests</text>
+<text x="369" y="1024.075" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">re-measure the failure rate</text>
+<rect x="670" y="946" width="290" height="96" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="684" y="974.0500000000001" font-size="14" font-weight="600" fill="#111111" text-anchor="start">GitHub Actions</text>
+<text x="684" y="991.8750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Tests every push; on main builds</text>
+<text x="684" y="1007.9750000000001" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">the image and rolls out a new</text>
+<text x="684" y="1024.075" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">revision (OIDC, no stored password)</text>
+<path d="M64,526 L24,526 L24,1070 L185,1070 L185,1042" fill="none" stroke="#e5341d" stroke-width="1.8" marker-end="url(#ahr)"/>
+<text x="30" y="1088" font-size="10.5" font-weight="500" fill="#e5341d" text-anchor="start">pull request</text>
+<path d="M24,1070 L500,1070 L500,1042" fill="none" stroke="#e5341d" stroke-width="1.8" marker-end="url(#ahr)"/>
+<text x="420" y="1088" font-size="10.5" font-weight="500" fill="#e5341d" text-anchor="start">sandbox change</text>
+<circle cx="24" cy="800" r="10" fill="#e5341d"/>
+<text x="24" y="804" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<path d="M150,690 L150,946" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="158" y="930" font-size="10.5" font-weight="500" fill="#4a4a4a" text-anchor="start">read</text>
+<path d="M875,946 L875,906" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="883" y="930" font-size="10.5" font-weight="500" fill="#4a4a4a" text-anchor="start">image</text>
+<line x1="40" y1="1132" x2="80" y2="1132" stroke="#111111" stroke-width="1.4"/>
+<text x="88" y="1136" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">data and reads</text>
+<line x1="220" y1="1132" x2="260" y2="1132" stroke="#e5341d" stroke-width="1.8"/>
+<text x="268" y="1136" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">governed change: only after human approval, only through the Tool Gateway</text>
+<line x1="760" y1="1132" x2="800" y2="1132" stroke="#111111" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="808" y="1136" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">managed identity</text>
+</svg>

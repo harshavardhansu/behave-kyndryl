@@ -1,0 +1,106 @@
+{
+  "logs": {
+    "kicker": "Backup video 1 of 5 · Input: error log",
+    "title": "From an error log to a diagnosis",
+    "lines": [
+      "Input: an application log with stack traces",
+      "Outcome: root cause, a reviewed change plan, and what is still needed"
+    ],
+    "closing_title": "Error log in, approved diagnosis and change plan out",
+    "closing_lines": [
+      "Errors grouped and the failing line found in the stack trace: ShippingCalculator, line 41",
+      "Root cause approved, change plan approved by a second person",
+      "Add the code, and the same mission returns an exact diff"
+    ],
+    "title_voice": "Behave Kyndryl, backup video one. Here the only input is an error log. Let's see what the platform can do with it.",
+    "closing_voice": "From one error log: the errors grouped, the root cause located, and a change plan approved by two different people. Add the code, and the same mission returns an exact fix.",
+    "steps": {
+      "intro": "We start in the live workspace, signed in as the Incident Manager.",
+      "create": "Some customers get an error page when they place an order. We create an incident, choose Error logs as the input, and attach the order service log. The platform previews the file and hides any secrets before storing it.",
+      "errors": "On the Errors page, the stack traces from the log are grouped by fingerprint. This NullPointerException happened four times. Because no source code was given, the platform says plainly that it cannot point to the exact line in the code yet.",
+      "warroom": "Now the AI War Room, with the new incident selected.",
+      "mission": "We start an agent mission. The Orchestrator reads the ticket and the log, and decides which specialists this incident needs.",
+      "team": "It proposes five specialists and explains why each one was chosen, and why the other eight were left out. A person approves the team.",
+      "agents": "The agents investigate with read-only tools. Every tool call and finding appears in the activity feed.",
+      "resume": "The specialists work through the evidence, each with its own read-only tools.",
+      "rootcause": "The root cause agent reports: the customer's shipping address is missing, and ShippingCalculator dereferences it at line 41. The finding cites the log as evidence, with a confidence score. A person approves the root cause.",
+      "fix": "The remediation agent proposes the change, with a rollback plan and how to verify it. It also says what it cannot do: with no repository connected, it will not invent an exact diff.",
+      "separation": "The person who started this mission cannot approve the fix. That is separation of duties. We switch to the Change Approver.",
+      "approve": "Sam Rivera, the Change Approver, approves the fix.",
+      "report": "Every incident ends with a report: the input, the evidence, the agents' findings and every approval."
+    },
+    "report_pages": [
+      1,
+      2
+    ]
+  },
+  "github": {
+    "kicker": "Backup video 4 of 5 · Input: GitHub repository",
+    "title": "From a GitHub repository to a reviewed code fix",
+    "lines": [
+      "Input: a connected GitHub repository and an access log",
+      "Outcome: root cause in the real code and an exact, checked diff"
+    ],
+    "closing_title": "Repository in, checked code fix out",
+    "closing_lines": [
+      "Root cause found in the real code: a duplicate register() in views.py",
+      "An exact diff, checked against the current files",
+      "Approved by a second person and handed to the owning team"
+    ],
+    "title_voice": "Behave Kyndryl, backup video four. This time the platform reads a real GitHub repository, read-only.",
+    "closing_voice": "From a GitHub repository: the cause found in the real code, an exact diff checked against the current files, and two people's approval. Ready for the owning team to apply.",
+    "steps": {
+      "intro": "We start as the Incident Manager in the live workspace.",
+      "create": "New users of the employee portal land on the login page after signing up, and their profile details are lost. We create an incident, choose GitHub repository as the input, and pick the connected Employee Management Application. The repository is read-only: nothing is ever pushed to it. We also attach the web server's access log.",
+      "resume": "The incident is created, with the repository attached.",
+      "warroom": "In the AI War Room, the incident is selected.",
+      "mission": "We start an agent mission. The Orchestrator reads the ticket and decides which specialists it needs.",
+      "team": "It proposes a team, with a reason for each specialist chosen and each one left out. A person approves the team.",
+      "agents": "The agents read the repository with read-only tools: they list the files, open the views, and follow the sign-up flow.",
+      "rootcause": "The root cause, with confidence 0.9: views.py defines register twice. The later definition overrides the first. It uses the plain sign-up form, saves only the standard fields, and redirects to the login page. A person approves the root cause.",
+      "fix": "The remediation agent returns an exact change to employees slash views.py: delete the duplicate register function, so the original one, which saves the custom form and signs the user in, is used again. The diff is checked against the current files in the repository.",
+      "separation": "The person who started the mission cannot approve the fix. We switch to the Change Approver.",
+      "approve": "Sam Rivera approves the fix. The repository is not set up for pull requests, so the approved diff is handed to the owning team.",
+      "report": "The incident report records the input, the evidence, the exact change and every approval."
+    },
+    "report_pages": [
+      1,
+      2
+    ]
+  },
+  "zip": {
+    "kicker": "Backup video 3 of 5 · Input: project ZIP",
+    "title": "From a project ZIP to an exact code fix",
+    "lines": [
+      "Input: the whole project as a ZIP, plus the crash log",
+      "Outcome: root cause in the code and a checked, approved diff"
+    ],
+    "closing_title": "Project ZIP in, approved code fix out",
+    "closing_lines": [
+      "Crash traced to stock.py: an unknown product code raises KeyError",
+      "Exact diff across two files, checked against the uploaded code",
+      "Approved by a second person, ready for the owning team"
+    ],
+    "title_voice": "Behave Kyndryl, backup video three. Here we hand over a whole project as a ZIP file, together with its crash log.",
+    "closing_voice": "From a project ZIP: the crash traced to the line, the root cause approved, and an exact two-file fix approved by a second person. Ready for the owning team to apply.",
+    "report_pages": [
+      1,
+      2
+    ],
+    "steps": {
+      "intro": "We start as the Incident Manager in the live workspace.",
+      "create": "The inventory API returns HTTP 500 when a product code is not in the catalogue. We create an incident, choose Project ZIP, and upload the inventory service with its error log. The ZIP is checked in memory: it is never unpacked to disk and never run.",
+      "resume": "The incident is created, and the platform has worked out the project's language and framework.",
+      "errors": "On the Errors page, the KeyError from the log is grouped, and traced to the exact line in stock.py, because the code is now available.",
+      "warroom": "Now the AI War Room, with this incident selected.",
+      "mission": "We start an agent mission. The Orchestrator reads the ticket, the log and the project, and decides which specialists it needs.",
+      "team": "It proposes a small team and explains every choice. A person approves the team.",
+      "agents": "The agents read the project's files with read-only tools. Every file they open is recorded.",
+      "rootcause": "The root cause, with confidence 0.88: available in stock.py indexes the stock table directly, so an unknown product code raises KeyError, and the route turns it into an HTTP 500. A person approves the root cause.",
+      "fix": "The remediation agent returns an exact change to two files: stock.py raises a clear UnknownProductError, and routes.py returns a 404 instead of crashing. The diff is checked against the uploaded code.",
+      "separation": "The person who started the mission cannot approve the fix. We switch to the Change Approver.",
+      "approve": "Sam Rivera reviews the diff and approves the fix.",
+      "report": "The incident report records the input, the evidence, the exact change and every approval."
+    }
+  }
+}

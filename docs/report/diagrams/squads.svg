@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5341d"/></marker></defs>
+<rect x="330" y="10" width="340" height="84" rx="3" fill="#fff" stroke="#111111" stroke-width="2"/>
+<text x="500.0" y="40.7" font-size="16" font-weight="600" fill="#111111" text-anchor="middle">Orchestrator</text>
+<text x="500.0" y="58.525000000000006" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="middle">Reads the incident, picks the squads, plans the work,</text>
+<text x="500.0" y="74.625" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="middle">checks results against five review criteria</text>
+<path d="M500,94 L500,130 L122.0,130 L122.0,170" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="10" y="170" width="224" height="200" rx="3" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="24" y="198" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Investigate</text>
+<line x1="24" y1="210" x2="220" y2="210" stroke="#d0d0d0"/>
+<text x="24" y="236" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Intake and classification</text>
+<text x="24" y="266" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Log analysis</text>
+<text x="24" y="296" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Observability correlation</text>
+<text x="24" y="326" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Repository analysis</text>
+<path d="M500,94 L500,130 L374.0,130 L374.0,170" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="262" y="170" width="224" height="200" rx="3" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="276" y="198" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Diagnose</text>
+<line x1="276" y1="210" x2="472" y2="210" stroke="#d0d0d0"/>
+<text x="276" y="236" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Knowledge retrieval</text>
+<text x="276" y="266" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Root-cause analysis</text>
+<path d="M500,94 L500,130 L626.0,130 L626.0,170" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="514" y="170" width="224" height="200" rx="3" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="528" y="198" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Remediate and validate</text>
+<line x1="528" y1="210" x2="724" y2="210" stroke="#d0d0d0"/>
+<text x="528" y="236" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Remediation</text>
+<text x="528" y="266" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Test engineering</text>
+<text x="528" y="296" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Security analysis</text>
+<text x="528" y="326" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Validation</text>
+<path d="M500,94 L500,130 L878.0,130 L878.0,170" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="766" y="170" width="224" height="200" rx="3" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="780" y="198" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Govern and release</text>
+<line x1="780" y1="210" x2="976" y2="210" stroke="#d0d0d0"/>
+<text x="780" y="236" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Change risk</text>
+<text x="780" y="266" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Release coordination</text>
+<text x="780" y="296" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Incident summary</text>
+<text x="10" y="410" font-size="12" font-weight="400" fill="#4a4a4a" text-anchor="start">Each squad is called only when the incident needs it. The ones left out are listed at the team gate with a reason,</text>
+<text x="10" y="428" font-size="12" font-weight="400" fill="#4a4a4a" text-anchor="start">so a person can add them back. Every specialist runs as its own versioned agent in Azure AI Foundry.</text>
+</svg>

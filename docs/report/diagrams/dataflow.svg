@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 566" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5341d"/></marker></defs>
+<text x="20" y="26" font-size="13" font-weight="700" fill="#111111" text-anchor="start">Evidence in</text>
+<text x="1010" y="26" font-size="13" font-weight="700" fill="#111111" text-anchor="start">Results out</text>
+<rect x="20" y="40" width="250" height="62" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="34" y="67.2" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Incident tickets</text>
+<text x="34" y="84.25" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">typed in, or JSON/CSV import</text>
+<path d="M270,71 L330,71" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="20" y="118" width="250" height="62" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="34" y="145.20000000000002" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Logs and error files</text>
+<text x="34" y="162.25000000000003" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">uploaded, secrets redacted</text>
+<path d="M270,149 L330,149" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="20" y="196" width="250" height="62" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="34" y="223.20000000000002" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Source code</text>
+<text x="34" y="240.25000000000003" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">a file, a project ZIP or GitHub</text>
+<path d="M270,227 L330,227" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="20" y="274" width="250" height="62" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="34" y="301.2" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Approved knowledge</text>
+<text x="34" y="318.25" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">Azure AI Search</text>
+<path d="M270,305 L330,305" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="20" y="352" width="250" height="62" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="34" y="379.2" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Service telemetry</text>
+<text x="34" y="396.25" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">Payment API sandbox load test</text>
+<path d="M270,383 L330,383" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="20" y="438" width="250" height="62" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="34" y="465.05" font-size="12.5" font-weight="600" fill="#111111" text-anchor="start">Next: ServiceNow, Jira,</text>
+<text x="34" y="482.1" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">Log Analytics, Splunk connectors</text>
+<rect x="330" y="40" width="640" height="460" rx="3" fill="#fafafa" stroke="#111111" stroke-width="1.8"/>
+<text x="350" y="66" font-size="13" font-weight="700" fill="#111111" text-anchor="start">BEHAVE Kyndryl on Azure Container Apps</text>
+<rect x="360" y="82" width="580" height="60" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="374" y="108.21" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">Intake and redaction</text>
+<text x="374" y="125.57" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">files checked in memory, never run</text>
+<rect x="360" y="164" width="580" height="60" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="374" y="190.21" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">Error intelligence</text>
+<text x="374" y="207.57" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">fingerprints, stack frame to code line</text>
+<path d="M650,142 L650,164" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="360" y="246" width="580" height="60" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="374" y="272.21000000000004" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">Orchestrator + specialist agents</text>
+<text x="374" y="289.57000000000005" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Azure AI Foundry · 13 read-only tools</text>
+<path d="M650,224 L650,246" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="360" y="328" width="580" height="60" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="374" y="354.21000000000004" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">Human gates</text>
+<text x="374" y="371.57000000000005" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">team · root cause · fix (2nd person) · outcome</text>
+<path d="M650,306 L650,328" fill="none" stroke="#e5341d" stroke-width="1.4" marker-end="url(#ahr)"/>
+<rect x="360" y="410" width="580" height="60" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="374" y="436.21000000000004" font-size="13.5" font-weight="600" fill="#111111" text-anchor="start">Tool Gateway</text>
+<text x="374" y="453.57000000000005" font-size="11.2" font-weight="400" fill="#4a4a4a" text-anchor="start">re-checks the approval, runs each change once</text>
+<path d="M650,388 L650,410" fill="none" stroke="#e5341d" stroke-width="1.4" marker-end="url(#ahr)"/>
+<rect x="1010" y="40" width="270" height="62" rx="3" fill="#fff" stroke="#e5341d" stroke-width="2"/>
+<text x="1024" y="67.2" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Pull request in GitHub</text>
+<text x="1024" y="84.25" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">new branch, never merged</text>
+<path d="M970,71 L1010,71" fill="none" stroke="#e5341d" stroke-width="1.8" marker-end="url(#ahr)"/>
+<rect x="1010" y="118" width="270" height="62" rx="3" fill="#fff" stroke="#e5341d" stroke-width="2"/>
+<text x="1024" y="145.20000000000002" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Sandbox change</text>
+<text x="1024" y="162.25000000000003" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">applied, then re-measured</text>
+<path d="M970,149 L1010,149" fill="none" stroke="#e5341d" stroke-width="1.8" marker-end="url(#ahr)"/>
+<rect x="1010" y="196" width="270" height="62" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="1024" y="223.20000000000002" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Incident report</text>
+<text x="1024" y="240.25000000000003" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">preview and PDF</text>
+<path d="M970,227 L1010,227" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1010" y="274" width="270" height="62" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="1024" y="301.2" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Knowledge record</text>
+<text x="1024" y="318.25" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">approved, indexed in AI Search</text>
+<path d="M970,305 L1010,305" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1010" y="352" width="270" height="62" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="1024" y="379.2" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Audit trail and traces</text>
+<text x="1024" y="396.25" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="start">every decision · App Insights</text>
+<path d="M970,383 L1010,383" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M1280,305 L1292,305 L1292,530 L8,530 L8,305 L20,305" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="650" y="552" font-size="11.5" font-weight="600" fill="#4a4a4a" text-anchor="middle">learning loop: every approved resolution becomes evidence for the next incident</text>
+</svg>

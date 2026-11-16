@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150" font-family="-apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d7873"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker></defs>
+<rect x="1" y="4" width="128" height="92" rx="6" fill="#e2efec" stroke="#1f5a61" stroke-width="2.6"/>
+<text x="65.0" y="37.96" font-size="16" font-weight="700" fill="#002313" text-anchor="middle">Report</text>
+<text x="65.0" y="56.42" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">logs, code,</text>
+<text x="65.0" y="73.58" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">ZIP or repo</text>
+<rect x="146" y="4" width="128" height="92" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.4"/>
+<text x="210.0" y="37.96" font-size="16" font-weight="700" fill="#002313" text-anchor="middle">Investigate</text>
+<text x="210.0" y="56.42" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">agents, 13</text>
+<text x="210.0" y="73.58" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">read-only tools</text>
+<path d="M129,50 L146,50" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="291" y="4" width="128" height="92" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.4"/>
+<text x="355.0" y="37.96" font-size="16" font-weight="700" fill="#002313" text-anchor="middle">Root cause</text>
+<text x="355.0" y="56.42" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">evidence and</text>
+<text x="355.0" y="73.58" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">confidence</text>
+<path d="M274,50 L291,50" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="436" y="4" width="128" height="92" rx="6" fill="#e2efec" stroke="#1f5a61" stroke-width="2.6"/>
+<text x="500.0" y="37.96" font-size="16" font-weight="700" fill="#002313" text-anchor="middle">Approve</text>
+<text x="500.0" y="56.42" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">people; fix by</text>
+<text x="500.0" y="73.58" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">a 2nd person</text>
+<path d="M419,50 L436,50" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="581" y="4" width="128" height="92" rx="6" fill="#1f5a61" stroke="#1f5a61" stroke-width="2.6"/>
+<text x="645.0" y="37.96" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Gateway</text>
+<text x="645.0" y="56.42" font-size="13" font-weight="400" fill="#e6f0ee" text-anchor="middle">runs the change</text>
+<text x="645.0" y="73.58" font-size="13" font-weight="400" fill="#e6f0ee" text-anchor="middle">exactly once</text>
+<path d="M564,50 L581,50" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="726" y="4" width="128" height="92" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.4"/>
+<text x="790.0" y="37.96" font-size="16" font-weight="700" fill="#002313" text-anchor="middle">Measure</text>
+<text x="790.0" y="56.42" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">re-tested</text>
+<text x="790.0" y="73.58" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">before Resolved</text>
+<path d="M709,50 L726,50" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="871" y="4" width="128" height="92" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.4"/>
+<text x="935.0" y="37.96" font-size="16" font-weight="700" fill="#002313" text-anchor="middle">Remember</text>
+<text x="935.0" y="56.42" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">indexed in</text>
+<text x="935.0" y="73.58" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">AI Search</text>
+<path d="M854,50 L871,50" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="0" y="134" font-size="13" font-weight="500" fill="#57534f" text-anchor="start">Heavier border and deeper teal: a person decides or a governed change runs</text>
+</svg>

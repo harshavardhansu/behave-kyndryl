@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 420" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5341d"/></marker></defs>
+<rect x="6" y="10" width="166" height="74" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="89.0" y="43.5" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">Report</text>
+<text x="89.0" y="60.55" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="middle">logs, file, ZIP, repo</text>
+<rect x="195" y="10" width="166" height="74" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="278.0" y="43.5" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">Team formed</text>
+<text x="278.0" y="60.55" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="middle">only the agents needed</text>
+<path d="M172,47 L195,47" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="384" y="10" width="166" height="74" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="467.0" y="43.5" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">Investigate</text>
+<text x="467.0" y="60.55" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="middle">13 read-only tools</text>
+<path d="M361,47 L384,47" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="573" y="10" width="166" height="74" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="656.0" y="43.5" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">Root cause</text>
+<text x="656.0" y="60.55" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="middle">evidence + confidence</text>
+<path d="M550,47 L573,47" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="762" y="10" width="166" height="74" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="845.0" y="43.5" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">Exact fix</text>
+<text x="845.0" y="60.55" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="middle">a second person approves</text>
+<path d="M739,47 L762,47" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="951" y="10" width="166" height="74" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="1034.0" y="43.5" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">Gateway</text>
+<text x="1034.0" y="60.55" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="middle">runs once, measured</text>
+<path d="M928,47 L951,47" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1140" y="10" width="166" height="74" rx="3" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="1223.0" y="43.5" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">Memory</text>
+<text x="1223.0" y="60.55" font-size="11" font-weight="400" fill="#4a4a4a" text-anchor="middle">approved, searchable</text>
+<path d="M1117,47 L1140,47" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="6" y="108" font-size="11.5" font-weight="500" fill="#4a4a4a" text-anchor="start">Red: a person decides here. Nothing changes outside the platform without it.</text>
+<rect x="6" y="138" width="206" height="118" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="6" y1="138" x2="212" y2="138" stroke="#111111" stroke-width="2.2"/>
+<text x="20" y="162" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">REAL CODE</text>
+<text x="20" y="184" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Node.js crash found</text>
+<text x="20" y="206" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">traced to app.js line 49,</text>
+<text x="20" y="222" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">fixed with a checked diff</text>
+<rect x="225" y="138" width="206" height="118" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="225" y1="138" x2="431" y2="138" stroke="#111111" stroke-width="2.2"/>
+<text x="239" y="162" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">MEASURED</text>
+<text x="239" y="184" font-size="14" font-weight="700" fill="#111111" text-anchor="start">10% → 0% failures</text>
+<text x="239" y="206" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">50 concurrent requests,</text>
+<text x="239" y="222" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">re-measured on the service</text>
+<rect x="444" y="138" width="206" height="118" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="444" y1="138" x2="650" y2="138" stroke="#111111" stroke-width="2.2"/>
+<text x="458" y="162" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">REAL DELIVERY</text>
+<text x="458" y="184" font-size="14" font-weight="700" fill="#111111" text-anchor="start">A pull request</text>
+<text x="458" y="206" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">on a new branch of a private</text>
+<text x="458" y="222" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">repository; nothing merged</text>
+<rect x="663" y="138" width="206" height="118" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="663" y1="138" x2="869" y2="138" stroke="#111111" stroke-width="2.2"/>
+<text x="677" y="162" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">HONEST</text>
+<text x="677" y="184" font-size="14" font-weight="700" fill="#111111" text-anchor="start">A trap ticket refused</text>
+<text x="677" y="206" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">cause not in the code:</text>
+<text x="677" y="222" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">escalated, no invented fix</text>
+<rect x="882" y="138" width="206" height="118" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="882" y1="138" x2="1088" y2="138" stroke="#111111" stroke-width="2.2"/>
+<text x="896" y="162" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">LEARNING</text>
+<text x="896" y="184" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Same error recalled</text>
+<text x="896" y="206" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">the next incident started</text>
+<text x="896" y="222" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">from the approved fix</text>
+<rect x="1101" y="138" width="206" height="118" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="1101" y1="138" x2="1307" y2="138" stroke="#111111" stroke-width="2.2"/>
+<text x="1115" y="162" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">CLOUD</text>
+<text x="1115" y="184" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Full run on Azure</text>
+<text x="1115" y="206" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">real Foundry agents,</text>
+<text x="1115" y="222" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">no fallbacks, traced</text>
+<text x="6" y="296" font-size="14" font-weight="700" fill="#111111" text-anchor="start">What we proved on real inputs</text>
+<text x="6" y="318" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">Every result above was recorded on the working system; the demo video and the checklist in the appendix show where to verify it.</text>
+</svg>

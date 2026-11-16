@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BEHAVE Kyndryl · Project Report · Team HacKyn · Agentic AI Kyndryl U.S. Hackathon</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 16mm 15mm; }
+  :root {
+    --ink: #111827; --ink2: #374151; --muted: #6b7280; --line: #e5e7eb; --soft: #f6f7fa;
+    --red: #ff462d; --violet: #6d4aff; --azure: #0078d4; --teal: #0891b2; --green: #059669; --amber: #d97706; --rose: #e11d48;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: var(--ink2); font-size: 9.3pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  h1, h2, h3, h4 { color: var(--ink); margin: 0; font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; }
+  h2 { font-size: 19pt; letter-spacing: -0.2pt; margin: 0 0 3mm; display: flex; align-items: baseline; gap: 3mm; }
+  h2 .n { font-size: 10pt; font-weight: 700; color: #fff; background: var(--ink); border-radius: 4px; padding: 1px 7px; position: relative; top: -2px; }
+  h3 { font-size: 11.2pt; margin: 4.2mm 0 1.6mm; }
+  h4 { font-size: 9.6pt; margin: 0 0 1mm; }
+  p { margin: 0 0 2.2mm; }
+  .lead { font-size: 10.6pt; color: var(--ink2); }
+  .kicker { font-size: 7.6pt; letter-spacing: 1.6pt; font-weight: 700; color: var(--violet); text-transform: uppercase; margin-bottom: 1.2mm; }
+  .red { color: var(--red); }
+  b, strong { color: var(--ink); }
+  ul { margin: 0 0 2.4mm; padding-left: 4.6mm; }
+  li { margin: 0 0 0.9mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 8.6pt; }
+  th { text-align: left; font-weight: 700; color: var(--ink); background: var(--soft); border-bottom: 1.4px solid #d1d5db; padding: 1.6mm 2mm; }
+  td { border-bottom: 1px solid var(--line); padding: 1.5mm 2mm; vertical-align: top; }
+  td:first-child { color: var(--ink); font-weight: 600; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 8pt; background: #f1f2f6; border-radius: 3px; padding: 0 3px; color: #1f2937; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 3mm 3.4mm; background: #fff; }
+  .card.soft { background: var(--soft); border-color: transparent; }
+  .card h4 { margin-bottom: 1mm; }
+  .card p, .card li { font-size: 8.6pt; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 3mm 3.4mm; border-left: 3px solid var(--green); }
+  .stat .v { font-size: 20pt; font-weight: 800; color: var(--ink); letter-spacing: -0.4pt; line-height: 1.1; }
+  .stat .l { font-size: 8pt; color: var(--muted); }
+  .stat.est { border-left-color: var(--amber); }
+  .tag { display: inline-block; font-size: 7pt; font-weight: 700; letter-spacing: 0.6pt; text-transform: uppercase; border-radius: 999px; padding: 0.4mm 2.2mm; margin-right: 1mm; }
+  .tag.m { background: #d1fae5; color: #065f46; } .tag.e { background: #fef3c7; color: #92400e; } .tag.h { background: #ede9fe; color: #4c1d95; }
+  figure { margin: 2mm 0 3mm; }
+  figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { font-size: 7.8pt; color: var(--muted); margin-top: 1.2mm; }
+  figcaption b { color: var(--ink2); }
+  .note { border-left: 3px solid var(--violet); background: #f5f3ff; padding: 2.2mm 3mm; border-radius: 0 6px 6px 0; font-size: 8.6pt; margin: 2mm 0 3mm; }
+  .note.amber { border-left-color: var(--amber); background: #fffbeb; }
+  .note.green { border-left-color: var(--green); background: #ecfdf5; }
+  /* flow diagram */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm 0; margin: 2mm 0 3mm; }
+  .flow .s { font-size: 7.8pt; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid #d1d5db; border-radius: 6px; padding: 1.3mm 2.2mm; white-space: nowrap; }
+  .flow .s.ai { border-color: #c4b5fd; background: #f5f3ff; }
+  .flow .s.h { border-color: #fcd34d; background: #fffbeb; }
+  .flow .s.g { border-color: #fda4af; background: #fff1f2; }
+  .flow .s.k { border-color: #99f6e4; background: #f0fdfa; }
+  .flow .a { color: #9ca3af; font-size: 9pt; padding: 0 1.1mm; }
+  .legend { font-size: 7.6pt; color: var(--muted); display: flex; gap: 4mm; margin-top: -1mm; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 1.2mm; vertical-align: -1px; border: 1px solid; }
+  /* cover */
+  .cover { position: relative; height: 263mm; display: flex; flex-direction: column; }
+  .cover .bar { height: 3mm; background: linear-gradient(90deg, var(--violet), var(--teal), var(--red)); border-radius: 2px; }
+  .cover .brand { font-size: 44pt; font-weight: 800; color: var(--ink); letter-spacing: -1.2pt; margin-top: 30mm; line-height: 1; }
+  .cover .sub { font-size: 15pt; color: var(--ink2); margin-top: 5mm; max-width: 150mm; line-height: 1.3; }
+  .cover .meta { margin-top: 10mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .cover .meta div { border-top: 1.5px solid var(--ink); padding-top: 2mm; font-size: 8.6pt; }
+  .cover .meta b { display: block; font-size: 7.4pt; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8mm; }
+  .team { font-weight: 800; letter-spacing: 0.4pt; }
+  .cover .bottom { margin-top: auto; }
+  /* squads */
+  .squad { border-radius: 8px; padding: 2.6mm 3mm; border: 1px solid var(--line); background: #fff; }
+  .squad h4 { font-size: 8.8pt; margin-bottom: 1.4mm; }
+  .squad .ag { font-size: 8pt; margin-bottom: 1.4mm; }
+  .squad .ag b { display: block; font-size: 8.3pt; }
+  .squad .ag span { color: var(--muted); }
+  .orch { text-align: center; border: 1.5px solid var(--violet); background: #f5f3ff; border-radius: 8px; padding: 2.4mm; margin-bottom: 3mm; font-size: 8.6pt; }
+  .states { display: flex; flex-wrap: wrap; gap: 1.2mm; align-items: center; font-size: 7.6pt; }
+  .states span.x { border-radius: 999px; padding: 0.8mm 2.4mm; border: 1px solid #d1d5db; background: #fff; font-weight: 600; color: var(--ink); }
+  .states span.x.h { background: #fffbeb; border-color: #fcd34d; }
+  .states span.x.end { background: #ecfdf5; border-color: #6ee7b7; }
+  .states .a { color: #9ca3af; }
+  /* governance boundary */
+  .zones { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 0; margin: 2mm 0 3mm; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+  .zones > div { padding: 3mm; font-size: 8.3pt; }
+  .zones h4 { font-size: 8.8pt; margin-bottom: 1.4mm; }
+  .zones .z1 { background: #f5f3ff; } .zones .z2 { background: #fff7ed; border-left: 2px dashed #f59e0b; border-right: 2px dashed #f59e0b; } .zones .z3 { background: #f0fdfa; }
+  .zones ol { margin: 0; padding-left: 4mm; } .zones li { margin-bottom: 0.8mm; }
+  .shot2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .footer-note { font-size: 7.6pt; color: var(--muted); }
+  .check td:first-child { width: 6mm; color: var(--muted); }
+  /* cover, matching the deck's title slide: Kyndryl warm grey, red type, the template's line art */
+  @page kcover { margin: 0; }
+  .kcover { page: kcover; position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #f2f1ee; }
+  .kcover .lines { position: absolute; right: 0; top: 0; width: 78mm; height: 297mm; object-fit: cover; object-position: 35% center; }
+  .kcover .kc-body { position: absolute; left: 16mm; top: 16mm; bottom: 16mm; width: 116mm; display: flex; flex-direction: column; font-family: Arial, Helvetica, sans-serif; }
+  .kcover .logo { width: 40mm; height: auto; display: block; margin-bottom: 14mm; }
+  .kcover .kc-red p { color: #ff462d; font-size: 13pt; line-height: 1.35; margin: 0 0 4.5mm; }
+  .kcover .kc-red .kc-title { font-size: 30pt; line-height: 1.1; margin: 4mm 0 4mm; }
+  .kcover .kc-team { margin-top: 18mm; font-size: 12pt; line-height: 1.5; color: #161616; }
+  .kcover .kc-team p { margin: 0; }
+  .kcover .kc-h { font-weight: 700; margin-top: 6mm !important; }
+  .kcover .kc-h:first-child { margin-top: 0 !important; font-size: 14pt; }
+  .kcover a { color: #2a6f8a; text-decoration: underline; }
+  .kcover .kc-foot { margin-top: auto; font-size: 9pt; color: #161616; }
+
+  .cell { border-top: 1px solid var(--ink); padding-top: 2mm; } .cell h3 { margin-top: 0; } .cell p { margin: 0; }
+  .diagram { margin: 1mm 0 2mm; }
+  table.tight { font-size: 8.3pt; margin: 1mm 0 2mm; } table.tight td, table.tight th { padding: 1.05mm 2mm; }
+  /* no capsules: pipeline, lifecycle and status labels are plain text */
+  .flow .s, .flow .s.ai, .flow .s.h, .flow .s.g, .flow .s.k { border: 0; background: none; border-radius: 0; padding: 0; font-size: 8.6pt; }
+  .flow .s.h, .flow .s.g { color: #c81e1e; }
+  .flow .a { padding: 0 1.6mm; color: #6b7280; }
+  .states span.x, .states span.x.h, .states span.x.end { border: 0; background: none; border-radius: 0; padding: 0; font-size: 8.6pt; }
+  .states span.x.h { color: #c81e1e; }
+  .tag, .tag.m, .tag.e, .tag.h { background: none; border-radius: 0; padding: 0; margin-right: 1.4mm; color: var(--ink); }
+  h2 .n { background: none; color: var(--red); border-radius: 0; padding: 0; font-size: 19pt; top: 0; }
+  .kicker { color: var(--muted); }
+  .note { background: #f6f7fa; border-left-color: var(--ink); border-radius: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<!-- ============================== COVER (matches the deck's title slide) ============================== -->
+<section class="page kcover">
+  <img class="lines" src="img/kyndryl-lines.png" alt="">
+  <div class="kc-body">
+    <img class="logo" src="img/kyndryl-logo.png" alt="Kyndryl">
+    <div class="kc-red">
+      <p>Use Case Theme &ndash; Application Managed Services (AMS)</p>
+      <p>Agentic AI Kyndryl U.S. Hackathon</p>
+      <p class="kc-title">BEHAVE Kyndryl</p>
+      <p>A workspace where human decisions are amplified by a dynamic workforce of AI agents</p>
+    </div>
+    <div class="kc-team">
+      <p class="kc-h">Team [[HK]]</p>
+      <p class="kc-h">Team Leader</p>
+      <p>K S Rakul &amp; <a href="mailto:ks.rakul@kyndryl.com">ks.rakul@kyndryl.com</a></p>
+      <p class="kc-h">Team Members</p>
+      <p>Harshavardhan S U &amp; <a href="mailto:harshavardhan.su@kyndryl.com">harshavardhan.su@kyndryl.com</a></p>
+      <p>Vikram &amp; <a href="mailto:vikram1@kyndryl.com">vikram1@kyndryl.com</a></p>
+      <p>Srinidhi P &amp; <a href="mailto:srinidhi.p@kyndryl.com">srinidhi.p@kyndryl.com</a></p>
+      <p>Thanishtha J &amp; <a href="mailto:thanishtha.J@kyndryl.com">thanishtha.J@kyndryl.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== EXECUTIVE SUMMARY ============================== -->
+<section class="page">
+  <div class="kicker">Executive summary</div>
+  <h2>Incidents investigated by a team of AI agents, decided by people</h2>
+  <p class="lead">When a critical application fails, engineers search logs, monitoring, code, deployments and old tickets by hand, under pressure, and what they learn is rarely kept. <b>Behave Kyndryl</b> turns that work into a governed, evidence-based mission run by a dynamic workforce of AI agents, with people approving every decision that matters.</p>
+
+  <div class="grid2">
+    <div class="card soft">
+      <h4>How it works</h4>
+      <ol style="margin:0;padding-left:4.4mm">
+        <li>A person reports an incident and hands over <b>logs, a source file, a project ZIP or a GitHub repository</b>.</li>
+        <li>The <b>Orchestrator</b> reads the ticket and assembles <b>only the specialists it needs</b> from 14 Azure AI Foundry agents, explaining why each other agent is left out.</li>
+        <li>Agents investigate through <b>13 read-only tools</b>; every file and log they open is recorded.</li>
+        <li>They agree a <b>root cause</b> with evidence and confidence (a person approves) and an <b>exact code change</b> checked against the real file (a <i>different</i> person approves).</li>
+        <li>Approved changes leave only through the <b>Tool Gateway</b>, which re-checks the approval itself: as a <b>pull request</b> or a <b>measured</b> sandbox change.</li>
+        <li>The outcome becomes <b>organizational memory</b> in Azure AI Search and is recalled when the same error returns.</li>
+      </ol>
+    </div>
+    <div class="card soft">
+      <h4>What was proven in real runs</h4>
+      <ul style="margin:0">
+        <li><b>Real code, real logs:</b> a Node.js crash was grouped, traced to <code>app.js</code> line 49 and fixed with a checked diff; a Django project was diagnosed the same way.</li>
+        <li><b>Measured recovery:</b> a Payment API sandbox went from <b>10 % failed requests to 0</b>, re-measured on the running service, <b>80 seconds</b> from report to recovery.</li>
+        <li><b>Real delivery:</b> a pull request was opened on a new branch of a private repository; nothing merged, <code>main</code> untouched.</li>
+        <li><b>Honest refusal:</b> a ticket whose cause is not in the code was escalated, not "fixed".</li>
+        <li><b>Learning loop:</b> a second incident with the same error was told "resolved before" from Azure AI Search.</li>
+        <li><b>Cloud:</b> a full mission ran on Azure with real Foundry agents and no fallbacks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>How this report maps to the evaluation</h3>
+  <table>
+    <tr><th style="width:34%">Area</th><th>Sections</th><th style="width:34%">Strongest evidence</th></tr>
+    <tr><td>Business value &amp; impact</td><td>1 Problem · 3 Use cases · 4 Value &amp; impact</td><td>Measured 80 s recovery; transparent ROI model</td></tr>
+    <tr><td>Innovation &amp; originality</td><td>2 Solution · 5 Innovation &amp; differentiation</td><td>Dynamic teams, checked fixes, a gateway that trusts no caller</td></tr>
+    <tr><td>Technical solution &amp; architecture</td><td>6 Architecture · 7 Agents · 8 Security · 10 Scalability</td><td>Azure-native, keyless, traced, 178 automated tests</td></tr>
+    <tr><td>Presentation &amp; demonstration</td><td>9 Implementation &amp; demo · Verification checklist</td><td>Screens from the recorded run; demo video chapters</td></tr>
+  </table>
+
+  <div class="note">A note on wording: the orchestration is a <b>custom Orchestrator and mission engine built on Azure AI Foundry Agent Service</b> (not Microsoft Agent Framework), and enterprise evidence today comes from uploads, ticket import and GitHub rather than live ITSM/monitoring connectors. Section 10 lists what is not built yet.</div>
+</section>
+
+<!-- ============================== 1. PROBLEM ============================== -->
+<section class="page">
+  <div class="kicker">Section 1</div>
+  <h2><span class="n">1</span>Business &amp; problem understanding</h2>
+  <p class="lead">Incident resolution is one of the most expensive and least repeatable activities in enterprise IT. The cost is not only downtime; it is the hours senior engineers spend collecting evidence across systems, the risk of fixes made under pressure, and the knowledge that disappears when the incident closes.</p>
+
+  <h3>Why incidents take so long</h3>
+  <div class="grid2">
+    <div class="card"><h4>Evidence lives in many places</h4><p>Alerts, logs, application telemetry, deployments, code changes, infrastructure state, runbooks and past tickets sit in different tools. One engineer has to stitch them together manually before diagnosis can even start.</p></div>
+    <div class="card"><h4>Expertise is concentrated in a few people</h4><p>Knowing <i>which</i> log matters or <i>why</i> last time's fix worked depends on individual subject-matter experts, who become a bottleneck and a single point of failure, especially at night.</p></div>
+    <div class="card"><h4>Fixes under pressure are risky</h4><p>Changes made during an outage often skip review, rollback planning and separation of duties. A wrong fix can make the outage worse or hide the real cause.</p></div>
+    <div class="card"><h4>Lessons are lost</h4><p>Root-cause analyses are written late or not at all; the same incident returns and is investigated from zero. Audit trails of who decided what are incomplete.</p></div>
+  </div>
+
+  <h3>Why today's tools do not solve it</h3>
+  <table class="tight">
+    <tr><th style="width:24%">Approach</th><th>What it does well</th><th style="width:40%">What is missing</th></tr>
+    <tr><td>Monitoring / AIOps alerting</td><td>Detects anomalies and correlates alerts</td><td>Does not read the code, propose an exact fix or verify it</td></tr>
+    <tr><td>Generic AI chat assistants</td><td>Explain an error message</td><td>No access to the evidence, no governance, no verification, no memory; can be confidently wrong</td></tr>
+    <tr><td>Runbook automation</td><td>Executes known procedures</td><td>Only for known problems; no investigation of new ones</td></tr>
+    <tr><td>Manual war rooms</td><td>Human judgement</td><td>Slow, expert-dependent, inconsistent, poorly documented</td></tr>
+  </table>
+
+  <h3>The requirement we designed for</h3>
+  <p>An enterprise will only let AI near incidents if it is <b>useful</b> (it finds the cause in real evidence and proposes a concrete fix), <b>safe</b> (AI reasoning is separated from execution, people approve, actions are audited) and <b>honest</b> (it says when it does not know, and only calls something resolved when it was measured). Behave Kyndryl is built around exactly those three requirements.</p>
+
+  <div class="grid3" style="margin-top:3mm">
+    <div class="card soft"><h4>Who it serves</h4><p>SRE and operations teams, application developers, change approvers and incident managers, security and compliance.</p></div>
+    <div class="card soft"><h4>Where it applies</h4><p>Application crashes, configuration regressions, failed releases, recurring errors across client accounts and platforms.</p></div>
+    <div class="card soft"><h4>What success looks like</h4><p>Shorter time to diagnosis and recovery, consistent evidence-based RCA, controlled change, and knowledge that compounds.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 2. SOLUTION ============================== -->
+<section class="page">
+  <div class="kicker">Section 2</div>
+  <h2><span class="n">2</span>Idea overview &amp; proposed solution</h2>
+  <p class="lead">Behave Kyndryl is a <b>workspace for incident resolution</b> in which an Orchestrator assembles a dynamic team of specialist AI agents for each incident. The agents gather and correlate evidence, propose a root cause and an exact remediation, and validate the result, while people stay in control of every decision that changes something.</p>
+
+  <h3>End-to-end pipeline</h3>
+  <div class="flow">
+    <span class="s">1 · Incident intake</span><span class="a">→</span><span class="s ai">2 · Orchestrator plans</span><span class="a">→</span><span class="s h">3 · Team approved</span><span class="a">→</span><span class="s ai">4 · Evidence collection</span><span class="a">→</span><span class="s ai">5 · Multi-agent investigation</span><span class="a">→</span><span class="s h">6 · Root cause approved</span><span class="a">→</span><span class="s ai">7 · Remediation as exact edits</span><span class="a">→</span><span class="s h">8 · Fix approved by a 2nd person</span><span class="a">→</span><span class="s g">9 · Tool Gateway checks</span><span class="a">→</span><span class="s g">10 · Controlled execution</span><span class="a">→</span><span class="s k">11 · Validation</span><span class="a">→</span><span class="s k">12 · RCA report &amp; memory</span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:1mm">The building blocks</h3>
+      <table class="tight">
+        <tr><th style="width:36%">Block</th><th>What it does</th></tr>
+        <tr><td>Incident intake</td><td>Web form with four inputs (error logs, source file, project ZIP, GitHub repository) and ticket import (JSON/CSV). ZIPs are inspected in memory, never unpacked or run.</td></tr>
+        <tr><td>Error intelligence</td><td>Parses logs into stable error fingerprints, groups repeats, and links stack frames to the exact source line.</td></tr>
+        <tr><td>Orchestrator</td><td>Reads the ticket, picks the specialists, plans the task graph, reviews the outcome against five checks, iterates (max. 3).</td></tr>
+        <tr><td>Specialist agents</td><td>14 Azure AI Foundry agents with role instructions and least-privilege read tools.</td></tr>
+        <tr><td>Human gates</td><td>Team, root cause, fix (second person), outcome.</td></tr>
+        <tr><td>Tool Gateway</td><td>The only path for actions; re-verifies approval, approver and the exact approved content; runs once; logs everything.</td></tr>
+        <tr><td>Organizational memory</td><td>Resolution records approved by another person, indexed in Azure AI Search, matched by error fingerprint.</td></tr>
+        <tr><td>Reporting</td><td>Incident report with preview and PDF download; KPIs computed from the workspace's own records.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:1mm">Design principles</h3>
+      <div class="card" style="margin-bottom:2.5mm"><h4>1 · Evidence before opinion</h4><p>Agents can only reason over what the tools return, and every tool call is shown. Findings carry evidence IDs and a confidence score.</p></div>
+      <div class="card" style="margin-bottom:2.5mm"><h4>2 · AI reasons, people decide, the gateway executes</h4><p>Agents have no write tools. Production-affecting work needs human approval, and a different person must approve a fix than the one who started the mission.</p></div>
+      <div class="card" style="margin-bottom:2.5mm"><h4>3 · Honest by construction</h4><p>Low-confidence root causes cannot become a solution; "Resolved" is reserved for fixes the system applied and measured; otherwise the solution is handed to the owning team.</p></div>
+      <div class="card" style="margin-bottom:2.5mm"><h4>4 · Project-agnostic</h4><p>Any language, any GitHub repository, file or ZIP, connected by configuration with no change to the client's code.</p></div>
+      <div class="card"><h4>5 · Every incident teaches the next</h4><p>Validated outcomes become governed knowledge that the next mission retrieves automatically.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== USE CASE DESIGN AND DATA FLOW ============================== -->
+<section class="page">
+  <div class="kicker">Section 2 · continued</div>
+  <h3 style="margin-top:0;font-size:13pt">Use case design: the agentic layers</h3>
+  <p style="margin:0 0 1.5mm">An AMS-managed, business-critical cloud application fails. Each layer shows its agents, what they do, and what they did on our recorded incident. Red: human gates.</p>
+  <div class="diagram">[[SVG:layers]]</div>
+  <h3 style="font-size:13pt">Use case data flow</h3>
+  <p style="margin:0 0 1.5mm">Evidence in from where teams keep it; results out only through governed paths (red); approved resolutions loop back as knowledge.</p>
+  <div class="diagram">[[SVG:dataflow]]</div>
+</section>
+
+<!-- ============================== 3. USE CASES ============================== -->
+<section class="page">
+  <div class="kicker">Section 3</div>
+  <h2><span class="n">3</span>Business use cases</h2>
+  <p class="lead">The same workflow serves several high-value situations in managed IT operations. Each row below was exercised in the proof of concept unless marked as a pilot extension.</p>
+
+  <table class="tight">
+    <tr><th style="width:21%">Use case</th><th style="width:33%">Situation</th><th>What Behave Kyndryl does</th><th style="width:13%">Status</th></tr>
+    <tr><td>Application crash triage</td><td>A service crashes; the team has a crash log and the code.</td><td>Groups the errors, links the stack trace to the failing line, agents confirm the cause and return a verified diff.</td><td><span class="tag m">Proven</span></td></tr>
+    <tr><td>Configuration regression</td><td>An API fails under load after a release changed a setting.</td><td>Agents identify the setting; after approval the Tool Gateway applies it to the sandbox and re-measures the failure rate.</td><td><span class="tag m">Proven</span></td></tr>
+    <tr><td>Fix delivery to the owning team</td><td>The fix belongs in a repository the operations team does not own.</td><td>Opens a pull request on a new branch with cause, change, acceptance criteria and approvers; never merges.</td><td><span class="tag m">Proven</span></td></tr>
+    <tr><td>Recurring incidents</td><td>The same error returns weeks later, maybe for another team.</td><td>The error fingerprint matches an approved resolution in Azure AI Search; agents start from it.</td><td><span class="tag m">Proven</span></td></tr>
+    <tr><td>Mis-routed tickets</td><td>A ticket describes a symptom the service cannot produce.</td><td>Agents conclude the cause is not in this service, propose no fix and escalate to a person.</td><td><span class="tag m">Proven</span></td></tr>
+    <tr><td>RCA and audit</td><td>Management and compliance need a record of what happened and who decided.</td><td>Generates an incident report (preview + PDF) with timeline, evidence, tool calls, approvals and outcome.</td><td><span class="tag m">Proven</span></td></tr>
+    <tr><td>ITSM-driven intake</td><td>Incidents originate in ServiceNow or Jira.</td><td>Ticket import exists today (JSON/CSV); a live ITSM connector is the next step.</td><td><span class="tag e">Pilot</span></td></tr>
+    <tr><td>Monitoring-driven intake</td><td>Alerts from Azure Monitor, Log Analytics or Splunk.</td><td>The connector interface exists; logs arrive by upload today.</td><td><span class="tag e">Pilot</span></td></tr>
+  </table>
+
+  <h3>Who uses it, and how</h3>
+  <div class="grid4">
+    <div class="card"><h4>Incident manager</h4><p>Reports the incident, approves the agent team and the root cause, hands the solution over or resolves it.</p></div>
+    <div class="card"><h4>Change approver</h4><p>Reviews the exact diff and approves it — must be a different person from the mission starter.</p></div>
+    <div class="card"><h4>Engineer / SRE</h4><p>Reviews the evidence trail and the pull request; validates behaviour in the owning pipeline.</p></div>
+    <div class="card"><h4>Knowledge owner</h4><p>Approves resolution records before they become trusted organizational memory.</p></div>
+  </div>
+
+  <h3>Why this matters for a services company</h3>
+  <p>For an IT services provider operating many client environments, the same classes of incidents recur across accounts. A workspace that investigates consistently, records every decision and turns each resolution into reusable knowledge scales the expertise of the best engineers across all accounts, without requiring any change to the clients' applications.</p>
+</section>
+
+<!-- ============================== 4. VALUE ============================== -->
+<section class="page">
+  <div class="kicker">Section 4</div>
+  <h2><span class="n">4</span>Business value &amp; expected impact</h2>
+  <p class="lead">We separate what we <b>measured</b> in the proof of concept from what we <b>estimate</b> under stated assumptions, so the numbers can be checked and replaced with pilot data.</p>
+
+  <h3>Measured in our recorded runs</h3>
+  <div class="grid4">
+    <div class="stat"><div class="v">80 s</div><div class="l">From incident report to measured recovery (sandbox, incident detected 14:57:17, recovered 14:58:37)</div></div>
+    <div class="stat"><div class="v">10% → 0%</div><div class="l">Failed requests out of 50 concurrent, before and after the approved change (an earlier run: 16% → 0%)</div></div>
+    <div class="stat"><div class="v">2 people</div><div class="l">Needed for every change that runs; enforced by the API and again by the Tool Gateway</div></div>
+    <div class="stat"><div class="v">100%</div><div class="l">Of agent tool calls, approvals and gateway actions recorded in the audit trail</div></div>
+  </div>
+
+  <h3>Estimated savings (stated assumptions)</h3>
+  <table class="tight">
+    <tr><th style="width:40%">Input</th><th style="width:18%">Example value</th><th>Basis</th></tr>
+    <tr><td>Incidents needing investigation per month</td><td>100</td><td>Assumption for a mid-size account; replace with pilot data</td></tr>
+    <tr><td>Engineer hours per incident (diagnosis, fix proposal, write-up)</td><td>4 h</td><td>Assumption</td></tr>
+    <tr><td>Share of that work the agents take over</td><td>30 %</td><td>Conservative; humans still approve every step</td></tr>
+    <tr><td>Fully loaded hourly cost</td><td>$60</td><td>Assumption</td></tr>
+    <tr><td>Estimated saving</td><td><b>≈ $7,200 / month</b></td><td>100 × 4 h × 30 % × $60</td></tr>
+    <tr><td>Platform cost</td><td><b>≈ $70 / month</b></td><td>Container Apps (1 replica), AI Search free tier, Key Vault, logs; plus pay-per-use model tokens capped by a daily agent-run budget</td></tr>
+  </table>
+  <div class="note amber">The saving is investigation and documentation effort, not the removal of human review. The product computes the real numbers from its own records — time from report to first mission, time to recorded recovery, incidents resolved with agents, measured resolutions — so a pilot replaces these assumptions with facts.</div>
+
+  <h3>Expected business impact</h3>
+  <div class="grid3">
+    <div class="card"><h4>Faster resolution</h4><p>Parallel, tool-driven investigation instead of one engineer searching by hand; the fix arrives as a reviewable diff.</p></div>
+    <div class="card"><h4>Consistent, evidence-based RCA</h4><p>Every finding cites evidence; every report has the same structure and full provenance.</p></div>
+    <div class="card"><h4>Less dependency on individual experts</h4><p>Specialist knowledge is encoded in agents and in approved organizational memory.</p></div>
+    <div class="card"><h4>Safer, controlled remediation</h4><p>Human gates, separation of duties and a gateway that executes only what was approved, once.</p></div>
+    <div class="card"><h4>Auditability</h4><p>Who decided what, based on which evidence, and what ran — recorded for compliance.</p></div>
+    <div class="card"><h4>Knowledge that compounds</h4><p>Each resolved incident makes the next similar one faster; the value grows with use.</p></div>
+  </div>
+
+  <h3>From proof of concept to product</h3>
+  <p>Pilot with one team → connect its log and ticket sources → enable pull requests on one repository → measure time to diagnosis and recovery against the baseline → add an isolated test runner → roll out per account.</p>
+</section>
+
+<!-- ============================== 5. INNOVATION ============================== -->
+<section class="page">
+  <div class="kicker">Section 5</div>
+  <h2><span class="n">5</span>Innovation &amp; differentiation</h2>
+  <p class="lead">The novelty is not "an LLM that reads logs". It is a <b>governed workforce</b>: agents that are assembled per incident, constrained to evidence, separated from execution, verified by measurement and made to learn under human control.</p>
+
+  <table class="tight">
+    <tr><th style="width:27%">Innovation</th><th>How it works</th><th style="width:27%">Why it matters</th></tr>
+    <tr><td>Dynamic team formation</td><td>The Orchestrator selects only the specialists an incident needs from 14 agents and writes down why each other agent is left out; later iterations add what was missed.</td><td>Lower cost and clearer, auditable reasoning than running every agent.</td></tr>
+    <tr><td>Fixes as checked edits, not advice</td><td>The remediation agent returns exact <code>{path, find, replace}</code> edits; each must match the real file exactly once; the diff is built and re-applied to the latest code at delivery.</td><td>Eliminates hallucinated fixes; reviewable like any code change.</td></tr>
+    <tr><td>A gateway that trusts no caller</td><td>The Tool Gateway re-reads the persisted approval, checks approver ≠ mission starter and that the change is byte-for-byte what was approved (SHA-256); each approved action runs once; denials are logged.</td><td>Separates AI reasoning from execution — the core safety property.</td></tr>
+    <tr><td>Honesty enforced in code</td><td>Root-cause confidence below 0.6 can never become a solution; "Resolved" only for fixes applied and measured; without AI, real incidents receive no invented findings.</td><td>Prevents confident, wrong, unverified answers.</td></tr>
+    <tr><td>Governed organizational memory</td><td>Resolutions are written automatically, approved by someone other than the starter, searched in Azure AI Search with a service boost, and matched by error fingerprint.</td><td>Every incident makes the next one cheaper.</td></tr>
+    <tr><td>Error intelligence tied to code</td><td>Stable fingerprints group repeats; stack frames link to the exact line only when the match is unambiguous.</td><td>Turns raw logs into a located, trackable issue.</td></tr>
+    <tr><td>Least privilege per agent</td><td>Each agent may call only the read tools its role needs; any other call is refused.</td><td>Limits what a manipulated agent can do.</td></tr>
+    <tr><td>Project-agnostic</td><td>Code is read as text: any language, any repository, file or ZIP; connected by configuration.</td><td>Adoptable across clients without changing their systems.</td></tr>
+  </table>
+
+  <h3>Compared with alternatives</h3>
+  <table class="tight">
+    <tr><th style="width:36%">Capability</th><th>AI chat assistant</th><th>AIOps alerting</th><th>Behave Kyndryl</th></tr>
+    <tr><td>Investigates the real evidence (logs + code)</td><td>Only what is pasted</td><td>Telemetry only</td><td><b>Yes, through recorded tools</b></td></tr>
+    <tr><td>Exact, verified fix</td><td>Suggestion</td><td>No</td><td><b>Checked diff / pull request</b></td></tr>
+    <tr><td>Human approval &amp; separation of duties</td><td>No</td><td>Partial</td><td><b>Four gates, second-person rule</b></td></tr>
+    <tr><td>Governed execution with audit</td><td>No</td><td>Runbooks</td><td><b>Tool Gateway, logged once per approval</b></td></tr>
+    <tr><td>Measured outcome</td><td>No</td><td>Metrics</td><td><b>Re-measured before "Resolved"</b></td></tr>
+    <tr><td>Learns from every resolution</td><td>No</td><td>No</td><td><b>Approved memory in Azure AI Search</b></td></tr>
+  </table>
+</section>
+
+<!-- ============================== 6. ARCHITECTURE (1) ============================== -->
+<section class="page">
+  <div class="kicker">Section 6</div>
+  <h2><span class="n">6</span>Technical architecture &amp; technology stack</h2>
+  <p class="lead">Behave Kyndryl is built entirely on Microsoft Azure: one container on Azure Container Apps hosts the web app, API, mission engine and Tool Gateway; the agents run on Azure AI Foundry Agent Service; Azure AI Search is the memory; identity, secrets and tracing are Azure-native and keyless.</p>
+  <figure>
+    <div class="diagram">[[SVG:architecture_wide]]</div>
+    <figcaption><b>Figure 1 — Azure architecture.</b> People sign in through Microsoft Entra ID; the Container App reaches Foundry, AI Search, Key Vault and the registry with a user-assigned managed identity; GitHub Actions deploys through OIDC.</figcaption>
+  </figure>
+  <div class="grid2" style="margin-top:1mm">
+    <div>
+      <h3 style="margin-top:0">Technology stack</h3>
+      <table class="tight">
+        <tr><th style="width:24%">Layer</th><th>Technology</th></tr>
+        <tr><td>Frontend</td><td>React 19, TypeScript, Vite, TanStack, XYFlow, Radix UI</td></tr>
+        <tr><td>Backend</td><td>Python 3.13, FastAPI, Pydantic 2, SQLAlchemy 2, OpenTelemetry</td></tr>
+        <tr><td>AI</td><td>Azure AI Foundry Agent Service, Azure OpenAI gpt-4.1-mini</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">&nbsp;</h3>
+      <table class="tight">
+        <tr><th style="width:24%">Layer</th><th>Technology</th></tr>
+        <tr><td>Azure</td><td>Container Apps, AI Search, Key Vault, Files, Registry, App Insights, Entra ID</td></tr>
+        <tr><td>Delivery</td><td>GitHub Actions with OIDC; deploy from main</td></tr>
+        <tr><td>Quality</td><td>186 backend tests, 13 browser tests</td></tr>
+      </table>
+    </div>
+  </div>
+  <h3>How one agent does its work</h3>
+  <div class="diagram">[[SVG:agentloop]]</div>
+</section>
+
+<!-- ============================== 7. FUNCTIONAL SPEC ============================== -->
+<section class="page">
+  <div class="kicker">Section 7</div>
+  <h2><span class="n">7</span>Functional specifications &amp; agent responsibilities</h2>
+  <div class="orch"><b style="font-size:9.6pt">Orchestrator</b> — reads the incident, selects the specialists (always enough to finish an iteration: root cause, remediation and a checker), creates the task graph, delegates, collects findings, and reviews the outcome against five checks: correctness, completeness, consistency, security/risk and human approvals. Up to three iterations, carrying learnings forward.</div>
+  <div class="grid4">
+    <div class="squad" style="border-top:3px solid var(--teal)"><h4>Investigate</h4>
+      <div class="ag"><b>Intake &amp; classification</b><span>Normalizes the ticket, scope and impact</span></div>
+      <div class="ag"><b>Log analysis</b><span>Groups exceptions, reads log files</span></div>
+      <div class="ag"><b>Observability correlation</b><span>Service status, metrics, dependencies</span></div>
+      <div class="ag"><b>Repository analysis</b><span>Reads and searches the code, recent commits</span></div></div>
+    <div class="squad" style="border-top:3px solid var(--violet)"><h4>Diagnose</h4>
+      <div class="ag"><b>Knowledge retrieval</b><span>Runbooks and prior resolutions from Azure AI Search</span></div>
+      <div class="ag"><b>Root-cause analysis</b><span>Weighs hypotheses, evidence and confidence</span></div></div>
+    <div class="squad" style="border-top:3px solid var(--green)"><h4>Remediate &amp; validate</h4>
+      <div class="ag"><b>Remediation</b><span>Exact edits checked against the real files</span></div>
+      <div class="ag"><b>Test engineering</b><span>Test cases that fail before and pass after</span></div>
+      <div class="ag"><b>Security analysis</b><span>Security impact of cause and fix</span></div>
+      <div class="ag"><b>Validation</b><span>Quality gates and acceptance criteria</span></div></div>
+    <div class="squad" style="border-top:3px solid var(--amber)"><h4>Govern &amp; release</h4>
+      <div class="ag"><b>Change risk</b><span>Blast radius and rollback readiness</span></div>
+      <div class="ag"><b>Release coordination</b><span>Prepares the human-approved release</span></div>
+      <div class="ag"><b>Incident summary</b><span>Outcome, evidence and lessons learned</span></div></div>
+  </div>
+
+  <h3>Read-only investigation tools (13)</h3>
+  <p><code>get_ticket</code> · <code>list_evidence</code> · <code>read_evidence</code> · <code>search_logs</code> · <code>list_log_files</code> · <code>read_log</code> · <code>get_service_status</code> · <code>list_changes</code> · <code>list_repo_files</code> · <code>read_repo_file</code> · <code>search_repo</code> · <code>get_error_groups</code> · <code>search_knowledge</code>. Results are size-capped, secrets are redacted, access is confined to the incident's own data, and each agent receives only the subset its role needs.</p>
+
+  <h3>Human gates</h3>
+  <table class="tight">
+    <tr><th style="width:18%">Gate</th><th style="width:30%">Who may decide</th><th>Rule</th></tr>
+    <tr><td>Team</td><td>Incident manager or permitted role</td><td>Approve, add or remove specialists before work starts.</td></tr>
+    <tr><td>Root cause</td><td>Permitted role</td><td>Evidence and confidence shown; below 0.6 the gate warns and recommends rejection.</td></tr>
+    <tr><td>Fix</td><td>Change approver — <b>not</b> the mission starter</td><td>The exact diff and what will happen on approval are shown; enforced in the API and again in the Tool Gateway.</td></tr>
+    <tr><td>Outcome</td><td>Permitted role</td><td>Resolve (only if measured), hand over to the owning team, iterate, or escalate.</td></tr>
+  </table>
+
+  <h3>Mission lifecycle</h3>
+  <div class="states">
+    <span class="x">Analysing</span><span class="a">→</span><span class="x h">Awaiting team approval</span><span class="a">→</span><span class="x">Working</span><span class="a">→</span><span class="x h">Awaiting decision: root cause</span><span class="a">→</span><span class="x">Working</span><span class="a">→</span><span class="x h">Awaiting decision: fix</span><span class="a">→</span><span class="x h">Resolution review</span><span class="a">→</span><span class="x end">Resolved (measured)</span><span class="x end">Solution ready — handed over</span><span class="x">Escalated</span><span class="x">Cancelled</span>
+  </div>
+  <p class="footer-note" style="margin-top:2mm">A server restart marks running work as Paused, resumable; operations with uncertain outcome require manual review.</p>
+</section>
+
+<!-- ============================== 8. SECURITY ============================== -->
+<section class="page">
+  <div class="kicker">Section 8</div>
+  <h2><span class="n">8</span>Security, governance &amp; human oversight</h2>
+  <p class="lead">The central safety idea: <b>AI reasoning is separated from execution.</b> Agents can read evidence but cannot change anything; changes need people, and the gateway re-checks what the people approved.</p>
+
+  <div class="zones">
+    <div class="z1"><h4>AI reasoning zone (read-only)</h4>
+      <ol><li>Orchestrator and specialist agents</li><li>13 read-only, confined, redacted tools</li><li>Findings, root cause, exact edits</li><li>Untrusted input labelled as data</li></ol></div>
+    <div class="z2"><h4>Governance boundary</h4>
+      <ol><li>Policy &amp; risk: data classification, confidence threshold, change-risk review</li><li>Human approval of team and root cause</li><li>Fix approved by a <b>different person</b></li><li>Tool Gateway: allow-listed action, persisted approval, approver ≠ starter, SHA-256 of the approved change, once per approval</li></ol></div>
+    <div class="z3"><h4>Controlled execution</h4>
+      <ol><li>Pull request on a new branch (never merged, never <code>main</code>)</li><li>Sandbox configuration change, then re-measured</li><li>Every request — allowed or denied — logged</li><li>Validation before "Resolved"</li></ol></div>
+  </div>
+
+  <table class="tight">
+    <tr><th style="width:22%">Area</th><th>Implemented controls</th></tr>
+    <tr><td>Identity &amp; access</td><td>Entra ID Easy Auth in front of every page and API (only the health check is open); user-assigned managed identity for Foundry, AI Search, Key Vault and the registry — no keys in code.</td></tr>
+    <tr><td>Secrets</td><td>Key Vault references through the identity; GitHub token only via environment; CI/CD with OIDC, no stored cloud password; secrets redacted before storage, AI calls, tool results and reports.</td></tr>
+    <tr><td>Roles &amp; duties</td><td>8 roles with scoped permissions; separation of duties for fix approval and knowledge approval.</td></tr>
+    <tr><td>Least privilege</td><td>Per-agent tool allow-lists; agents cannot write, run or deploy anything.</td></tr>
+    <tr><td>Input safety</td><td>File type and size allow-lists; ZIPs inspected in memory and never unpacked; absolute paths, <code>..</code>, links, encrypted entries and zip bombs refused; uploaded code is never executed.</td></tr>
+    <tr><td>Prompt injection</td><td>Tickets, logs and code are marked as untrusted data in every agent instruction; the real defence is that agents have no write tools and every action passes the gates and the gateway.</td></tr>
+    <tr><td>Web security</td><td>HttpOnly and Secure cookies, hashed session tokens, CSRF header, rate limiting, restricted CORS, path-safe static serving, non-root container.</td></tr>
+    <tr><td>Audit &amp; traceability</td><td>Append-only audit of every decision, approval, tool call, gateway decision and status change; OpenTelemetry traces in Application Insights.</td></tr>
+  </table>
+  <div class="note amber"><b>Known limits:</b> in the demo, people choose a role after Entra sign-in, so separation of duties is enforced between roles rather than between individual Entra identities mapped to app roles; the workspace is single-tenant; security scanning uses built-in static rules rather than a dedicated SAST tool. All are on the roadmap (section 10).</div>
+</section>
+
+<!-- ============================== 9. DEMO (1) ============================== -->
+<section class="page">
+  <div class="kicker">Section 9</div>
+  <h2><span class="n">9</span>Implementation &amp; working demonstration</h2>
+  <p>The screens below are from the recorded run shown in the demo video: a real Node.js blog project and its real crash log, investigated by real Azure AI Foundry agents in a workspace that contains no demonstration data.</p>
+  <div class="shot2">
+    <figure><img src="img/c_intake.png"><figcaption><b>Figure 3 — Intake.</b> Four ways to hand over evidence; the ZIP is checked without unpacking.</figcaption></figure>
+    <figure><img src="img/c_error.png" style="max-height:110mm;object-fit:cover;object-position:top"><figcaption><b>Figure 4 — Error intelligence.</b> The CastError is grouped and traced to <code>app.js</code> line 49.</figcaption></figure>
+  </div>
+  <div class="shot2">
+    <figure><img src="img/c_team.png"><figcaption><b>Figure 5 — Dynamic team.</b> The Orchestrator proposes 3 specialists and explains why 10 are left out; a person approves.</figcaption></figure>
+    <figure><img src="img/c_rootcause.png"><figcaption><b>Figure 6 — Root-cause gate.</b> Cause, evidence IDs and confidence 0.95; the person approves or rejects with a reason.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================== 9. DEMO (2) ============================== -->
+<section class="page">
+  <div class="kicker">Section 9 · continued</div>
+  <div class="shot2">
+    <figure><img src="img/c_fix.png"><figcaption><b>Figure 7 — Exact fix with separation of duties.</b> The diff is checked against the current files; the mission starter cannot approve it.</figcaption></figure>
+    <div>
+      <figure><img src="img/c_testing.png"><figcaption><b>Figure 8 — Measured result.</b> Payment API sandbox: the failed run before the fix and the passing run after it.</figcaption></figure>
+      <figure><img src="img/c_gateway.png"><figcaption><b>Figure 9 — Tool Gateway log.</b> Each action, its incident, its approver and its result; each ran exactly once.</figcaption></figure>
+    </div>
+  </div>
+  <figure><img src="img/c_memory.png"><figcaption><b>Figure 10 — Organizational memory.</b> A new incident with the same error: "this error was resolved before in KB-1290C212" is passed to the agents as context.</figcaption></figure>
+
+  <h3>Evidence tests</h3>
+  <table class="tight">
+    <tr><th style="width:22%">Test</th><th>Input</th><th>Result</th></tr>
+    <tr><td>1 · Real project, real log</td><td>Node.js blog ZIP + crash log</td><td>CastError grouped and located at <code>app.js:49</code>; verified diff adding ID validation; root cause confidence 0.95.</td></tr>
+    <tr><td>2 · Trap ticket</td><td>A symptom the code cannot produce</td><td>"Cause not in this service", no fix proposed, escalated to a person (after a first run exposed a weakness that we fixed in code).</td></tr>
+    <tr><td>3 · Pull request</td><td>Private copy of a Django app</td><td>After second-person approval, a PR on a new branch with cause, change and approvers; nothing merged.</td></tr>
+    <tr><td>4 · Measured resolution</td><td>Payment API sandbox, 50 concurrent requests</td><td>10 % failed → 0 failures after the approved change through the gateway; 80 s report to recovery; status Resolved (measured).</td></tr>
+    <tr><td>5 · Organizational memory</td><td>Second incident, same error</td><td>Resolution approved by another person, indexed in Azure AI Search, recalled by error fingerprint.</td></tr>
+    <tr><td>6 · Cloud run</td><td>Public GitHub repository on the Azure deployment</td><td>Full mission to "Solution ready" with real Foundry agents and no fallbacks; traces in Application Insights.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== 10. FEASIBILITY ============================== -->
+<section class="page" style="font-size:8.9pt">
+  <div class="kicker">Section 10</div>
+  <h2><span class="n">10</span>Feasibility, scalability &amp; deployment</h2>
+  <h3 style="margin-top:0">Well-architected on six pillars</h3>
+  <table class="tight">
+    <tr><th style="width:21%">Pillar</th><th>Evidence in the deployed system</th><th style="width:28%">Azure services</th></tr>
+    <tr><td>Secure</td><td>Human gates, separation of duties, a Tool Gateway that re-checks approvals, keyless access</td><td>Entra ID, managed identity, Key Vault</td></tr>
+    <tr><td>Reliable</td><td>Health probes restart the app; every fix is measured; labelled fallbacks instead of invented answers</td><td>Container Apps, Azure Files</td></tr>
+    <tr><td>Efficient</td><td>Only the agents an incident needs; least-privilege tools; agents in parallel per step</td><td>AI Foundry, gpt-4.1-mini</td></tr>
+    <tr><td>Cost optimized</td><td>About $70 a month; AI Search free tier; a daily agent-run budget caps model spend</td><td>Container Apps, AI Search</td></tr>
+    <tr><td>Operational excellence</td><td>Traces for every agent and tool; full audit trail; health-gated releases through GitHub Actions</td><td>Application Insights, Log Analytics</td></tr>
+    <tr><td>Sustainable</td><td>Managed, shared capacity; no servers of our own; no idle agents doing work</td><td>Container Apps, AI Foundry</td></tr>
+  </table>
+
+  <h3>Scaling path: today, and at scale</h3>
+  <div class="diagram">[[SVG:scaling]]</div>
+  <h3>Every deploy is tested and health-checked</h3>
+  <div class="diagram">[[SVG:pipeline]]</div>
+
+  <p class="footer-note" style="margin-top:2mm"><b>Next to build:</b> an isolated test runner (Container Apps jobs) · live ServiceNow, Jira, Log Analytics and Splunk connectors · Entra groups mapped to roles, one workspace per client · queue-based mission workers on PostgreSQL.</p>
+</section>
+
+<!-- ============================== VERIFICATION ============================== -->
+<section class="page">
+  <div class="kicker">Appendix</div>
+  <h2>Verification checklist</h2>
+  <p>Every claim in this report can be checked in the working system or the demo video.</p>
+  <table class="check">
+    <tr><th>#</th><th style="width:30%">Claim</th><th>How to verify</th><th style="width:18%">Video chapter</th></tr>
+    <tr><td>1</td><td>Real workspace, no demo data</td><td>Every page shows only records created during the session; unmeasured values show "—".</td><td>Live: intake</td></tr>
+    <tr><td>2</td><td>Agents investigate real evidence</td><td>Create an incident from a log and a ZIP or repository, start a mission, open the activity and tool-call trail.</td><td>Live: investigation</td></tr>
+    <tr><td>3</td><td>Dynamic team formation</td><td>The team gate lists the proposed specialists and those left out, with reasons.</td><td>Live: investigation</td></tr>
+    <tr><td>4</td><td>Exact, checked fix</td><td>The fix gate shows the diff and "Checked against the current files".</td><td>Live: fix and approval</td></tr>
+    <tr><td>5</td><td>Separation of duties</td><td>Approving as the mission starter is blocked; another role can approve.</td><td>Live: fix and approval</td></tr>
+    <tr><td>6</td><td>Governed execution</td><td>Change &amp; release → Tool Gateway log: action, approver, result.</td><td>Live: verified result</td></tr>
+    <tr><td>7</td><td>Measured outcome</td><td>Testing &amp; validation: failed run before, passing run after.</td><td>Live: verified result</td></tr>
+    <tr><td>8</td><td>Organizational memory</td><td>Approve the knowledge record; a new incident with the same error shows the memory event.</td><td>Live: organizational memory</td></tr>
+    <tr><td>9</td><td>Azure-native and keyless</td><td>Administration shows live checks of Foundry, AI Search (record count), Key Vault (secret names), tracing.</td><td>Built on Microsoft Azure</td></tr>
+    <tr><td>10</td><td>Traced</td><td>Application Insights shows <code>invoke_agent</code>, <code>execute_tool</code> and <code>tool_gateway</code> spans.</td><td>Technical architecture</td></tr>
+    <tr><td>11</td><td>Quality</td><td>178 offline backend tests and 13 Playwright browser tests; pipeline tests before deploy.</td><td>—</td></tr>
+  </table>
+
+  <h3>Demo video chapters</h3>
+  <p>Opening · Built on Microsoft Azure · Technical architecture · Six pillars · Live: intake · Live: investigation · Live: fix and approval · Live: verified result · Live: organizational memory · Where it pays off · Business value · Close. The video is 4 minutes 54 seconds, recorded on the working system, with burned-in captions and a separate subtitle file.</p>
+
+  <h3>Responsible AI statement</h3>
+  <p>All data used is synthetic or authorized: our own sample projects, their logs, and an isolated Payment API sandbox. AI output varies between runs; the human gates, the checked diff, the measured validation and the Tool Gateway are the controls that make the outcome safe regardless. Nothing is merged or deployed by the agents.</p>
+
+  <div class="card soft" style="margin-top:6mm;text-align:center;padding:6mm">
+    <div style="font-size:22pt;font-weight:800;color:var(--ink);letter-spacing:-0.5pt">Behave <span class="red">Kyndryl</span></div>
+    <div style="font-size:10.5pt;margin-top:1.5mm">Investigate. Fix. Verify. Deliver.</div>
+    <div style="font-size:9pt;margin-top:3mm;color:var(--muted)">Team <span class="team" style="color:var(--ink)">Hac<span class="red">Kyn</span></span></div>
+  </div>
+</section>
+
+</body>
+</html>

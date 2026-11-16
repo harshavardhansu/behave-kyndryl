@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 200" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5341d"/></marker></defs>
+<rect x="6" y="10" width="310" height="176" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="6" y1="10" x2="316" y2="10" stroke="#111111" stroke-width="2.2"/>
+<text x="20" y="40" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Monitoring and AIOps</text>
+<text x="20" y="70" font-size="12" font-weight="600" fill="#111111" text-anchor="start">✓ detects and correlates alerts</text>
+<text x="20" y="104" font-size="12" font-weight="700" fill="#e5341d" text-anchor="start">✗ missing</text>
+<text x="36" y="126" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">does not read the code,</text>
+<text x="36" y="143" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">propose or verify a fix</text>
+<rect x="336" y="10" width="310" height="176" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="336" y1="10" x2="646" y2="10" stroke="#111111" stroke-width="2.2"/>
+<text x="350" y="40" font-size="14" font-weight="700" fill="#111111" text-anchor="start">AI chat assistants</text>
+<text x="350" y="70" font-size="12" font-weight="600" fill="#111111" text-anchor="start">✓ explain an error message</text>
+<text x="350" y="104" font-size="12" font-weight="700" fill="#e5341d" text-anchor="start">✗ missing</text>
+<text x="366" y="126" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">no access to evidence,</text>
+<text x="366" y="143" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">no governance, no memory</text>
+<rect x="666" y="10" width="310" height="176" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="666" y1="10" x2="976" y2="10" stroke="#111111" stroke-width="2.2"/>
+<text x="680" y="40" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Runbook automation</text>
+<text x="680" y="70" font-size="12" font-weight="600" fill="#111111" text-anchor="start">✓ runs known procedures</text>
+<text x="680" y="104" font-size="12" font-weight="700" fill="#e5341d" text-anchor="start">✗ missing</text>
+<text x="696" y="126" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">only known problems;</text>
+<text x="696" y="143" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">cannot investigate new ones</text>
+<rect x="996" y="10" width="310" height="176" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="996" y1="10" x2="1306" y2="10" stroke="#111111" stroke-width="2.2"/>
+<text x="1010" y="40" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Manual war rooms</text>
+<text x="1010" y="70" font-size="12" font-weight="600" fill="#111111" text-anchor="start">✓ human judgement</text>
+<text x="1010" y="104" font-size="12" font-weight="700" fill="#e5341d" text-anchor="start">✗ missing</text>
+<text x="1026" y="126" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">slow, expert-dependent,</text>
+<text x="1026" y="143" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">inconsistent, undocumented</text>
+</svg>

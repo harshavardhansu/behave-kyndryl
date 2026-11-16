@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 652" font-family="-apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d7873"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker></defs>
+<rect x="0" y="0" width="190" height="58" rx="6" fill="#e2efec" stroke="#1f5a61" stroke-width="1.6"/>
+<text x="12" y="25.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">People</text>
+<text x="12" y="43.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">8 roles</text>
+<path d="M95,58 L95,88" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="0" y="88" width="190" height="64" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="12" y="116.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Microsoft Entra ID</text>
+<text x="12" y="134.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">sign-in</text>
+<path d="M190,120 L222,120" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="222" y="0" width="444" height="482" rx="8" fill="#f4f9f8" stroke="#a9cfc7" stroke-width="1.6"/>
+<text x="238" y="26" font-size="15" font-weight="700" fill="#287079" text-anchor="start">Azure Container Apps</text>
+<rect x="238" y="40" width="412" height="46" rx="6" fill="#ffffff" stroke="#cfcbc6" stroke-width="1.6"/>
+<text x="250" y="59.55" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Web app</text>
+<text x="250" y="77.3" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">React 19, War Room, gates, reports</text>
+<path d="M444,86 L444,98" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="238" y="98" width="412" height="46" rx="6" fill="#ffffff" stroke="#cfcbc6" stroke-width="1.6"/>
+<text x="250" y="117.55" font-size="15" font-weight="700" fill="#002313" text-anchor="start">REST API /api/v1</text>
+<text x="250" y="135.3" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">FastAPI, strict schemas, roles</text>
+<path d="M444,144 L444,156" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="238" y="156" width="412" height="50" rx="6" fill="#1f5a61" stroke="#1f5a61" stroke-width="1.6"/>
+<text x="250" y="177.55" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">Mission engine</text>
+<text x="250" y="195.3" font-size="12.5" font-weight="400" fill="#e6f0ee" text-anchor="start">runs the plan, pauses at gates</text>
+<path d="M338,206 L338,222" fill="none" stroke="#1f5a61" stroke-width="2" marker-end="url(#h)"/>
+<path d="M550,206 L550,222" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="238" y="222" width="200" height="76" rx="6" fill="#1f5a61" stroke="#1f5a61" stroke-width="1.6"/>
+<text x="250" y="248.3" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">Tool Gateway</text>
+<text x="250" y="266.05" font-size="12.5" font-weight="400" fill="#e6f0ee" text-anchor="start">only way to change</text>
+<text x="250" y="282.55" font-size="12.5" font-weight="400" fill="#e6f0ee" text-anchor="start">anything, runs once</text>
+<rect x="450" y="222" width="200" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="462" y="248.3" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Error intelligence</text>
+<text x="462" y="266.05" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">fingerprints,</text>
+<text x="462" y="282.55" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">links to code lines</text>
+<rect x="238" y="312" width="200" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="250" y="338.3" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Connectors</text>
+<text x="250" y="356.05" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">GitHub, uploads, ZIPs;</text>
+<text x="250" y="372.55" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">read-only</text>
+<rect x="450" y="312" width="200" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="462" y="338.3" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Knowledge search</text>
+<text x="462" y="356.05" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">approved resolutions</text>
+<text x="462" y="372.55" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">by fingerprint</text>
+<rect x="450" y="402" width="200" height="64" rx="6" fill="#ffffff" stroke="#cfcbc6" stroke-width="1.6"/>
+<text x="462" y="430.55" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Store and audit</text>
+<text x="462" y="448.3" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">every decision</text>
+<rect x="698" y="0" width="302" height="298" rx="8" fill="#1f5a61" stroke="#1f5a61" stroke-width="1.8"/>
+<text x="714" y="28" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Azure AI Foundry</text>
+<text x="714" y="54" font-size="13.5" font-weight="400" fill="#e6f0ee" text-anchor="start">Agent Service: Orchestrator</text>
+<text x="714" y="73" font-size="13.5" font-weight="400" fill="#e6f0ee" text-anchor="start">+ 13 specialist agents</text>
+<text x="714" y="92" font-size="13.5" font-weight="400" fill="#e6f0ee" text-anchor="start">Models: advanced reasoning (6)</text>
+<text x="714" y="111" font-size="13.5" font-weight="400" fill="#e6f0ee" text-anchor="start">and fast (8), Azure OpenAI</text>
+<text x="714" y="130" font-size="13.5" font-weight="400" fill="#e6f0ee" text-anchor="start">Agents ask for read tools only;</text>
+<text x="714" y="149" font-size="13.5" font-weight="400" fill="#e6f0ee" text-anchor="start">the app runs them and checks</text>
+<text x="714" y="168" font-size="13.5" font-weight="400" fill="#e6f0ee" text-anchor="start">every answer against a schema.</text>
+<path d="M650,181 L698,181" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="698" y="312" width="302" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="710" y="346.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Azure AI Search</text>
+<text x="710" y="364.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">organisational memory</text>
+<path d="M650,350 L698,350" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="698" y="402" width="302" height="64" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="710" y="430.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Azure Files</text>
+<text x="710" y="448.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">database and backups</text>
+<path d="M650,434 L698,434" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="0" y="236" width="190" height="152" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="12" y="283.8" font-size="15" font-weight="700" fill="#002313" text-anchor="start">GitHub</text>
+<text x="12" y="301.55" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">repositories read as</text>
+<text x="12" y="318.05" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">snapshots; fixes as a</text>
+<text x="12" y="334.55" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">pull request, never</text>
+<text x="12" y="351.05" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">merged</text>
+<path d="M190,350 L238,350" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="0" y="410" width="190" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="12" y="436.3" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Payment API</text>
+<text x="12" y="454.05" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">sandbox: change,</text>
+<text x="12" y="470.55" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">then re-measure</text>
+<path d="M238,260 L190,260" fill="none" stroke="#1f5a61" stroke-width="2" marker-end="url(#h)"/>
+<path d="M206,260 L206,340 M206,360 L206,448" fill="none" stroke="#1f5a61" stroke-width="2"/>
+<path d="M206,448 L190,448" fill="none" stroke="#1f5a61" stroke-width="2" marker-end="url(#h)"/>
+<text x="0" y="528" font-size="14" font-weight="700" fill="#002313" text-anchor="start">Platform, reached with a managed identity (no keys in code)</text>
+<rect x="0" y="542" width="190" height="58" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="12" y="567.39" font-size="14.5" font-weight="700" fill="#002313" text-anchor="start">Managed identity</text>
+<text x="12" y="585.14" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">keyless</text>
+<rect x="202" y="542" width="190" height="58" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="214" y="567.39" font-size="14.5" font-weight="700" fill="#002313" text-anchor="start">Key Vault</text>
+<text x="214" y="585.14" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">secrets</text>
+<rect x="404" y="542" width="190" height="58" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="416" y="567.39" font-size="14.5" font-weight="700" fill="#002313" text-anchor="start">App Insights</text>
+<text x="416" y="585.14" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">traces</text>
+<rect x="606" y="542" width="190" height="58" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="618" y="567.39" font-size="14.5" font-weight="700" fill="#002313" text-anchor="start">Container Registry</text>
+<text x="618" y="585.14" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">images</text>
+<rect x="808" y="542" width="190" height="58" rx="6" fill="#ffffff" stroke="#cfcbc6" stroke-width="1.6"/>
+<text x="820" y="567.39" font-size="14.5" font-weight="700" fill="#002313" text-anchor="start">GitHub Actions</text>
+<text x="820" y="585.14" font-size="12.5" font-weight="400" fill="#57534f" text-anchor="start">CI/CD, OIDC</text>
+</svg>

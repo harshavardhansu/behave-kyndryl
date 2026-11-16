@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 336" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5341d"/></marker></defs>
+<text x="572.5" y="30" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">AI chat</text>
+<text x="777.5" y="30" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">AIOps alerting</text>
+<text x="982.5" y="30" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">Runbooks</text>
+<text x="1187.5" y="30" font-size="13" font-weight="700" fill="#e5341d" text-anchor="middle">Behave Kyndryl</text>
+<line x1="6" y1="44" x2="1294" y2="44" stroke="#111111" stroke-width="1.6"/>
+<text x="10" y="73" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Investigates real logs and code</text>
+<circle cx="572.5" cy="68" r="10" fill="none" stroke="#111111" stroke-width="1.6"/>
+<path d="M572.5,58 A10,10 0 0 1 572.5,78 z" fill="#111111"/>
+<circle cx="777.5" cy="68" r="10" fill="none" stroke="#111111" stroke-width="1.6"/>
+<path d="M777.5,58 A10,10 0 0 1 777.5,78 z" fill="#111111"/>
+<circle cx="982.5" cy="68" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="1187.5" cy="68" r="11" fill="#e5341d"/>
+<text x="1187.5" y="73" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<line x1="6" y1="90" x2="1294" y2="90" stroke="#d0d0d0"/>
+<text x="10" y="119" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Exact, verified fix</text>
+<circle cx="572.5" cy="114" r="10" fill="none" stroke="#111111" stroke-width="1.6"/>
+<path d="M572.5,104 A10,10 0 0 1 572.5,124 z" fill="#111111"/>
+<circle cx="777.5" cy="114" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="982.5" cy="114" r="10" fill="none" stroke="#111111" stroke-width="1.6"/>
+<path d="M982.5,104 A10,10 0 0 1 982.5,124 z" fill="#111111"/>
+<circle cx="1187.5" cy="114" r="11" fill="#e5341d"/>
+<text x="1187.5" y="119" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<line x1="6" y1="136" x2="1294" y2="136" stroke="#d0d0d0"/>
+<text x="10" y="165" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Human approval, separation of duties</text>
+<circle cx="572.5" cy="160" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="777.5" cy="160" r="10" fill="none" stroke="#111111" stroke-width="1.6"/>
+<path d="M777.5,150 A10,10 0 0 1 777.5,170 z" fill="#111111"/>
+<circle cx="982.5" cy="160" r="10" fill="none" stroke="#111111" stroke-width="1.6"/>
+<path d="M982.5,150 A10,10 0 0 1 982.5,170 z" fill="#111111"/>
+<circle cx="1187.5" cy="160" r="11" fill="#e5341d"/>
+<text x="1187.5" y="165" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<line x1="6" y1="182" x2="1294" y2="182" stroke="#d0d0d0"/>
+<text x="10" y="211" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Governed execution with audit</text>
+<circle cx="572.5" cy="206" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="777.5" cy="206" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="982.5" cy="206" r="10" fill="none" stroke="#111111" stroke-width="1.6"/>
+<path d="M982.5,196 A10,10 0 0 1 982.5,216 z" fill="#111111"/>
+<circle cx="1187.5" cy="206" r="11" fill="#e5341d"/>
+<text x="1187.5" y="211" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<line x1="6" y1="228" x2="1294" y2="228" stroke="#d0d0d0"/>
+<text x="10" y="257" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Measured outcome</text>
+<circle cx="572.5" cy="252" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="777.5" cy="252" r="10" fill="none" stroke="#111111" stroke-width="1.6"/>
+<path d="M777.5,242 A10,10 0 0 1 777.5,262 z" fill="#111111"/>
+<circle cx="982.5" cy="252" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="1187.5" cy="252" r="11" fill="#e5341d"/>
+<text x="1187.5" y="257" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<line x1="6" y1="274" x2="1294" y2="274" stroke="#d0d0d0"/>
+<text x="10" y="303" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Learns from every resolution</text>
+<circle cx="572.5" cy="298" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="777.5" cy="298" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="982.5" cy="298" r="10" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+<circle cx="1187.5" cy="298" r="11" fill="#e5341d"/>
+<text x="1187.5" y="303" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<line x1="6" y1="320" x2="1294" y2="320" stroke="#d0d0d0"/>
+</svg>

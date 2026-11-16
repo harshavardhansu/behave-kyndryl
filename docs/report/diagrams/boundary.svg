@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5341d"/></marker></defs>
+<rect x="10" y="10" width="290" height="250" rx="3" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="26" y="40" font-size="15" font-weight="700" fill="#111111" text-anchor="start">AI reasoning</text>
+<text x="26" y="72" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Orchestrator and 13 specialists</text>
+<text x="26" y="98" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">13 read-only tools, redacted output</text>
+<text x="26" y="124" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Tickets, logs and code treated</text>
+<text x="26" y="150" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">as untrusted data</text>
+<text x="26" y="176" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Output: findings, a root cause,</text>
+<text x="26" y="202" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">exact edits. Nothing runs.</text>
+<rect x="355" y="10" width="290" height="250" rx="3" fill="#fff1ee" stroke="#e5341d" stroke-width="2"/>
+<text x="371" y="40" font-size="15" font-weight="700" fill="#e5341d" text-anchor="start">People decide</text>
+<text x="371" y="72" font-size="12.2" font-weight="400" fill="#111111" text-anchor="start">Approve the team</text>
+<text x="371" y="98" font-size="12.2" font-weight="400" fill="#111111" text-anchor="start">Approve the root cause</text>
+<text x="371" y="124" font-size="12.2" font-weight="400" fill="#111111" text-anchor="start">A different person approves the fix</text>
+<text x="371" y="150" font-size="12.2" font-weight="400" fill="#111111" text-anchor="start">Decide the outcome</text>
+<text x="371" y="176" font-size="12.2" font-weight="400" fill="#111111" text-anchor="start"></text>
+<text x="371" y="202" font-size="12.2" font-weight="400" fill="#111111" text-anchor="start">Every decision: who, when, why</text>
+<rect x="700" y="10" width="290" height="250" rx="3" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="716" y="40" font-size="15" font-weight="700" fill="#111111" text-anchor="start">Controlled execution</text>
+<text x="716" y="72" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Tool Gateway checks the stored</text>
+<text x="716" y="98" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">approval, the approver and the</text>
+<text x="716" y="124" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">SHA-256 of the change</text>
+<text x="716" y="150" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Runs it once. Refusals are logged.</text>
+<text x="716" y="176" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">PR on a new branch, never main</text>
+<text x="716" y="202" font-size="12.2" font-weight="400" fill="#4a4a4a" text-anchor="start">Sandbox change, then re-measured</text>
+<path d="M300,135 L355,135" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M645,135 L700,135" fill="none" stroke="#e5341d" stroke-width="2" marker-end="url(#ahr)"/>
+<text x="500" y="296" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">Agents can read. They cannot write, run or deploy anything.</text>
+<text x="500" y="318" font-size="12.5" font-weight="400" fill="#4a4a4a" text-anchor="middle">A change exists only after people approve it, and only the Tool Gateway can carry it out.</text>
+</svg>

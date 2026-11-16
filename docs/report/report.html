@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Behave Kyndryl · Project Report · Team HacKyn · Agentic AI Kyndryl U.S. Hackathon</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 16mm 15mm; }
+  :root {
+    --ink: #002313; --ink2: #2b2e2c; --muted: #57534f; --line: #e2dfdb; --soft: #f5f4f2;
+    --red: #287079;
+    /* one colour family, the deck's Kyndryl teal; a deeper teal marks people and governed change */
+    --pri: #287079; --pri-t: #eef6f4; --sec: #1f5a61; --sec-t: #e2efec;
+    --ai: var(--pri); --ai-t: var(--pri-t); --az: var(--pri); --az-t: var(--pri-t); --da: var(--pri); --da-t: var(--pri-t); --ok: var(--pri); --ok-t: var(--pri-t);
+    --hu: var(--sec); --hu-t: var(--sec-t); --ga: var(--sec); --ga-t: var(--sec-t);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: var(--ink2); font-size: 10.2pt; line-height: 1.5;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  h2, h3, h4 { color: var(--ink); margin: 0; }
+  .kicker { font-size: 8.4pt; letter-spacing: 1.6pt; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 1.5mm; }
+  h2 { font-size: 20pt; letter-spacing: -0.2pt; line-height: 1.2; margin: 0 0 3.5mm; }
+  h2 .n { color: var(--red); margin-right: 2.5mm; }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2.5mm; }
+  h4 { font-size: 11pt; margin: 0 0 1mm; }
+  p { margin: 0 0 2.5mm; }
+  .lead { font-size: 11.4pt; color: var(--ink2); margin-bottom: 5mm; }
+  b { color: var(--ink); }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 9pt; background: #f2f1ee; padding: 0 3px; border-radius: 3px; }
+  .diagram { margin: 2mm 0 4mm; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; }
+  .card { border: 1.4px solid var(--line); border-radius: 7px; padding: 3.2mm 3.6mm; background: #fff; }
+  .card h4 { margin-bottom: 1.2mm; }
+  .card p { margin: 0; font-size: 9.8pt; color: var(--muted); line-height: 1.45; }
+  .card .k { font-size: 8pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; margin-bottom: 1mm; }
+  .ai { border-color: var(--ai); background: var(--ai-t); } .ai .k, .ai h4.c { color: var(--ai); }
+  .hu { border-color: var(--hu); background: var(--hu-t); } .hu .k, .hu h4.c { color: var(--hu); }
+  .ga { border-color: var(--ga); background: var(--ga-t); } .ga .k, .ga h4.c { color: var(--ga); }
+  .az { border-color: var(--az); background: var(--az-t); } .az .k, .az h4.c { color: var(--az); }
+  .da { border-color: var(--da); background: var(--da-t); } .da .k, .da h4.c { color: var(--da); }
+  .ok { border-color: var(--ok); background: var(--ok-t); } .ok .k, .ok h4.c { color: var(--ok); }
+  .stat { border: 1.4px solid var(--line); border-left: 4px solid var(--ok); border-radius: 7px; padding: 3mm 3.6mm; }
+  .stat .v { font-size: 18pt; white-space: nowrap; font-weight: 700; color: var(--ink); line-height: 1.05; }
+  .stat .l { font-size: 9.4pt; color: var(--muted); margin-top: 1.2mm; line-height: 1.35; }
+  .stat .t { font-size: 8pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; color: var(--ok); }
+  .stat.b { border-left-color: var(--ai); } .stat.b .t { color: var(--ai); }
+  table { width: 100%; border-collapse: collapse; font-size: 9.6pt; margin: 1mm 0 3mm; }
+  th { text-align: left; font-weight: 700; color: var(--ink); background: var(--soft); border-bottom: 1.5px solid #002313; padding: 2mm 2.4mm; }
+  td { border-bottom: 1px solid var(--line); padding: 2mm 2.4mm; vertical-align: top; }
+  td:first-child { font-weight: 600; color: var(--ink); }
+  .yes { color: var(--ok); font-weight: 700; } .part { color: var(--hu); font-weight: 700; } .nope { color: #a8a29c; }
+  td.c { text-align: center; font-size: 11pt; }
+  .st-p { color: var(--ok); font-weight: 700; } .st-n { color: var(--hu); font-weight: 700; }
+  figure { margin: 0 0 3mm; }
+  figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 1.4mm; line-height: 1.35; }
+  figcaption b { color: var(--ink); }
+  .note { border-left: 4px solid var(--hu); background: var(--hu-t); padding: 2.6mm 3.4mm; border-radius: 0 7px 7px 0; font-size: 9.8pt; margin: 3mm 0; }
+  .formula { display: flex; align-items: center; gap: 2.5mm; margin: 1mm 0 3mm; }
+  .formula .f { flex: 1; border: 1.4px solid var(--line); border-radius: 7px; padding: 2.4mm 2mm; text-align: center; }
+  .formula .f .v { font-size: 17pt; font-weight: 700; color: var(--ink); }
+  .formula .f .l { font-size: 8.6pt; color: var(--muted); }
+  .formula .op { font-size: 15pt; font-weight: 700; color: var(--muted); }
+  .formula .f.r { border-color: var(--ok); background: var(--ok-t); } .formula .f.r .v { color: var(--ok); }
+  .bars { margin: 2mm 0 1mm; }
+  .bar { display: grid; grid-template-columns: 26mm 1fr; align-items: center; gap: 3mm; margin-bottom: 2mm; font-size: 9.6pt; }
+  .bar .track { position: relative; height: 8mm; }
+  .bar .fill { height: 100%; border-radius: 4px; }
+  .bar .val { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: 9.8pt; }
+  .zones { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 3mm; margin: 2mm 0 4mm; }
+  .zones > div { border-radius: 7px; padding: 3.2mm 3.4mm; border: 1.4px solid; }
+  .zones ol { margin: 1.5mm 0 0; padding-left: 4.5mm; font-size: 9.6pt; } .zones li { margin-bottom: 1mm; }
+  .card .k, .card h4.c, .stat .t, .st-p, .st-n, .yes, .part, .formula .f.r .v, .zones h4 { color: var(--ink) !important; }
+  .card, .stat, .zones > div { border-width: 1.6px; }
+  .bk .b, .hk .b { color: #287079; } .bk .k, .hk .k { color: #ff462d; } .bk, .hk { font-weight: 700; white-space: nowrap; }
+  .close { margin-top: 6mm; border: 1.4px solid var(--line); border-radius: 7px; padding: 5mm; text-align: center; background: var(--soft); }
+
+  /* cover, matching the deck's title slide */
+  @page kcover { margin: 0; }
+  .kcover { page: kcover; position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #f2f1ee; }
+  .kcover .lines { position: absolute; right: 0; top: 0; width: 78mm; height: 297mm; object-fit: cover; object-position: 35% center; }
+  .kcover .kc-body { position: absolute; left: 16mm; top: 16mm; bottom: 16mm; width: 116mm; display: flex; flex-direction: column; font-family: Arial, Helvetica, sans-serif; }
+  .kcover .logo { width: 40mm; height: auto; display: block; margin-bottom: 14mm; }
+  .kcover .kc-red p { color: #ff462d; font-size: 13pt; line-height: 1.35; margin: 0 0 4.5mm; }
+  .kcover .kc-red .kc-title { font-size: 30pt; line-height: 1.1; margin: 4mm 0 4mm; }
+  .kcover .kc-team { margin-top: 18mm; font-size: 12pt; line-height: 1.5; color: #161616; }
+  .kcover .kc-team p { margin: 0; }
+  .kcover .kc-h { font-weight: 700; margin-top: 6mm !important; }
+  .kcover .kc-h:first-child { margin-top: 0 !important; font-size: 14pt; }
+  .kcover a { color: #287079; text-decoration: underline; }
+  .tight td, .tight th { padding-top: 1.5mm; padding-bottom: 1.5mm; }
+  .lh td, .lh th { text-align: center; } .lh td:first-child { text-align: left; }
+  .lh .g { display: inline-block; width: 11mm; height: 11mm; line-height: 9.4mm; border-radius: 50%; border: 0.8mm solid #0cce6b; color: #08803f; font-weight: 700; font-size: 10.5pt; background: #e8f9ef; }
+  .lh .g.w { width: 13mm; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER (matches the deck's title slide) ============================== -->
+<section class="page kcover">
+  <img class="lines" src="img/kyndryl-lines.png" alt="">
+  <div class="kc-body">
+    <img class="logo" src="img/kyndryl-logo.png" alt="Kyndryl">
+    <div class="kc-red">
+      <p>Use Case Theme &ndash; Application Managed Services (AMS)</p>
+      <p>Agentic AI Kyndryl U.S. Hackathon</p>
+      <p class="kc-title">Behave Kyndryl</p>
+      <p>A workspace where human decisions are amplified by a dynamic workforce of AI agents</p>
+    </div>
+    <div class="kc-team">
+      <p class="kc-h">Team [[HK]]</p>
+      <p class="kc-h">Team Leader</p>
+      <p>K S Rakul &amp; <a href="mailto:ks.rakul@kyndryl.com">ks.rakul@kyndryl.com</a></p>
+      <p class="kc-h">Team Members</p>
+      <p>Harshavardhan S U &amp; <a href="mailto:harshavardhan.su@kyndryl.com">harshavardhan.su@kyndryl.com</a></p>
+      <p>Vikram &amp; <a href="mailto:vikram1@kyndryl.com">vikram1@kyndryl.com</a></p>
+      <p>Srinidhi P &amp; <a href="mailto:srinidhi.p@kyndryl.com">srinidhi.p@kyndryl.com</a></p>
+      <p>Thanishtha J &amp; <a href="mailto:thanishtha.J@kyndryl.com">thanishtha.J@kyndryl.com</a></p>
+      <p class="kc-h">PoC</p>
+      <p style="font-size:10pt"><a href="https://behave-kyndryl.happyglacier-e926a380.westus3.azurecontainerapps.io">behave-kyndryl.happyglacier-e926a380.westus3.azurecontainerapps.io</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== EXECUTIVE SUMMARY ============================== -->
+<section class="page">
+  <div class="kicker">Executive summary</div>
+  <h2>Incidents investigated by AI agents, decided by people</h2>
+  <p class="lead">When an application fails, engineers lose hours collecting evidence. [[BK]] gives that work to a team of AI agents on Microsoft Azure and keeps every decision with people.</p>
+  <div class="diagram">[[SVG:v_execflow]]</div>
+
+  <div class="g4" style="margin-top:4mm">
+    <div class="stat"><div class="t">Measured</div><div class="v">80 s</div><div class="l">incident report to measured recovery</div></div>
+    <div class="stat"><div class="t">Measured</div><div class="v">10% → 0%</div><div class="l">failed requests, 50 concurrent users</div></div>
+    <div class="stat b"><div class="t">Built</div><div class="v">14 agents</div><div class="l">on Azure AI Foundry, 13 read-only tools</div></div>
+    <div class="stat b"><div class="t">Built</div><div class="v">4 gates</div><div class="l">the fix needs a second person</div></div>
+  </div>
+
+  <h3>Proved on real inputs</h3>
+  <div class="g3">
+    <div class="card ai"><div class="k">Real code</div><h4>Crash located</h4><p>Node.js blog traced to <code>app.js</code> line 49; fixed with a checked diff.</p></div>
+    <div class="card ok"><div class="k">Measured</div><h4>10% → 0% failures</h4><p>Payment API re-tested on the running service.</p></div>
+    <div class="card ga"><div class="k">Real delivery</div><h4>A pull request</h4><p>On a new branch of a private repository; nothing merged.</p></div>
+    <div class="card hu"><div class="k">Honest</div><h4>Trap ticket refused</h4><p>Cause not in the code: escalated, no invented fix.</p></div>
+    <div class="card da"><div class="k">Learning</div><h4>Same error recalled</h4><p>The next incident started from the approved fix.</p></div>
+    <div class="card az"><div class="k">Cloud</div><h4>Full run on Azure</h4><p>Real Foundry agents, no fallbacks, traced end to end.</p></div>
+  </div>
+
+  <h3>Where each criterion is answered</h3>
+  <table class="tight">
+    <tr><th style="width:36%">Criterion</th><th style="width:16%">Pages</th><th>Strongest evidence</th></tr>
+    <tr><td>Business value and impact</td><td>3, 6, 7</td><td>80 s measured recovery; savings model with stated assumptions</td></tr>
+    <tr><td>Innovation and originality</td><td>4, 5, 8</td><td>Teams per incident, checked fixes, zero-trust gateway</td></tr>
+    <tr><td>Technical architecture</td><td>9, 10</td><td>Azure-native, keyless, 14 Foundry agents</td></tr>
+    <tr><td>Security, scale, reliability</td><td>11, 14</td><td>AI kept apart from execution; 198 tests per deploy</td></tr>
+    <tr><td>Working prototype</td><td>12, 13, 16</td><td>Screens from the recorded run; verifiable claims</td></tr>
+    <tr><td>Quality and experience</td><td>15</td><td>Lighthouse 100 / 100 / 96 / 100, desktop and mobile</td></tr>
+  </table>
+</section>
+
+<!-- ============================== 1 PROBLEM ============================== -->
+<section class="page">
+  <div class="kicker">Section 1</div>
+  <h2><span class="n">1</span>Most of an outage is spent looking, not fixing</h2>
+  <p class="lead">Evidence sits in six different tools. One engineer has to connect it, under pressure, before anyone knows what broke.</p>
+  <div class="diagram">[[SVG:v_hub]]</div>
+  <div class="g4">
+    <div class="card hu"><h4 class="c">Scattered evidence</h4><p>Stitched together before diagnosis can start.</p></div>
+    <div class="card hu"><h4 class="c">Few experts</h4><p>The night depends on who is awake.</p></div>
+    <div class="card ga"><h4 class="c">Risky fixes</h4><p>Made under pressure, often without review.</p></div>
+    <div class="card ga"><h4 class="c">Lessons lost</h4><p>The same incident returns next month.</p></div>
+  </div>
+
+  <h3>Today's tools stop short</h3>
+  <table>
+    <tr><th style="width:30%">Approach</th><th>Good at</th><th>Missing</th></tr>
+    <tr><td>Monitoring and AIOps</td><td>Detecting and correlating alerts</td><td>Reading the code; proposing and verifying a fix</td></tr>
+    <tr><td>AI chat assistants</td><td>Explaining an error message</td><td>Access to evidence, governance, memory</td></tr>
+    <tr><td>Runbook automation</td><td>Running known procedures</td><td>Investigating anything new</td></tr>
+  </table>
+
+  <h3>What an enterprise needs before it lets AI near incidents</h3>
+  <div class="g3">
+    <div class="card ai"><h4 class="c">Useful</h4><p>Finds the cause in real evidence and proposes a concrete fix.</p></div>
+    <div class="card hu"><h4 class="c">Safe</h4><p>People approve; AI never acts on its own; everything audited.</p></div>
+    <div class="card ok"><h4 class="c">Honest</h4><p>Says when it does not know; "Resolved" only when measured.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 2 SOLUTION / WORKFLOW ============================== -->
+<section class="page">
+  <div class="kicker">Section 2</div>
+  <h2><span class="n">2</span>Agents investigate, people decide, a gateway acts</h2>
+  <p class="lead">The full mission, top to bottom. Steps with a heavier border wait for a person; nothing reaches the right-hand column without them.</p>
+  <div class="diagram">[[SVG:v_workflow]]</div>
+</section>
+
+<!-- ============================== 2 LAYERS + DATA FLOW ============================== -->
+<section class="page">
+  <div class="kicker">Section 2 · Use case design</div>
+  <h3 style="margin-top:0;font-size:14pt">The agentic layers</h3>
+  <p>An AMS-managed, business-critical application fails. Each layer, its agents, and what it did on our recorded incident.</p>
+  <div class="diagram">[[SVG:v_layers]]</div>
+  <h3 style="font-size:14pt">The data flow</h3>
+  <p>Evidence comes in from where teams keep it; changes leave only through governed paths.</p>
+  <div class="diagram">[[SVG:v_dataflow]]</div>
+</section>
+
+<!-- ============================== 3 USE CASES ============================== -->
+<section class="page">
+  <div class="kicker">Section 3</div>
+  <h2><span class="n">3</span>Business use cases</h2>
+  <p class="lead">One workflow, several high-value situations in managed IT operations.</p>
+  <table>
+    <tr><th style="width:27%">Situation</th><th>What it does</th><th style="width:14%">Status</th></tr>
+    <tr><td>A service crashes</td><td>Groups the errors, finds the line, returns a verified diff</td><td class="st-p">Proven</td></tr>
+    <tr><td>A setting breaks under load</td><td>Applies the approved setting to the sandbox and re-measures</td><td class="st-p">Proven</td></tr>
+    <tr><td>Fix belongs to another team</td><td>Opens a pull request with cause, change and approvers</td><td class="st-p">Proven</td></tr>
+    <tr><td>The same error returns</td><td>Matches the fingerprint to an approved resolution</td><td class="st-p">Proven</td></tr>
+    <tr><td>A ticket is mis-routed</td><td>Finds the cause is elsewhere, proposes nothing, escalates</td><td class="st-p">Proven</td></tr>
+    <tr><td>Audit needs the full story</td><td>Report with timeline, evidence, approvals and outcome</td><td class="st-p">Proven</td></tr>
+    <tr><td>Tickets from ServiceNow, Jira</td><td>JSON/CSV import today; live connector next</td><td class="st-n">Pilot</td></tr>
+  </table>
+
+  <h3>Who uses it</h3>
+  <div class="g4">
+    <div class="card hu"><h4 class="c">Incident manager</h4><p>Reports, approves the team and the cause, closes.</p></div>
+    <div class="card ga"><h4 class="c">Change approver</h4><p>Approves the exact diff; must not be the starter.</p></div>
+    <div class="card ai"><h4 class="c">Engineer, SRE</h4><p>Reviews evidence and the pull request.</p></div>
+    <div class="card da"><h4 class="c">Knowledge owner</h4><p>Approves resolutions before they become memory.</p></div>
+  </div>
+  <div class="note">For a services company running many client environments, every resolution approved for one client makes the next one faster, with no change to any client's code.</div>
+</section>
+
+<!-- ============================== 4 VALUE ============================== -->
+<section class="page">
+  <div class="kicker">Section 4</div>
+  <h2><span class="n">4</span>Business value and expected impact</h2>
+  <p class="lead">What we <b>measured</b>, kept apart from what we <b>estimate</b>.</p>
+  <div class="g4">
+    <div class="stat"><div class="t">Measured</div><div class="v">80 s</div><div class="l">report to measured recovery</div></div>
+    <div class="stat"><div class="t">Measured</div><div class="v">10% → 0%</div><div class="l">failed requests after the fix</div></div>
+    <div class="stat"><div class="t">Measured</div><div class="v">2 people</div><div class="l">needed for every change</div></div>
+    <div class="stat"><div class="t">Measured</div><div class="v">100%</div><div class="l">of decisions in the audit trail</div></div>
+  </div>
+
+  <h3>Estimated saving for one mid-size account</h3>
+  <div class="formula">
+    <div class="f"><div class="v">100</div><div class="l">incidents / month</div></div><div class="op">×</div>
+    <div class="f"><div class="v">4 h</div><div class="l">engineer time each</div></div><div class="op">×</div>
+    <div class="f"><div class="v">30%</div><div class="l">done by agents</div></div><div class="op">×</div>
+    <div class="f"><div class="v">$60</div><div class="l">per hour</div></div><div class="op">=</div>
+    <div class="f r"><div class="v">≈ $7,200</div><div class="l">saved / month</div></div>
+  </div>
+  <div class="bars">
+    <div class="bar"><span>Saving</span><div class="track"><div class="fill" style="width:84%;background:var(--ok)"></div><span class="val" style="left:86%">$7,200</span></div></div>
+    <div class="bar"><span>Platform cost</span><div class="track"><div class="fill" style="width:1.2%;background:var(--az)"></div><span class="val" style="left:3%">≈ $70 a month on Azure</span></div></div>
+  </div>
+  <p style="font-size:9.4pt;color:var(--muted)">Assumptions are stated so a pilot can replace them; the product counts the real figures from its own records.</p>
+
+  <h3>Expected impact</h3>
+  <div class="g3">
+    <div class="card ok"><h4 class="c">Faster resolution</h4><p>Agents gather evidence in parallel.</p></div>
+    <div class="card ai"><h4 class="c">Consistent RCA</h4><p>Every finding cites its evidence.</p></div>
+    <div class="card da"><h4 class="c">Knowledge compounds</h4><p>Each fix speeds up the next one.</p></div>
+    <div class="card ga"><h4 class="c">Safer change</h4><p>Gates, two people, one gateway.</p></div>
+    <div class="card hu"><h4 class="c">Less expert dependency</h4><p>Skills live in agents and memory.</p></div>
+    <div class="card az"><h4 class="c">Auditability</h4><p>Who decided what, on which evidence.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 5 INNOVATION ============================== -->
+<section class="page">
+  <div class="kicker">Section 5</div>
+  <h2><span class="n">5</span>Innovation and differentiation</h2>
+  <p class="lead">Not a chatbot that reads logs: a <b>governed workforce</b> of agents.</p>
+  <div class="g4">
+    <div class="card ai"><div class="k">01</div><h4>Teams per incident</h4><p>Only the specialists needed, each choice explained.</p></div>
+    <div class="card ai"><div class="k">02</div><h4>Checked fixes</h4><p>Exact edits that must match the real file.</p></div>
+    <div class="card ga"><div class="k">03</div><h4>Zero-trust gateway</h4><p>Re-checks approval and SHA-256; runs once.</p></div>
+    <div class="card ok"><div class="k">04</div><h4>Honesty in code</h4><p>Low confidence never becomes a fix.</p></div>
+    <div class="card da"><div class="k">05</div><h4>Governed memory</h4><p>Approved by a second person, found by fingerprint.</p></div>
+    <div class="card ai"><div class="k">06</div><h4>Errors tied to code</h4><p>Stack frames linked to the exact line.</p></div>
+    <div class="card hu"><div class="k">07</div><h4>Least privilege</h4><p>Each agent gets only its own read tools.</p></div>
+    <div class="card az"><div class="k">08</div><h4>Project-agnostic</h4><p>Any language, repo, file or ZIP.</p></div>
+  </div>
+
+  <h3>Compared with alternatives</h3>
+  <table>
+    <tr><th style="width:38%">Capability</th><th style="text-align:center">AI chat</th><th style="text-align:center">AIOps</th><th style="text-align:center">Runbooks</th><th style="text-align:center;color:var(--red)">Behave Kyndryl</th></tr>
+    <tr><td>Investigates real logs and code</td><td class="c part">◐</td><td class="c part">◐</td><td class="c nope">✗</td><td class="c yes">✓</td></tr>
+    <tr><td>Exact, verified fix</td><td class="c part">◐</td><td class="c nope">✗</td><td class="c part">◐</td><td class="c yes">✓</td></tr>
+    <tr><td>Human approval, two people</td><td class="c nope">✗</td><td class="c part">◐</td><td class="c part">◐</td><td class="c yes">✓</td></tr>
+    <tr><td>Governed execution with audit</td><td class="c nope">✗</td><td class="c nope">✗</td><td class="c part">◐</td><td class="c yes">✓</td></tr>
+    <tr><td>Measured outcome</td><td class="c nope">✗</td><td class="c part">◐</td><td class="c nope">✗</td><td class="c yes">✓</td></tr>
+    <tr><td>Learns from every resolution</td><td class="c nope">✗</td><td class="c nope">✗</td><td class="c nope">✗</td><td class="c yes">✓</td></tr>
+  </table>
+  <p style="font-size:9.4pt;color:var(--muted)">✓ yes · ◐ partly · ✗ no</p>
+</section>
+
+<!-- ============================== 6 ARCHITECTURE ============================== -->
+<section class="page">
+  <div class="kicker">Section 6</div>
+  <h2><span class="n">6</span>Technical architecture</h2>
+  <p class="lead">One Container App, 14 Foundry agents on tiered models, no keys in code.</p>
+  <div class="diagram">[[SVG:v_architecture]]</div>
+  <h3>How one agent does its work</h3>
+  <div class="diagram">[[SVG:v_agentloop]]</div>
+</section>
+
+<!-- ============================== 6 STACK + 7 AGENTS ============================== -->
+<section class="page">
+  <div class="kicker">Section 6 · Technology stack</div>
+  <div class="g3" style="margin-bottom:2mm">
+    <div class="card az"><h4 class="c">Azure</h4><p>Container Apps, AI Foundry Agent Service, AI Search, Key Vault, Files, Registry, App Insights, Entra ID</p></div>
+    <div class="card ai"><h4 class="c">AI</h4><p>Azure OpenAI tiered models: an advanced reasoning model for the 6 decision agents, a fast model for the other 8; 14 versioned agents; schema-checked answers</p></div>
+    <div class="card ok"><h4 class="c">Quality</h4><p>185 backend and 13 browser tests before every deploy; GitHub Actions with OIDC; Lighthouse 100 performance and accessibility</p></div>
+    <div class="card da"><h4 class="c">Backend</h4><p>Python 3.13, FastAPI, Pydantic 2, SQLAlchemy 2, OpenTelemetry</p></div>
+    <div class="card hu"><h4 class="c">Frontend</h4><p>React 19, TypeScript, Vite, TanStack, XYFlow, Radix UI</p></div>
+    <div class="card ga"><h4 class="c">API</h4><p>Versioned REST /api/v1, strict schemas, CSRF, idempotency keys</p></div>
+  </div>
+
+  <div class="kicker" style="margin-top:6mm">Section 7</div>
+  <h2><span class="n">7</span>The agent workforce</h2>
+  <div class="diagram">[[SVG:v_squads]]</div>
+  <h3>Four human gates</h3>
+  <div class="g4">
+    <div class="card hu"><div class="k">Gate 1</div><h4>Team</h4><p>Approve, add or remove specialists.</p></div>
+    <div class="card hu"><div class="k">Gate 2</div><h4>Root cause</h4><p>Below 0.6 confidence it recommends rejection.</p></div>
+    <div class="card ga"><div class="k">Gate 3</div><h4>Fix</h4><p>A different person must approve the diff.</p></div>
+    <div class="card ok"><div class="k">Gate 4</div><h4>Outcome</h4><p>Resolved only if the change was measured.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 8 SECURITY ============================== -->
+<section class="page">
+  <div class="kicker">Section 8</div>
+  <h2><span class="n">8</span>Security, governance and human oversight</h2>
+  <p class="lead"><b>AI reasoning is kept apart from execution.</b> Agents can read everything and change nothing.</p>
+  <div class="zones">
+    <div style="border-color:var(--ai);background:var(--ai-t)"><h4 style="color:var(--ai)">AI reasoning (read-only)</h4>
+      <ol><li>Orchestrator and specialists</li><li>13 read-only, redacted tools</li><li>Input treated as untrusted data</li></ol></div>
+    <div style="border-color:var(--hu);background:var(--hu-t)"><h4 style="color:var(--hu)">Governance boundary</h4>
+      <ol><li>People approve team and cause</li><li>A <b>different person</b> approves the fix</li><li>Gateway checks approval and SHA-256</li></ol></div>
+    <div style="border-color:var(--ga);background:var(--ga-t)"><h4 style="color:var(--ga)">Controlled execution</h4>
+      <ol><li>Pull request, never merged</li><li>Sandbox change, re-measured</li><li>Every request logged</li></ol></div>
+  </div>
+
+  <h3>Controls in the deployed system</h3>
+  <div class="g4">
+    <div class="card az"><h4 class="c">Identity</h4><p>Entra ID; managed identity for every service.</p></div>
+    <div class="card az"><h4 class="c">Secrets</h4><p>Key Vault, OIDC; redacted before AI calls.</p></div>
+    <div class="card hu"><h4 class="c">Duties</h4><p>8 roles; starter cannot approve the fix.</p></div>
+    <div class="card ai"><h4 class="c">Least privilege</h4><p>Per-agent tool allow-lists.</p></div>
+    <div class="card da"><h4 class="c">Input safety</h4><p>ZIPs checked in memory, never run.</p></div>
+    <div class="card ga"><h4 class="c">Prompt injection</h4><p>No write tools; gates and gateway.</p></div>
+    <div class="card az"><h4 class="c">Web security</h4><p>HttpOnly cookies, CSRF, rate limits.</p></div>
+    <div class="card ok"><h4 class="c">Audit</h4><p>Append-only record; traces in App Insights.</p></div>
+  </div>
+  <div class="note"><b>Known limits:</b> roles are chosen after Entra sign-in (mapping Entra groups is next); single-tenant; built-in static security rules.</div>
+</section>
+
+<!-- ============================== 9 PROTOTYPE ============================== -->
+<section class="page">
+  <div class="kicker">Section 9</div>
+  <h2><span class="n">9</span>Working prototype: one real incident</h2>
+  <p class="lead">A real Node.js blog and its real crash log, investigated by Azure AI Foundry agents.</p>
+  <div class="g2">
+    <figure><img src="img/c_intake.png"><figcaption><b>1 · Intake.</b> Logs, file, ZIP or repo; the ZIP is never unpacked.</figcaption></figure>
+    <figure><img src="img/c_error.png" style="max-height:94mm;object-fit:cover;object-position:top"><figcaption><b>2 · Error found.</b> CastError traced to <code>app.js</code> line 49.</figcaption></figure>
+  </div>
+  <div class="g2">
+    <figure><img src="img/c_team.png" style="max-height:80mm;object-fit:cover;object-position:top"><figcaption><b>3 · Team gate.</b> 3 specialists proposed, 10 left out with reasons.</figcaption></figure>
+    <figure><img src="img/c_rootcause.png"><figcaption><b>4 · Root-cause gate.</b> Confidence 0.95, decided by a person.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page">
+  <div class="kicker">Section 9 · continued</div>
+  <div class="g2">
+    <figure><img src="img/c_fix.png"><figcaption><b>5 · Fix gate.</b> The diff, checked; the starter cannot approve it.</figcaption></figure>
+    <div>
+      <figure><img src="img/c_testing.png"><figcaption><b>6 · Measured.</b> Failed before the fix, passed after.</figcaption></figure>
+      <figure><img src="img/c_gateway.png"><figcaption><b>7 · Gateway log.</b> Each approved action ran once.</figcaption></figure>
+    </div>
+  </div>
+  <figure><img src="img/c_memory.png"><figcaption><b>8 · Memory.</b> The same error later: "resolved before" is passed to the agents.</figcaption></figure>
+
+  <h3>Evidence tests</h3>
+  <div class="g3">
+    <div class="card ai"><div class="k">Real log</div><h4>Located and fixed</h4><p>app.js:49, verified diff, 0.95.</p></div>
+    <div class="card hu"><div class="k">Trap ticket</div><h4>Escalated</h4><p>Cause not in the service; no fix.</p></div>
+    <div class="card ga"><div class="k">Delivery</div><h4>Pull request</h4><p>Second person approved; not merged.</p></div>
+    <div class="card ok"><div class="k">Measured</div><h4>10% → 0%</h4><p>80 s from report to recovery.</p></div>
+    <div class="card da"><div class="k">Memory</div><h4>Recalled</h4><p>From Azure AI Search by fingerprint.</p></div>
+    <div class="card az"><div class="k">Cloud</div><h4>Full mission</h4><p>Real Foundry agents, traced.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 10 FEASIBILITY ============================== -->
+<section class="page">
+  <div class="kicker">Section 10</div>
+  <h2><span class="n">10</span>Feasibility, scalability and deployment</h2>
+  <h3 style="margin-top:0">Well-architected on six pillars</h3>
+  <div class="g3">
+    <div class="card ga"><h4 class="c">Secure</h4><p>Gates, two people, keyless access.</p></div>
+    <div class="card ok"><h4 class="c">Reliable</h4><p>Health probes that wait out busy missions; labelled fallbacks.</p></div>
+    <div class="card ai"><h4 class="c">Efficient</h4><p>Only the agents an incident needs; the advanced model only for decisions.</p></div>
+    <div class="card az"><h4 class="c">Cost optimized</h4><p>About $70 a month; capped AI spend.</p></div>
+    <div class="card da"><h4 class="c">Operational excellence</h4><p>Every agent and tool traced.</p></div>
+    <div class="card hu"><h4 class="c">Sustainable</h4><p>Managed, shared capacity; no idle work.</p></div>
+  </div>
+  <h3>Scaling path</h3>
+  <div class="diagram">[[SVG:v_scaling]]</div>
+  <h3>Every deploy is tested and health-checked</h3>
+  <div class="diagram">[[SVG:v_pipeline]]</div>
+  <p style="font-size:9.6pt;color:var(--muted)"><b>Next:</b> isolated test runner · ServiceNow, Jira, Log Analytics, Splunk connectors · Entra groups as roles · one workspace per client.</p>
+</section>
+
+<!-- ============================== 11 QUALITY, ACCESS, EXPERIENCE ============================== -->
+<section class="page">
+  <div class="kicker">Section 11</div>
+  <h2><span class="n">11</span>Quality, access and experience</h2>
+  <p class="lead">Measured by Google, open to every tool through an API, and usable on any screen.</p>
+  <h3 style="margin-top:0">Google PageSpeed Insights (Lighthouse), live PoC</h3>
+  <table class="lh">
+    <tr><th style="width:18%"></th><th>Performance</th><th>Accessibility</th><th>Best practices</th><th>SEO</th><th>Agentic browsing</th></tr>
+    <tr><td>Desktop</td><td><span class="g">100</span></td><td><span class="g">100</span></td><td><span class="g">96</span></td><td><span class="g">100</span></td><td><span class="g w">4/4</span></td></tr>
+    <tr><td>Mobile</td><td><span class="g">100</span></td><td><span class="g">100</span></td><td><span class="g">96</span></td><td><span class="g">100</span></td><td><span class="g w">4/4</span></td></tr>
+  </table>
+  <div class="g2" style="grid-template-columns: 1.55fr 1fr; align-items: start">
+    <figure><img src="img/r_tiers.png"><figcaption><b>Model tiers.</b> The 6 agents that decide (Orchestrator, Root cause, Remediation, Security, Validation, Change risk) run on an advanced reasoning model; the other 8 on a fast model. The site shows the tier, never a model name.</figcaption></figure>
+    <figure><img src="img/r_api.png"><figcaption><b>API reference.</b> Every screen is a versioned REST call; <b>Test live</b> runs it with the signed-in role and shows the real response.</figcaption></figure>
+  </div>
+  <div class="g2" style="grid-template-columns: 0.42fr 1fr; align-items: start; margin-top:1mm">
+    <figure><img src="img/r_phone.png" style="max-height:78mm;object-fit:cover;object-position:top"><figcaption><b>Any device.</b> The same mission on a phone.</figcaption></figure>
+    <div class="g2" style="gap:3mm">
+      <div class="card ok"><h4 class="c">Responsive</h4><p>Start a mission at the desk and approve it from a phone: one workspace, one audit trail.</p></div>
+      <div class="card ai"><h4 class="c">Accessible</h4><p>Landmarks, labelled controls, readable notices; Lighthouse accessibility 100.</p></div>
+      <div class="card az"><h4 class="c">Built for AI agents</h4><p>llms.txt, an agent manifest and robots.txt; Agentic Browsing 4 / 4.</p></div>
+      <div class="card da"><h4 class="c">Resilient</h4><p>Health probes that wait out a busy mission; a restart pauses a mission, never loses it.</p></div>
+      <div class="card ga"><h4 class="c">Efficient</h4><p>Unchanged workspace data returns an empty 304; waiting screens poll every 10 s.</p></div>
+      <div class="card hu"><h4 class="c">Open to judges</h4><p>Public judge mode: pick a role, no sign-in; writes stay in the sandbox.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CHECKLIST ============================== -->
+<section class="page">
+  <div class="kicker">Appendix</div>
+  <h2>Verify every claim</h2>
+  <p class="lead">PoC, open to judges (pick a role, no sign-in): <a href="https://behave-kyndryl.happyglacier-e926a380.westus3.azurecontainerapps.io" style="color:var(--ink);font-weight:700">behave-kyndryl.happyglacier-e926a380.westus3.azurecontainerapps.io</a></p>
+  <table>
+    <tr><th style="width:34%">Claim</th><th>Where to see it</th></tr>
+    <tr><td>Agents read real evidence</td><td>Start a mission from a log and a ZIP; open the tool-call trail</td></tr>
+    <tr><td>Teams formed per incident</td><td>Team gate: chosen specialists and the ones left out, with reasons</td></tr>
+    <tr><td>Exact, checked fix</td><td>Fix gate: the diff and "Checked against the current files"</td></tr>
+    <tr><td>Separation of duties</td><td>Approving as the mission starter is blocked</td></tr>
+    <tr><td>Governed execution</td><td>Change and release → Tool Gateway log</td></tr>
+    <tr><td>Measured outcome</td><td>Testing and validation: failed run before, passing run after</td></tr>
+    <tr><td>Organizational memory</td><td>Same error in a new incident shows the earlier fix</td></tr>
+    <tr><td>Azure-native and keyless</td><td>Administration checks Foundry, AI Search, Key Vault live</td></tr>
+    <tr><td>Model tiers</td><td>Administration → Foundry agents: the model tier of every agent</td></tr>
+    <tr><td>Everything is an API</td><td>Help → API reference → Test live, or Swagger UI and OpenAPI JSON</td></tr>
+    <tr><td>Any device</td><td>Open the PoC on a phone: the same workspace, missions and approvals</td></tr>
+    <tr><td>Quality</td><td>198 automated tests before every deploy; PageSpeed Insights 100 / 100 / 96 / 100 on desktop and mobile</td></tr>
+  </table>
+  <div class="note" style="border-left-color:var(--ok);background:var(--ok-t)"><b>Responsible AI:</b> only synthetic or authorised data. Agents never merge or deploy; the gates, the checked diff, measurement and the Tool Gateway keep the outcome safe whatever the model says.</div>
+  <div class="close">
+    <div style="font-size:20pt">[[BK]]</div>
+    <div style="color:var(--muted);margin-top:1mm">Investigate. Fix. Verify. Remember.</div>
+    <div style="margin-top:2mm;font-size:9.6pt">Team [[HK]] · K S Rakul · Harshavardhan S U · Vikram · Srinidhi P · Thanishtha J</div>
+  </div>
+</section>
+
+</body>
+</html>

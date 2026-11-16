@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 452" font-family="-apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d7873"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker></defs>
+<text x="8" y="20" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Evidence in</text>
+<text x="500" y="20" font-size="15" font-weight="700" fill="#002313" text-anchor="middle">Inside Behave Kyndryl</text>
+<text x="992" y="20" font-size="15" font-weight="700" fill="#002313" text-anchor="end">Results out</text>
+<rect x="8" y="36" width="210" height="60" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="20" y="62.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Tickets</text>
+<text x="20" y="80.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">typed or imported</text>
+<path d="M218,66 L262,66" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="8" y="112" width="210" height="60" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="20" y="138.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Logs</text>
+<text x="20" y="156.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">secrets redacted</text>
+<path d="M218,142 L262,142" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="8" y="188" width="210" height="60" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="20" y="214.22000000000003" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Source code</text>
+<text x="20" y="232.68000000000004" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">file, ZIP, GitHub</text>
+<path d="M218,218 L262,218" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="8" y="264" width="210" height="60" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="20" y="290.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Knowledge</text>
+<text x="20" y="308.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">Azure AI Search</text>
+<path d="M218,294 L262,294" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="8" y="340" width="210" height="60" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="20" y="366.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Telemetry</text>
+<text x="20" y="384.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">sandbox load test</text>
+<path d="M218,370 L262,370" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="262" y="36" width="476" height="364" rx="8" fill="#f4f9f8" stroke="#a9cfc7" stroke-width="1.4"/>
+<rect x="282" y="48" width="436" height="54" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="294" y="71.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Intake and redaction</text>
+<text x="294" y="89.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">checked in memory, never run</text>
+<rect x="282" y="118" width="436" height="54" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="294" y="141.22000000000003" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Error intelligence</text>
+<text x="294" y="159.68000000000004" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">fingerprints, code lines</text>
+<path d="M500,102 L500,118" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="282" y="188" width="436" height="54" rx="6" fill="#1f5a61" stroke="#1f5a61" stroke-width="1.6"/>
+<text x="294" y="211.22000000000003" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">Orchestrator and agents</text>
+<text x="294" y="229.68000000000004" font-size="13" font-weight="400" fill="#e6f0ee" text-anchor="start">Azure AI Foundry</text>
+<path d="M500,172 L500,188" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="282" y="258" width="436" height="54" rx="6" fill="#e2efec" stroke="#1f5a61" stroke-width="2"/>
+<text x="294" y="281.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Human gates</text>
+<text x="294" y="299.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">fix needs a second person</text>
+<path d="M500,242 L500,258" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="282" y="328" width="436" height="54" rx="6" fill="#1f5a61" stroke="#1f5a61" stroke-width="1.6"/>
+<text x="294" y="351.22" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">Tool Gateway</text>
+<text x="294" y="369.68" font-size="13" font-weight="400" fill="#e6f0ee" text-anchor="start">runs each change once</text>
+<path d="M500,312 L500,328" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="782" y="36" width="210" height="60" rx="6" fill="#e2efec" stroke="#1f5a61" stroke-width="1.6"/>
+<text x="794" y="62.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Pull request</text>
+<text x="794" y="80.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">new branch, never merged</text>
+<path d="M738,66 L782,66" fill="none" stroke="#1f5a61" stroke-width="1.6" marker-end="url(#h)"/>
+<rect x="782" y="112" width="210" height="60" rx="6" fill="#e2efec" stroke="#1f5a61" stroke-width="1.6"/>
+<text x="794" y="138.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Sandbox change</text>
+<text x="794" y="156.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">applied, then re-measured</text>
+<path d="M738,142 L782,142" fill="none" stroke="#1f5a61" stroke-width="1.6" marker-end="url(#h)"/>
+<rect x="782" y="188" width="210" height="60" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="794" y="214.22000000000003" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Incident report</text>
+<text x="794" y="232.68000000000004" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">preview and PDF</text>
+<path d="M738,218 L782,218" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="782" y="264" width="210" height="60" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="794" y="290.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Knowledge record</text>
+<text x="794" y="308.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">approved, indexed</text>
+<path d="M738,294 L782,294" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="782" y="340" width="210" height="60" rx="6" fill="#ffffff" stroke="#cfcbc6" stroke-width="1.6"/>
+<text x="794" y="366.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Audit trail</text>
+<text x="794" y="384.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">every decision</text>
+<path d="M738,370 L782,370" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M992,294 L998,294 L998,428 L2,428 L2,294 L8,294" fill="none" stroke="#287079" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#z)"/>
+<text x="500" y="446" font-size="13" font-weight="600" fill="#287079" text-anchor="middle">Every approved resolution becomes evidence for the next incident</text>
+</svg>

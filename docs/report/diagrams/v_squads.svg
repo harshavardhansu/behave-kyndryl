@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="-apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d7873"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker></defs>
+<rect x="330" y="0" width="340" height="64" rx="6" fill="#1f5a61" stroke="#1f5a61" stroke-width="2"/>
+<text x="500.0" y="28.53" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">Orchestrator</text>
+<text x="500.0" y="47.7" font-size="13.5" font-weight="400" fill="#e6f0ee" text-anchor="middle">picks the squads an incident needs</text>
+<path d="M500,64 L500,88 L119.0,88 L119.0,108" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="0" y="108" width="238" height="186" rx="8" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="14" y="136" font-size="15.5" font-weight="700" fill="#287079" text-anchor="start">Investigate</text>
+<text x="14" y="166" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Intake</text>
+<text x="14" y="192" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Log analysis</text>
+<text x="14" y="218" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Observability</text>
+<text x="14" y="244" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Repository</text>
+<path d="M500,64 L500,88 L373.0,88 L373.0,108" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="254" y="108" width="238" height="186" rx="8" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="268" y="136" font-size="15.5" font-weight="700" fill="#287079" text-anchor="start">Diagnose</text>
+<text x="268" y="166" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Knowledge retrieval</text>
+<text x="268" y="192" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Root-cause analysis</text>
+<path d="M500,64 L500,88 L627.0,88 L627.0,108" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="508" y="108" width="238" height="186" rx="8" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="522" y="136" font-size="15.5" font-weight="700" fill="#287079" text-anchor="start">Remediate and validate</text>
+<text x="522" y="166" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Remediation</text>
+<text x="522" y="192" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Test engineering</text>
+<text x="522" y="218" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Security analysis</text>
+<text x="522" y="244" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Validation</text>
+<path d="M500,64 L500,88 L881.0,88 L881.0,108" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="762" y="108" width="238" height="186" rx="8" fill="#e2efec" stroke="#1f5a61" stroke-width="1.6"/>
+<text x="776" y="136" font-size="15.5" font-weight="700" fill="#1f5a61" text-anchor="start">Govern and release</text>
+<text x="776" y="166" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Change risk</text>
+<text x="776" y="192" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Release coordination</text>
+<text x="776" y="218" font-size="14.5" font-weight="400" fill="#002313" text-anchor="start">Incident summary</text>
+</svg>

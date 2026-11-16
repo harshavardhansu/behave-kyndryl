@@ -6,6 +6,7 @@ Reads audio/durations.json and audio/cues.json (written by make_audio.py) so eve
 voice reaches it. Writes motion/<scene>.mp4 (video only), motion/timing.json, and the overlays used on the live scenes.
 """
 import json
+import os
 import math
 import random
 import subprocess
@@ -15,6 +16,9 @@ from multiprocessing import Pool
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+sys.path.insert(0, str(Path(__file__).parent))
+from ios_chrome import in_safe_area  # noqa: E402
 
 V = Path(sys.argv[1])
 ONLY = sys.argv[2:]
@@ -29,10 +33,39 @@ LEAD = {"s1": 0.6, "s2t": 1.0}
 TAIL = {"s1": 2.4, "s2": 1.4, "s2t": 1.6, "s2b": 1.2, "s8x": 2.6, "s8": 1.4, "s9": 3.2}
 
 # -- palette ------------------------------------------------------------------------------------------------
-BG = (6, 8, 20)
-WHITE, MUTED, DIM = (244, 246, 252), (150, 162, 192), (88, 98, 128)
-VIOLET, CYAN, ROSE, ORANGE = (124, 92, 255), (34, 211, 238), (244, 63, 94), (255, 70, 45)
-AZURE, AZURE_L, GREEN, AMBER = (0, 120, 212), (80, 170, 255), (52, 211, 153), (251, 191, 36)
+# VIDEO_THEME=dark (default): charcoal-teal with Kyndryl red, taken from the product's Kyndryl Bridge theme.
+# VIDEO_THEME=light: the white version. WHITE is the foreground (text) colour of the theme; VIOLET is the primary
+# accent slot and CYAN the secondary one (both teal in the dark theme).
+# VIDEO_THEME=sea: near-black with luminous sea blue and white type.
+THEME = os.environ.get("VIDEO_THEME", "dark")
+LIGHT, SEA = THEME == "light", THEME == "sea"
+VIOLET, ROSE, ORANGE, AZURE = (124, 92, 255), (244, 63, 94), (255, 70, 45), (0, 120, 212)
+if SEA:   # deep sea: luminous blue at the top fading to black at the bottom; blue accents only, white type
+    BG = (0, 0, 0)
+    WHITE, MUTED, DIM, SOFT = (255, 255, 255), (178, 204, 236), (104, 136, 182), (226, 236, 250)
+    VIOLET, CYAN = (30, 150, 255), (125, 200, 255)
+    ROSE, AZURE_L, GREEN, AMBER = (255, 99, 99), (70, 135, 255), (110, 205, 255), (185, 218, 255)
+    AZURE = (20, 110, 230)
+    CARD, CARD_ON, EDGE, EDGE_ON = (8, 40, 92, 120), (16, 66, 140, 140), (80, 160, 255, 120), (150, 210, 255, 210)
+    BLOB = 0.5
+elif LIGHT:
+    BG = (247, 248, 251)
+    WHITE, MUTED, DIM, SOFT = (17, 24, 39), (84, 94, 114), (178, 186, 202), (55, 65, 81)
+    VIOLET = (109, 74, 255)
+    CYAN, AZURE_L, GREEN, AMBER, ROSE = (8, 145, 178), (37, 99, 235), (5, 150, 105), (217, 119, 6), (225, 29, 72)
+    CARD, CARD_ON, EDGE, EDGE_ON = (255, 255, 255, 236), (255, 255, 255, 255), (15, 23, 42, 30), (15, 23, 42, 60)
+    BLOB = 0.3
+else:
+    BG = (9, 18, 20)
+    WHITE, MUTED, DIM, SOFT = (240, 243, 242), (148, 166, 165), (78, 96, 97), (204, 214, 213)
+    VIOLET, CYAN = (41, 150, 141), (64, 168, 160)          # Kyndryl Bridge teal, brightened for a dark background
+    ROSE, AZURE_L, GREEN, AMBER = (238, 82, 62), (96, 168, 232), (80, 190, 136), (228, 166, 58)
+    CARD, CARD_ON, EDGE, EDGE_ON = (255, 255, 255, 10), (255, 255, 255, 16), (255, 255, 255, 34), (255, 255, 255, 58)
+    BLOB = 0.55
+BRAND_B = (41, 112, 122) if LIGHT else WHITE if SEA else (78, 178, 168)   # "Behave" and "Hac"; "Kyndryl" and "Kyn" stay Kyndryl red
+ORCH = VIOLET if (LIGHT or SEA) else ORANGE              # the Orchestrator at the centre of the team
+HOT = CYAN if SEA else ORANGE                            # decorative warm accent; sea blue in the sea theme
+GLOW = False                                             # flat type: glowing text lowers contrast and looks generated
 SF, MONO = "/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/SFNSMono.ttf"
 
 
@@ -99,7 +132,7 @@ def text(parts, size, weight="Bold", mono=False, track=0, glow=None, radius=18):
             d.text((x, 4), txt, font=f, fill=col)
             x += f.getlength(txt)
     im.info["pad"] = 4
-    return _with_glow(im, glow, radius, 0.7) if glow else im
+    return _with_glow(im, glow, radius, 0.7) if glow and GLOW else im
 
 
 @lru_cache(None)
@@ -116,7 +149,8 @@ def gradient(w, h, stops, vertical=False):
 
 
 @lru_cache(None)
-def panel(w, h, r=22, fill=(255, 255, 255, 13), border=(255, 255, 255, 38), bw=2, glow=None, accent=None, grad_border=False):
+def panel(w, h, r=22, fill=None, border=None, bw=2, glow=None, accent=None, grad_border=False):
+    fill, border = fill or CARD, border or EDGE
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, w - 1, h - 1], r, fill=fill)
@@ -159,6 +193,7 @@ def dot(r, colour, glow=True):
 
 @lru_cache(None)
 def blob(r, colour, alpha=150):
+    alpha = int(alpha * BLOB)
     s = max(8, r // 6)
     small = Image.new("L", (s * 4, s * 4), 0)
     ImageDraw.Draw(small).ellipse([s, s, 3 * s, 3 * s], fill=alpha)
@@ -215,38 +250,76 @@ def put(frame, im, x, y, o=1.0, anchor="lt"):
 @lru_cache(None)
 def background(kind):
     bw, bh = W + 240, H + 140
-    base = gradient(bw, bh, (mix(BG, (14, 16, 40), 0.6), BG, (4, 6, 14)), vertical=True).copy()
-    spots = {
+    base = gradient(bw, bh, ((255, 255, 255), BG, (236, 239, 245)) if LIGHT else ((6, 62, 138), (2, 22, 52), (0, 0, 0)) if SEA
+                    else (mix(BG, (18, 40, 42), 0.6), BG, (4, 9, 10)), vertical=True).copy()
+    spots = ({
         "default": [(0.18, 0.12, 620, VIOLET, 120), (0.86, 0.9, 680, CYAN, 70), (0.6, 0.35, 420, (60, 40, 160), 70)],
         "azure": [(0.2, 0.2, 640, AZURE, 120), (0.85, 0.85, 640, CYAN, 70), (0.75, 0.15, 420, VIOLET, 70)],
         "alert": [(0.5, 0.55, 760, (150, 14, 34), 120), (0.1, 0.9, 420, (90, 10, 20), 90)],
         "gold": [(0.2, 0.15, 620, (30, 140, 110), 90), (0.85, 0.85, 640, (170, 110, 20), 80), (0.6, 0.3, 380, VIOLET, 60)],
-    }[kind]
+    } if LIGHT else {   # luminous sea-blue light pools on black, as in the reference
+        "default": [], "azure": [], "gold": [],
+        "alert": [(0.50, 0.55, 760, (150, 30, 18), 110), (0.10, 0.90, 420, (90, 16, 10), 90)],
+    } if SEA else {   # deep teal light pools, as in the product's page headers; a warm accent only where it means something
+        "default": [(0.16, 0.10, 640, (20, 96, 90), 105), (0.88, 0.92, 700, (12, 64, 70), 120), (0.62, 0.32, 420, (28, 74, 78), 55)],
+        "azure": [(0.20, 0.18, 660, (0, 84, 150), 100), (0.86, 0.86, 640, (12, 70, 76), 95), (0.74, 0.14, 420, (16, 58, 92), 55)],
+        "alert": [(0.50, 0.55, 760, (150, 30, 18), 110), (0.10, 0.90, 420, (90, 16, 10), 90)],
+        "gold": [(0.18, 0.14, 620, (20, 96, 90), 90), (0.86, 0.86, 640, (140, 96, 20), 70), (0.60, 0.30, 380, (12, 64, 70), 55)],
+    })[kind]
     for fx, fy, r, colour, alpha in spots:
         b = blob(r, colour, alpha)
         base.alpha_composite(b, (int(fx * bw - b.width / 2), int(fy * bh - b.height / 2)))
     grid = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
     g = ImageDraw.Draw(grid)
-    for x in range(0, bw, 80):
-        g.line([(x, 0), (x, bh)], fill=(255, 255, 255, 7))
-    for y in range(0, bh, 80):
-        g.line([(0, y), (bw, y)], fill=(255, 255, 255, 7))
+    for x in range(0, bw, 80) if not SEA else ():
+        g.line([(x, 0), (x, bh)], fill=(15, 23, 42, 9) if LIGHT else (255, 255, 255, 7))
+    for y in range(0, bh, 80) if not SEA else ():
+        g.line([(0, y), (bw, y)], fill=(15, 23, 42, 9) if LIGHT else (255, 255, 255, 7))
     vignette = Image.new("L", (bw // 8, bh // 8), 0)
     ImageDraw.Draw(vignette).ellipse([-bw // 32, -bh // 40, bw // 8 + bw // 32, bh // 8 + bh // 40], fill=255)
     vignette = vignette.filter(ImageFilter.GaussianBlur(14)).resize((bw, bh), Image.BICUBIC)
     grid.putalpha(ImageChops.multiply(grid.getchannel("A"), vignette))
     base.alpha_composite(grid)
     dark = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-    dark.putalpha(ImageChops.invert(vignette).point(lambda v: int(v * 0.55)))
+    dark.putalpha(ImageChops.invert(vignette).point(lambda v: 0 if LIGHT else int(v * 0.55)))
     base.alpha_composite(dark)
     return base
+
+
+_STARS = [(random.Random(i).uniform(0, W), random.Random(i + 999).uniform(0, H), random.Random(i + 77).uniform(0.25, 1.0),
+           random.Random(i + 55).uniform(0, 6.28)) for i in range(170)]
+
+
+@lru_cache(None)
+def _star(r, a):
+    n = r * 8
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    ImageDraw.Draw(im).ellipse([n / 2 - r, n / 2 - r, n / 2 + r, n / 2 + r], fill=(205, 232, 255, a))
+    halo = im.filter(ImageFilter.GaussianBlur(r * 1.4))
+    halo.alpha_composite(im.filter(ImageFilter.GaussianBlur(0.6)))
+    return halo
+
+
+def stars(frame, t):
+    """Small particles that drift upward and twinkle, like the intro (sea theme only)."""
+    for x0, y0, z, ph in _STARS:
+        y = (y0 - t * 16 * z) % (H + 40) - 20
+        x = x0 + 9 * math.sin(t * 0.7 + ph)
+        tw = 0.5 + 0.5 * math.sin(t * (1.6 + z * 1.8) + ph)
+        a = int((60 + 190 * z) * (0.35 + 0.65 * tw ** 2))
+        im = _star(1 + int(2.2 * z), max(8, a // 8 * 8))
+        frame.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
 
 
 def bg_frame(kind, t):
     b = background(kind)
     x = 120 + 90 * math.sin(t * 0.11)
     y = 70 + 50 * math.cos(t * 0.09)
-    return b.crop((int(x), int(y), int(x) + W, int(y) + H))
+    out = b.crop((int(x), int(y), int(x) + W, int(y) + H))
+    if SEA:
+        out = out.convert("RGBA")
+        stars(out, t)
+    return out
 
 
 def blend_bg(k1, k2, p, t):
@@ -354,7 +427,7 @@ def icon(kind, colour, size=60):
 
 @lru_cache(None)
 def tile(w, h, title, sub, kind, colour, active=False, title_size=28):
-    im = panel(w, h, 20, fill=(255, 255, 255, 16 if active else 11), border=mix(colour, WHITE, 0.2) + (200,) if active else (255, 255, 255, 40),
+    im = panel(w, h, 20, fill=CARD_ON if active else CARD, border=mix(colour, WHITE, 0.2) + (200,) if active else EDGE,
                bw=2, accent=colour).copy()
     ic = icon(kind, colour, 58)
     im.alpha_composite(ic, (26, (h - 58) // 2 if h < 150 else 24))
@@ -377,7 +450,8 @@ def chip(label, colour, size=22, fill_alpha=40, pad_x=18, pad_y=9, weight="Mediu
 
 @lru_cache(None)
 def _chip(label, colour, size, fill_alpha, pad_x, pad_y, weight):
-    t = text(((label, mix(colour, WHITE, 0.55)),), size, weight)
+    ink = (255, 255, 255) if fill_alpha > 150 else mix(colour, WHITE, 0.55)  # solid chips get white text
+    t = text(((label, ink),), size, weight)
     w, h = t.width - 8 + pad_x * 2, t.height - 8 + pad_y * 2
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     ImageDraw.Draw(im).rounded_rectangle([0, 0, w - 1, h - 1], h // 2, fill=colour + (fill_alpha,), outline=colour + (150,), width=2)
@@ -456,7 +530,7 @@ def draw_path(d, path, p, colour, width=3):
 # -- shared: the logo reveal --------------------------------------------------------------------------------
 @lru_cache(None)
 def logo_img(track, size=150):
-    return text((("Behave ", WHITE), ("Kyndryl", ORANGE)), size, "Heavy", track=track)
+    return text((("Behave ", BRAND_B), ("Kyndryl", ORANGE)), size, "Heavy", track=track)
 
 
 def sweep(im, p):
@@ -473,19 +547,62 @@ def sweep(im, p):
     return out
 
 
+def star_sprite(size, alpha, angle):
+    """A four-pointed star: bright core, soft halo, long thin rays."""
+    n = size * 2
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    c = n / 2
+    halo = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse([c - size * 0.22, c - size * 0.22, c + size * 0.22, c + size * 0.22], fill=CYAN + (int(150 * alpha),))
+    im.alpha_composite(halo.filter(ImageFilter.GaussianBlur(size * 0.12)))
+    rays = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    for k, length in enumerate([size * 0.95, size * 0.62, size * 0.95, size * 0.62]):
+        a = angle + k * math.pi / 2
+        tip = (c + length * math.cos(a), c + length * math.sin(a))
+        side = (math.cos(a + math.pi / 2) * 3, math.sin(a + math.pi / 2) * 3)
+        rd.polygon([(c + side[0], c + side[1]), tip, (c - side[0], c - side[1])], fill=(235, 246, 255, int(235 * alpha)))
+    im.alpha_composite(rays.filter(ImageFilter.GaussianBlur(1.2)))
+    core = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    ImageDraw.Draw(core).ellipse([c - 7, c - 7, c + 7, c + 7], fill=(255, 255, 255, int(255 * alpha)))
+    im.alpha_composite(core.filter(ImageFilter.GaussianBlur(2)))
+    im.alpha_composite(core.filter(ImageFilter.GaussianBlur(0.5)))
+    im.info.update(pad=0, volatile=True)
+    return im
+
+
 def logo(frame, t, start, cy, tagline=None, size=150):
     if t < start:
         return
     p = ease(prog(t, start, 1.0))
-    put(frame, blob(380, VIOLET, 110), W / 2, cy, 0.85 * p, "mm")
-    put(frame, blob(260, ORANGE, 60), W / 2 + 260, cy + 10, 0.7 * p, "mm")
+    if not SEA:   # the sea theme keeps the logo on clean water: a glow behind it only lowers contrast
+        put(frame, blob(380, VIOLET, 110), W / 2, cy, 0.85 * p, "mm")
+        put(frame, blob(260, HOT, 60), W / 2 + 260, cy + 10, 0.7 * p, "mm")
     im = logo_img(int(round(28 * (1 - p))), size)
     if 0.35 < (t - start) < 1.9:
         im = sweep(im, prog(t, start + 0.35, 1.5))
     put(frame, im, W / 2, cy + 18 * (1 - p), p, "mm")
+    if SEA and 0.35 < (t - start) < 2.1:   # one star rides the light sweep, lower left of "Behave" to upper right of "Kyndryl"
+        sp = prog(t, start + 0.35, 1.5)
+        left = W / 2 - im.width / 2
+
+        def star_at(u):
+            x = left - 260 + (im.width + 520) * u + 20
+            k = clamp((x - left) / im.width)
+            return x, cy + im.height * 0.30 - im.height * 0.68 * k
+
+        for i in range(8, 0, -1):          # a short trail of fading sparks behind it
+            u = sp - i * 0.018
+            if 0 <= u <= 1:
+                tx, ty = star_at(u)
+                put(frame, dot(2 + (8 - i) // 3, (205, 232, 255)), tx, ty, (8 - i) / 8 * 0.8 * (1 - smooth(prog(t, start + 1.85, 0.25))), "mm")
+        if sp <= 1:
+            vis = smooth(sp / 0.12) * (1 - smooth((sp - 0.86) / 0.14))
+            sx, sy = star_at(sp)
+            put(frame, star_sprite(92, round(vis * 24) / 24, round(t * 1.6 % (math.pi / 2), 2)), sx, sy, 1.0, "mm")
     # gradient underline drawing out from the centre
     q = ease(prog(t, start + 0.45, 0.9))
-    bar = gradient(760, 6, (VIOLET, CYAN, ORANGE))
+    bar = gradient(760, 6, (VIOLET, CYAN, VIOLET) if SEA else (VIOLET, CYAN, HOT))
     cw = int(760 * q)
     if cw > 2:
         part = bar.crop((380 - cw // 2, 0, 380 + cw // 2, 6))
@@ -512,84 +629,112 @@ def log_sheet():
     return im
 
 
+@lru_cache(None)
+def _shot(name, w):
+    """A real screenshot of the product (assets/<name>.png), resized to width w."""
+    im = Image.open(V / "assets" / f"{name}.png").convert("RGBA")
+    return im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+
+
+@lru_cache(None)
+def browser_card(name, w):
+    """The product in a plain browser window: a slim title bar, rounded corners, a soft shadow."""
+    shot = _shot(name, w)
+    bar, r, pad = 30, 16, 40
+    h = shot.height + bar
+    win = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], r, fill=255)
+    body = Image.new("RGBA", (w, h), (12, 26, 52, 255))
+    body.alpha_composite(shot, (0, bar))
+    d = ImageDraw.Draw(body)
+    for k, col in enumerate(((255, 95, 86), (255, 189, 46), (39, 201, 63))):
+        d.ellipse([16 + k * 20, bar // 2 - 6, 28 + k * 20, bar // 2 + 6], fill=col + (255,))
+    win.paste(body, (0, 0), mask)
+    ImageDraw.Draw(win).rounded_rectangle([0, 0, w - 1, h - 1], r, outline=EDGE_ON, width=2)
+    out = Image.new("RGBA", (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
+    sh = Image.new("L", out.size, 0)
+    ImageDraw.Draw(sh).rounded_rectangle([pad, pad + 14, pad + w, pad + h + 14], r, fill=170)
+    out.putalpha(sh.filter(ImageFilter.GaussianBlur(20)))
+    out.alpha_composite(win, (pad, pad))
+    out.info["pad"] = pad
+    return out
+
+
+@lru_cache(None)
+def phone_card(name, w):
+    """The product on a phone: dark bezel, rounded screen, iOS status bar and Dynamic Island, the site in the safe area."""
+    bez, r, pad = 12, 46, 40
+    sw = w - 2 * bez
+    shot = _shot(name, sw)
+    sh_ = min(shot.height, round(sw * 2.16))
+    h = sh_ + 2 * bez
+    ph = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(ph).rounded_rectangle([0, 0, w - 1, h - 1], r, fill=(14, 18, 26, 255), outline=(70, 90, 120, 255), width=2)
+    smask = Image.new("L", (sw, sh_), 0)
+    ImageDraw.Draw(smask).rounded_rectangle([0, 0, sw - 1, sh_ - 1], r - bez, fill=255)
+    ph.paste(in_safe_area(shot, sw, sh_), (bez, bez), smask)   # the site sits in the safe area, below the Dynamic Island
+    out = Image.new("RGBA", (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
+    sh = Image.new("L", out.size, 0)
+    ImageDraw.Draw(sh).rounded_rectangle([pad, pad + 16, pad + w, pad + h + 16], r, fill=190)
+    out.putalpha(sh.filter(ImageFilter.GaussianBlur(20)))
+    out.alpha_composite(ph, (pad, pad))
+    out.info["pad"] = pad
+    return out
+
+
+@lru_cache(None)
+def darker(kind, name, w, f):
+    """A product card with its colours scaled by f; the alpha (and so the solidity) is unchanged."""
+    im = browser_card(name, w) if kind == "browser" else phone_card(name, w)
+    out = Image.merge("RGBA", [*(ch.point(lambda v: int(v * f)) for ch in im.split()[:3]), im.getchannel("A")])
+    out.info["pad"] = im.info.get("pad", 0)
+    return out
+
+
 def s1(t, c):
-    """Positive opening: a stopwatch to the measured recovery, the agent 'solar system', then the logo."""
+    """Opening: the logo with its star, Team HacKyn, then the real product rising into view, then what the video shows."""
     c0, c1, c2, c3 = c
     frame = bg_frame("default", t).convert("RGBA")
-    cx, cy = W / 2, 470
-    # -- the stopwatch: report -> measured recovery (80.2 s, recorded run) --
-    out = smooth(prog(t, c2 - 0.3, 0.6))
-    if out < 1:
-        a = 1 - out
-        sc = 1 - 0.25 * out
-        run = ease(prog(t, 0.35, c0 + 1.5 - 0.35)) if t < c0 + 1.5 else 1.0
-        value = RECOVERY_SECONDS * run
-        done = t >= c0 + 1.5
-        ring_col = GREEN if done else CYAN
-        d = Ink(frame)
-        r = 300 * sc
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 255, 255, int(26 * a)), width=8)
-        if run > 0:
-            d.arc([cx - r, cy - r, cx + r, cy + r], -90, -90 + 360 * run, fill=ring_col + (int(255 * a),), width=8)
-            ang = math.radians(-90 + 360 * run)
-            put(frame, dot(9, ring_col), cx + r * math.cos(ang), cy + r * math.sin(ang), a, "mm")
-        if done:  # a pulse when the clock stops
-            k = prog(t, c0 + 1.5, 0.9)
-            if k < 1:
-                rr = r + 160 * ease(k)
-                d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=GREEN + (int(160 * (1 - k) * a),), width=4)
-        mm, ss = divmod(value, 60)
-        stamp = f"{int(mm):02d}:{ss:04.1f}"
-        put(frame, text(stamp, int(170 * sc), "Bold", True), cx, cy, a * smooth(prog(t, 0.1, 0.4)), "mm")
-        label = (("MEASURED RECOVERY", GREEN),) if done else (("INCIDENT REPORTED", CYAN),)
-        put(frame, text(label, 26, "Semibold", track=7), cx, cy - 140 * sc, a * smooth(prog(t, 0.15, 0.4)), "mm")
-        q = ease(prog(t, c1, 0.6))
-        put(frame, chip("report  →  measured recovery   ·   recorded sandbox run", GREEN, 26, 34, 22, 10, "Medium"), cx, cy + r + 44 + 12 * (1 - q), a * q, "mt")
-    # -- the agents: a small solar system around the Orchestrator --
-    if c2 - 0.2 <= t < c3 + 0.6:
-        net = smooth(prog(t, c2 - 0.1, 0.7)) * (1 - smooth(prog(t, c3 - 0.2, 0.6)))
-        shrink = 1 - 0.8 * smooth(prog(t, c3 - 0.2, 0.6))
-        if net > 0.01:
-            ocx, ocy = W / 2, 500
-            d = Ink(frame)
-            for rx, ry in ORBITS:
-                d.ellipse([ocx - rx * shrink, ocy - ry * shrink, ocx + rx * shrink, ocy + ry * shrink], outline=(160, 150, 255, int(46 * net)), width=2)
-            k = 0
-            nodes = []
-            for o, ((rx, ry), count, speed) in enumerate(zip(ORBITS, ORBIT_COUNTS, ORBIT_SPEEDS)):
-                for j in range(count):
-                    ang = j * 2 * math.pi / count + o * 0.6 + t * speed
-                    nx, ny = ocx + rx * shrink * math.cos(ang), ocy + ry * shrink * math.sin(ang)
-                    nodes.append((nx, ny, ROLES[1 + k], c2 + 0.1 + k * 0.08, math.sin(ang)))
-                    k += 1
-            for nx, ny, name, start, depth in nodes:   # links to the Orchestrator, pulses moving out
-                p = ease(prog(t, start, 0.5))
-                if p > 0:
-                    d.line([(ocx, ocy), (nx, ny)], fill=VIOLET + (int(55 * net * p),), width=2)
-                    f = ((t - start) * 0.6) % 1
-                    put(frame, dot(3, CYAN), ocx + (nx - ocx) * f, ocy + (ny - ocy) * f, net * p, "mm")
-            put(frame, blob(170, VIOLET, 170), ocx, ocy, net, "mm")
-            put(frame, dot(28, VIOLET), ocx, ocy, net, "mm")
-            put(frame, text("Orchestrator", 32, "Semibold"), ocx, ocy + 42, net, "mt")
-            for nx, ny, name, start, depth in sorted(nodes, key=lambda n: n[4]):
-                p = ease(prog(t, start, 0.5))
-                if p > 0:
-                    size = 10 if depth > 0 else 8
-                    put(frame, dot(size, CYAN), nx, ny, net * p, "mm")
-                    put(frame, text(((name, (214, 222, 240)),), 22, "Medium"), nx, ny + 18, net * p * (0.75 + 0.25 * depth), "mt")
-            for i, label in enumerate(("AI agents investigate", "People approve every step", "The fix is verified")):
-                q = ease(prog(t, c2 + 0.3 + i * 1.6, 0.5))
-                ch = chip(label, (VIOLET, AMBER, GREEN)[i], 26, 60, 22, 10, "Semibold")
-                put(frame, ch, W / 2 + (i - 1) * 420, 935 + 12 * (1 - q), net * q, "mt")
-    logo(frame, t, c3 - 0.05, 450, "Agentic incident resolution, built on Microsoft Azure")
-    team(frame, t, c3 + 1.3, 680)
+    # -- 1. the logo, large and centred; at c1 it glides up and settles small above the product --
+    move = smooth(prog(t, c1 - 0.25, 1.0))
+    size = int(round(150 - 74 * move))
+    cy = 430 - 330 * move
+    logo(frame, t, 0.25, cy, "Agentic incident resolution, built on Microsoft Azure" if move < 0.02 else None, size)
+    if move < 0.02:
+        team(frame, t, 1.5, 690)
+    else:   # the team credit rides along, small, under the logo
+        put(frame, text((("TEAM  ", MUTED), ("Hac", BRAND_B), ("Kyn", ORANGE)), 24, "Bold", track=3), W / 2, cy + size * 0.62 + 22, move, "mt")
+    # -- 2. the product: Command centre, AI War Room and the phone rise in, then drift gently --
+    drift = math.sin(t * 0.35) * 6
+    for k, (kind, name, w, x, y) in enumerate((("browser", "open_overview", 700, 470, 520), ("browser", "open_warroom", 1000, 960, 560),
+                                               ("phone", "open_phone", 250, 1505, 585))):
+        p = ease(prog(t, c1 + 0.35 + k * 0.32, 0.9))
+        if p <= 0:
+            continue
+        dim = 1 - 0.35 * smooth(prog(t, c3 - 0.2, 0.8)) * (k != 1)
+        card = browser_card(name, w) if kind == "browser" else phone_card(name, w)
+        if dim < 0.99:   # darker, never see-through: the phone stays solid in front of the War Room
+            card = darker(kind, name, w, round(dim * 20) / 20)
+        put(frame, card, x, y + 80 * (1 - p) + drift * (k - 1), p, "mm")
+    # -- 3. what it does, as the voice says it --
+    for i, (label, colour) in enumerate((("14 AI agents  ·  Azure AI Foundry", VIOLET), ("People approve every step", CYAN), ("Every fix verified", GREEN))):
+        at = (c1 + 1.0, c2 + 0.1, c2 + 2.4)[i]
+        q = ease(prog(t, at, 0.5)) * (1 - smooth(prog(t, c3 - 0.3, 0.4)))
+        put(frame, chip(label, colour, 26, 70, 24, 11, "Semibold"), W / 2 + (i - 1) * 470, 925 + 12 * (1 - ease(prog(t, at, 0.5))), q, "mt")
+    # -- 4. what this video shows --
+    for i, (num, label) in enumerate((("01", "How it is built"), ("02", "A live incident, start to finish"), ("03", "A tour of the whole platform"))):
+        at = c3 + (0.2, 1.4, 3.4)[i]
+        q = ease(prog(t, at, 0.5))
+        im = text(((num + "  ", CYAN), (label, WHITE)), 30, "Semibold")
+        put(frame, im, W / 2 + (i - 1) * 560, 930 + 12 * (1 - q), q, "mt")
     return frame
 
 
 def team(frame, t, start, y, size=34):
-    """Team HacKyn: 'Hac' in white, 'Kyn' in the Kyndryl red."""
+    """Team HacKyn: 'Hac' in teal, 'Kyn' in the Kyndryl red."""
     p = ease(prog(t, start, 0.6))
-    put(frame, text((("TEAM  ", MUTED), ("Hac", WHITE), ("Kyn", ORANGE)), size, "Bold", track=3), W / 2, y + 12 * (1 - p), p, "mt")
+    put(frame, text((("TEAM  ", MUTED), ("Hac", BRAND_B), ("Kyn", ORANGE)), size, "Bold", track=3), W / 2, y + 12 * (1 - p), p, "mt")
 
 
 RECOVERY_SECONDS = 80.2   # INC-7E3546E3: detected 14:57:17.2, measured recovery 14:58:37.4
@@ -618,7 +763,7 @@ def s2_layout(c):
     T["kv"] = ((380, 530, 720, 650), "Azure Key Vault", "Secrets · RBAC", "key", AMBER, c5, c5, c6)
     T["files"] = ((380, 680, 720, 800), "Azure Files", "Durable data volume", "files", (120, 140, 200), c3 + 1.1, -1, -1)
     T["aca"] = ((770, 230, 1250, 800), "Azure Container Apps", "Behave Kyndryl", "containers", VIOLET, c3, c3, c4)
-    T["foundry"] = ((1300, 230, 1820, 470), "Azure AI Foundry", "Agent Service · GPT-4.1 mini", "foundry", VIOLET, c1, c1, c2)
+    T["foundry"] = ((1300, 230, 1820, 470), "Azure AI Foundry", "Agent Service · tiered models", "foundry", VIOLET, c1, c1, c2)
     T["search"] = ((1300, 500, 1820, 620), "Azure AI Search", "Organizational memory", "search", CYAN, c2, c2, c3)
     T["speech"] = ((1300, 650, 1820, 800), "Azure AI Speech", "The voice you are hearing", "speech", CYAN, c7, c7, c7 + 3.5)
     T["insights"] = ((770, 842, 1820, 958), "Application Insights  +  Log Analytics", "OpenTelemetry traces of every agent and tool call", "insights", GREEN, c6, c6, c7)
@@ -698,10 +843,10 @@ def s2(t, c):
         if name == "foundry":
             for i in range(14):
                 q = ease(prog(t, appear + 0.5 + i * 0.12, 0.3))
-                col = VIOLET if i == 0 else CYAN
-                put(frame, dot(9 if i == 0 else 7, col), x0 + 60 + (i % 7) * 66, y0 + 128 + (i // 7) * 46 + dy, q * p, "mm")
+                adv = i < 6   # the advanced reasoning tier: the six agents that make the decisions
+                put(frame, dot(9 if adv else 6, WHITE if adv else CYAN), x0 + 60 + (i % 7) * 66, y0 + 128 + (i // 7) * 46 + dy, q * p, "mm")
             q = ease(prog(t, appear + 2.3, 0.5))
-            put(frame, text(((("14 agents  ·  function-tool loop"), (200, 210, 235)),), 21, "Medium"), x0 + 30, y0 + 190 + dy, q)
+            put(frame, text((("6 advanced", WHITE), ("  +  8 fast  ·  14 agents", SOFT)), 21, "Medium"), x0 + 30, y0 + 190 + dy, q)
     # OIDC tag on the Actions -> Registry line
     q = ease(prog(t, c[6] + 1.8, 0.4))
     put(frame, chip("OIDC", GREEN, 17, 60, 10, 4, "Semibold"), 346, 860, q, "mt")
@@ -740,10 +885,10 @@ def boundary(w, h):
 PILLARS = [
     ("Secure", "lock", ROSE, ["Human gates on every decision", "Separation of duties for changes", "Tool Gateway re-checks approvals"],
      ["Entra ID", "Managed identity", "Key Vault"]),
-    ("Reliable", "pulse", GREEN, ["Health probes restart the app", "Every fix measured, not assumed", "Says so when AI is unavailable"],
+    ("Reliable", "pulse", GREEN, ["Health probes keep the app running", "Every fix measured, not assumed", "Says so when AI is unavailable"],
      ["Container Apps", "Azure Files"]),
-    ("Efficient", "bolt", AMBER, ["Only the agents an incident needs", "Least-privilege tools per agent", "Managed AI capacity, on demand"],
-     ["AI Foundry", "GPT-4.1 mini"]),
+    ("Efficient", "bolt", AMBER, ["Only the agents an incident needs", "Advanced model only for decisions", "Least-privilege tools per agent"],
+     ["AI Foundry", "Tiered models"]),
     ("Cost optimized", "coin", CYAN, ["About $70 / month platform cost", "AI Search on the free tier", "Pay-per-use model calls"],
      ["Container Apps", "AI Search"]),
     ("Operational excellence", "gear", VIOLET, ["Traces for every agent and tool", "Full audit trail of approvals", "Releases via GitHub Actions"],
@@ -751,13 +896,15 @@ PILLARS = [
     ("Sustainable", "leaf", (74, 222, 128), ["Managed, shared Azure capacity", "No servers of our own to run", "No idle agents doing work"],
      ["Container Apps", "AI Foundry"]),
 ]
+if not LIGHT:
+    PILLARS = [(n, k, c, b, ch) for (n, k, _, b, ch), c in zip(PILLARS, [HOT, VIOLET, AMBER, GREEN, AZURE_L, CYAN] if not SEA else [VIOLET, CYAN, AZURE_L, GREEN, (60, 120, 220), (150, 210, 255)])]
 CARD_W, CARD_H = 560, 345
 
 
 @lru_cache(None)
 def pillar_card(i, active):
     name, kind, colour, bullets, chips = PILLARS[i]
-    im = panel(CARD_W, CARD_H, 26, fill=(255, 255, 255, 17 if active else 12), border=(255, 255, 255, 40), bw=2, grad_border=active).copy()
+    im = panel(CARD_W, CARD_H, 26, fill=CARD_ON if active else CARD, border=EDGE, bw=2, grad_border=active).copy()
     im.alpha_composite(gradient(CARD_W - 52, 3, (colour + (255,), colour + (0,))), (26, 0))
     im.alpha_composite(text(((f"0{i + 1}", mix(colour, WHITE, 0.3)),), 24, "Bold", True), (30, 26))
     im.alpha_composite(icon(kind, colour, 66), (CARD_W - 66 - 30, 28))
@@ -765,7 +912,7 @@ def pillar_card(i, active):
     for k, b in enumerate(bullets):
         y = 132 + k * 42
         ImageDraw.Draw(im).ellipse([34, y + 13, 44, y + 23], fill=colour + (255,))
-        im.alpha_composite(text(((b, (214, 220, 236)),), 25, "Regular"), (54, y))
+        im.alpha_composite(text(((b, SOFT),), 25, "Regular"), (54, y))
     x = 28
     for label in chips:
         ch = chip(label, AZURE_L, 19, 36, 14, 7, "Medium")
@@ -780,11 +927,11 @@ def slot(i):
     im = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     for x in range(26, CARD_W - 26, 22):
-        d.line([(x, 0), (x + 10, 0)], fill=(255, 255, 255, 50), width=2)
-        d.line([(x, CARD_H - 1), (x + 10, CARD_H - 1)], fill=(255, 255, 255, 50), width=2)
+        d.line([(x, 0), (x + 10, 0)], fill=EDGE_ON, width=2)
+        d.line([(x, CARD_H - 1), (x + 10, CARD_H - 1)], fill=EDGE_ON, width=2)
     for y in range(26, CARD_H - 26, 22):
-        d.line([(0, y), (0, y + 10)], fill=(255, 255, 255, 50), width=2)
-        d.line([(CARD_W - 1, y), (CARD_W - 1, y + 10)], fill=(255, 255, 255, 50), width=2)
+        d.line([(0, y), (0, y + 10)], fill=EDGE_ON, width=2)
+        d.line([(CARD_W - 1, y), (CARD_W - 1, y + 10)], fill=EDGE_ON, width=2)
     im.alpha_composite(text(((f"0{i + 1}", DIM),), 24, "Bold", True), (30, 26))
     im.alpha_composite(text(((PILLARS[i][0], DIM),), 40 if len(PILLARS[i][0]) < 16 else 34, "Bold"), (28, 70))
     im.info["pad"] = 0
@@ -839,7 +986,7 @@ def s8(t, c):
             put(frame, text(((f"10%", DIM if k > 0.05 else ROSE), ("  →  ", MUTED), (f"{pct}%", col)), 84, "Bold"), x + 36, y + 26, q)
             put(frame, text((("failed requests, before → after the fix", MUTED),), 25, "Regular"), x + 38, y + 146, q)
             fr = Ink(frame)
-            fr.rounded_rectangle([x + 38, y + 190, x + 520, y + 198], 4, fill=(255, 255, 255, int(30 * q)))
+            fr.rounded_rectangle([x + 38, y + 190, x + 520, y + 198], 4, fill=EDGE[:3] + (int(EDGE[3] * q),))
             bw = int(482 * 0.1 * 4 * (1 - k))  # 10% drawn 4x so it is visible
             if bw > 2:
                 fr.rounded_rectangle([x + 38, y + 190, x + 38 + bw, y + 198], 4, fill=col + (int(255 * q),))
@@ -863,7 +1010,7 @@ def s8(t, c):
     if q > 0:
         v = int(7200 * ease(prog(t, c3 + 0.1, 1.4)) / 10) * 10
         put(frame, text(((f"≈ ${v:,}", AMBER),), 120, "Heavy", glow=AMBER, radius=22), 80, 720 + 20 * (1 - q), q)
-        put(frame, text((("saved per month", (230, 220, 190)),), 38, "Medium"), 84, 868 + 10 * (1 - q), q)
+        put(frame, text((("saved per month", SOFT),), 38, "Medium"), 84, 868 + 10 * (1 - q), q)
     q = ease(prog(t, c4, 0.5))
     if q > 0:
         x0, y0 = 1060, 770
@@ -909,7 +1056,7 @@ def s9(t, c):
     put(frame, text((("Powered by Azure.", AZURE_L),), 116, "Heavy", glow=AZURE, radius=30), W / 2, 530 + 24 * (1 - p), p * out_b, "mt")
     logo(frame, t, c[5], 430)
     words = ["Investigate.", "Fix.", "Verify.", "Deliver."]
-    cols = [CYAN, ROSE, GREEN, VIOLET]
+    cols = [CYAN, ROSE, GREEN, VIOLET] if LIGHT else [VIOLET, HOT, GREEN, AZURE_L]
     ws = [text(w, 58, "Bold") for w in words]
     gap = 54
     total = sum(w.width - 8 for w in ws) + gap * 3
@@ -933,14 +1080,19 @@ def s9(t, c):
 # s2t: the technical reference architecture (draw.io style)
 # =========================================================================================================
 INK, INK2, LINEC, PAPER = (31, 41, 55), (100, 112, 130), (148, 160, 178), (246, 248, 251)
+BOXFILL, BOXEDGE, DOTC, LABELEDGE = (255, 255, 255), (196, 204, 216), (214, 220, 230), (210, 216, 226)
+if SEA:   # the architecture as a dark blueprint: black paper, sea-blue lines, white type
+    INK, INK2, LINEC, PAPER = (255, 255, 255), (160, 190, 225), (50, 110, 190), (0, 4, 14)
+    BOXFILL, BOXEDGE, DOTC, LABELEDGE = (6, 24, 54), (60, 110, 190), (14, 34, 66), (60, 110, 190)
+GREY_A, GREY_B = ((90, 140, 220), (80, 120, 200)) if SEA else ((110, 120, 150), (60, 66, 80))
 TECH_BOX = {  # name: (box, title, sub, icon, colour)
     "user": ((40, 540, 320, 640), "Engineers & approvers", "Browser", "people", AMBER),
     "signin": ((50, 222, 310, 298), "Sign-in (Easy Auth)", "App registration", "shield", AZURE),
     "oidc": ((50, 318, 310, 394), "Federated credential", "GitHub OIDC", "identity", AZURE),
     "mi": ((385, 205, 640, 275), "Managed identity", "User-assigned", "identity", AZURE),
     "kv": ((385, 293, 640, 363), "Key Vault", "RBAC · secret refs", "key", AMBER),
-    "acr": ((385, 381, 640, 451), "Container Registry", "Images", "registry", (110, 120, 150)),
-    "files": ((385, 469, 640, 539), "Azure Files", "SQLite volume", "files", (110, 120, 150)),
+    "acr": ((385, 381, 640, 451), "Container Registry", "Images", "registry", GREY_A),
+    "files": ((385, 469, 640, 539), "Azure Files", "SQLite volume", "files", GREY_A),
     "ingress": ((712, 266, 1218, 324), "HTTPS ingress + Easy Auth", "", "shield", AZURE),
     "spa": ((712, 334, 1218, 392), "React web app", "", "containers", VIOLET),
     "api": ((712, 402, 1218, 460), "FastAPI  /api/v1", "", "containers", VIOLET),
@@ -948,19 +1100,19 @@ TECH_BOX = {  # name: (box, title, sub, icon, colour)
     "gateway": ((712, 538, 1218, 596), "Tool Gateway", "", "lock", ROSE),
     "otel": ((712, 606, 1218, 664), "OpenTelemetry exporter", "", "insights", GREEN),
     "agents": ((1300, 222, 1860, 298), "Agent Service · 14 agents", "behave-<role>, function tools", "foundry", VIOLET),
-    "model": ((1300, 318, 1860, 394), "Model deployment", "GPT-4.1 mini", "foundry", VIOLET),
+    "model": ((1300, 318, 1860, 394), "Model deployments", "Advanced reasoning + fast tier", "foundry", VIOLET),
     "search": ((1282, 452, 1878, 528), "Azure AI Search", "Knowledge index · approved records", "search", CYAN),
     "insights": ((1282, 548, 1878, 624), "Application Insights + Log Analytics", "Traces · logs", "insights", GREEN),
-    "repos": ((385, 828, 690, 920), "Repositories", "Read: browse, scan", "github", (60, 66, 80)),
-    "prs": ((712, 828, 1000, 920), "Pull requests", "Tool Gateway only", "github", (60, 66, 80)),
-    "actions": ((1022, 828, 1240, 920), "GitHub Actions", "Build · deploy", "actions", (60, 66, 80)),
+    "repos": ((385, 828, 690, 920), "Repositories", "Read: browse, scan", "github", GREY_B),
+    "prs": ((712, 828, 1000, 920), "Pull requests", "Tool Gateway only", "github", GREY_B),
+    "actions": ((1022, 828, 1240, 920), "GitHub Actions", "Build · deploy", "actions", GREY_B),
 }
 TECH_GROUPS = [  # box, label, colour, dashed
     ((30, 172, 330, 410), "Microsoft Entra ID", AZURE, True),
     ((365, 156, 1898, 700), "Azure resource group · West US 3", AZURE, True),
     ((690, 178, 1240, 684), "Container Apps environment · Container App", VIOLET, False),
     ((1282, 178, 1878, 412), "Azure AI Foundry project", VIOLET, False),
-    ((365, 782, 1260, 948), "GitHub", (60, 66, 80), True),
+    ((365, 782, 1260, 948), "GitHub", GREY_B, True),
 ]
 TECH_EDGES = {  # name: (path, label)
     "https": ([(320, 590), (660, 590), (660, 295), (712, 295)], "HTTPS"),
@@ -1012,7 +1164,7 @@ def _edge_label(im, path, label):
     mx, my = (best[0][0] + best[1][0]) / 2, (best[0][1] + best[1][1]) / 2
     t = text(((label, INK2),), 16, "Medium")
     w, h = t.width + 10, t.height + 2
-    ImageDraw.Draw(im).rounded_rectangle([mx - w / 2, my - h / 2, mx + w / 2, my + h / 2], 6, fill=PAPER + (255,), outline=(210, 216, 226, 255))
+    ImageDraw.Draw(im).rounded_rectangle([mx - w / 2, my - h / 2, mx + w / 2, my + h / 2], 6, fill=PAPER + (255,), outline=LABELEDGE + (255,))
     im.alpha_composite(t, (int(mx - t.width / 2), int(my - t.height / 2)))
 
 
@@ -1023,7 +1175,7 @@ def _tech_box(im, name, active=False):
         glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
         ImageDraw.Draw(glow).rounded_rectangle([x0 - 4, y0 - 4, x1 + 4, y1 + 4], 10, fill=VIOLET + (110,))
         im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(10)))
-    d.rounded_rectangle([x0, y0, x1, y1], 8, fill=(255, 255, 255, 255), outline=VIOLET + (255,) if active else (196, 204, 216, 255), width=3 if active else 2)
+    d.rounded_rectangle([x0, y0, x1, y1], 8, fill=BOXFILL + (255,), outline=VIOLET + (255,) if active else BOXEDGE + (255,), width=3 if active else 2)
     h = y1 - y0
     size = 38 if h > 64 else 32
     im.alpha_composite(icon(kind, colour, size), (x0 + 12, y0 + (h - size) // 2))
@@ -1041,7 +1193,7 @@ def tech_base():
     d = ImageDraw.Draw(im, "RGBA")
     for x in range(0, W, 24):            # draw.io-style dot grid
         for y in range(0, H, 24):
-            d.point((x, y), fill=(214, 220, 230, 255))
+            d.point((x, y), fill=DOTC + (255,))
     im.alpha_composite(text(((("TECHNICAL VIEW"), VIOLET),), 20, "Semibold", track=6), (36, 30))
     im.alpha_composite(text(((("Reference architecture, as deployed"), INK),), 40, "Bold"), (36, 58))
     for box, label, colour, dashed in TECH_GROUPS:
@@ -1060,7 +1212,7 @@ def tech_base():
         _edge_label(im, path, label)
     # legend
     lx, ly = 1282, 782
-    d.rounded_rectangle([lx, ly, 1878, 948], 10, fill=(255, 255, 255, 255), outline=(210, 216, 226, 255), width=2)
+    d.rounded_rectangle([lx, ly, 1878, 948], 10, fill=BOXFILL + (255,), outline=LABELEDGE + (255,), width=2)
     im.alpha_composite(text((("Legend", INK),), 19, "Semibold"), (lx + 16, ly + 12))
     rows = [("—›", "Data flow (arrow = direction of the call)"), ("- - -", "Trust boundary"), ("🔒", "Actions only via Tool Gateway, after approval"),
             ("◇", "No stored keys: managed identity + OIDC")]
@@ -1084,7 +1236,7 @@ def tech_base():
 def tech_focus(k):
     elements, edges = TECH_FOCUS[k]
     im = tech_base().copy()
-    veil = Image.new("RGBA", (W, H), PAPER + (150,))
+    veil = Image.new("RGBA", (W, H), PAPER + (95 if SEA else 150,))
     im.alpha_composite(veil, (0, 0), (0, 0, W, H)) if elements else None
     d = ImageDraw.Draw(im)
     for name in edges:
@@ -1139,7 +1291,7 @@ def s8x(t, c):
     rx0, rx1 = 985, 1840
     pl = ease(prog(t, c0 - 0.1, 0.6))
     dim = 1 - 0.35 * smooth(prog(t, c2, 0.6))
-    put(frame, panel(lx1 - lx0, ly1 - ly0, 26, fill=(60, 10, 24, 120), border=ROSE + (110,), bw=2), lx0, ly0 + 20 * (1 - pl), pl * dim)
+    put(frame, panel(lx1 - lx0, ly1 - ly0, 26, fill=(255, 241, 243, 240) if LIGHT else (66, 22, 16, 130), border=ROSE + (110,), bw=2), lx0, ly0 + 20 * (1 - pl), pl * dim)
     if pl > 0:
         put(frame, text((("WITHOUT", ROSE),), 22, "Semibold", track=7), lx0 + 40, ly0 + 34, pl * dim)
         secs = 0 if t < c0 else int((t - c0) * 1.0)
@@ -1154,10 +1306,10 @@ def s8x(t, c):
         put(frame, text(((("PRODUCTION DOWN"), ROSE),), 64, "Heavy"), lx0 + 40, ly0 + 230 + 10 * (1 - q), q * dim)
         for i, item in enumerate(("Logs searched by hand", "One engineer, alone, at night", "What is learned is lost")):
             q = ease(prog(t, c1 + 0.8 + i * 0.9, 0.45))
-            put(frame, text(((("×   " + item), (240, 200, 208)),), 30, "Medium"), lx0 + 40, ly0 + 330 + i * 46, q * dim)
+            put(frame, text(((("×   " + item), SOFT),), 30, "Medium"), lx0 + 40, ly0 + 330 + i * 46, q * dim)
     pr = ease(prog(t, c2 - 0.1, 0.6))
     if pr > 0:
-        put(frame, panel(rx1 - rx0, ly1 - ly0, 26, fill=(255, 255, 255, 16), border=(255, 255, 255, 60), bw=2, grad_border=True),
+        put(frame, panel(rx1 - rx0, ly1 - ly0, 26, fill=CARD_ON, border=EDGE_ON, bw=2, grad_border=True),
             rx0 + 40 * (1 - pr), ly0, pr)
         x = rx0 + 40 + 40 * (1 - pr)
         put(frame, text(((("WITH BEHAVE KYNDRYL"), GREEN),), 22, "Semibold", track=7), x, ly0 + 34, pr)
@@ -1173,10 +1325,10 @@ def s8x(t, c):
             q = ease(prog(t, start - 0.4, 0.4))
             ok = ease(prog(t, start, 0.35))
             yy = ly0 + 240 + i * 108
-            put(frame, panel(rx1 - rx0 - 80, 86, 18, fill=(255, 255, 255, 12), border=(255, 255, 255, 36), bw=2), x, yy, pr * q)
+            put(frame, panel(rx1 - rx0 - 80, 86, 18, fill=CARD, border=EDGE, bw=2), x, yy, pr * q)
             d = Ink(frame)
             cxx, cyy = x + 46, yy + 43
-            d.ellipse([cxx - 18, cyy - 18, cxx + 18, cyy + 18], outline=(255, 255, 255, int(90 * q)), width=3)
+            d.ellipse([cxx - 18, cyy - 18, cxx + 18, cyy + 18], outline=EDGE_ON[:3] + (int(EDGE_ON[3] * 1.5 * q),), width=3)
             if ok > 0:
                 d.ellipse([cxx - 18, cyy - 18, cxx + 18, cyy + 18], fill=GREEN + (int(255 * ok),))
                 d.line([(cxx - 8, cyy), (cxx - 2, cyy + 7), (cxx + 9, cyy - 7)], fill=(10, 30, 20, int(255 * ok)), width=4, joint="curve")
@@ -1185,7 +1337,64 @@ def s8x(t, c):
 
 
 # =========================================================================================================
-SCENES = {"s1": s1, "s2": s2, "s2t": s2t, "s2b": s2b, "s8x": s8x, "s8": s8, "s9": s9}
+def mob(t, c):
+    """Backdrop for the two-device scene (the laptop and phone recordings are composited on top by assemble.py)."""
+    return bg_frame("default", t).convert("RGBA")
+
+
+# =========================================================================================================
+# psi: Google Lighthouse scores for the live site (PageSpeed Insights report of 19 Nov 2026, mobile and desktop)
+# =========================================================================================================
+PSI_SCORES = {"Desktop": (100, 100, 96, 100), "Mobile": (100, 100, 96, 100)}
+PSI_CATS = ("Performance", "Accessibility", "Best Practices", "SEO")
+LH_GREEN = (12, 206, 107)
+
+
+@lru_cache(None)
+def gauge(score, fill, r=74):
+    """A Lighthouse score gauge: a ring that fills to the score, the number in the middle."""
+    n = r * 2 + 16
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    box = [8, 8, n - 8, n - 8]
+    d.ellipse(box, fill=LH_GREEN + (34,))
+    d.arc(box, 0, 360, fill=LH_GREEN + (60,), width=9)
+    if fill > 0:
+        d.arc(box, -90, -90 + 360 * fill * score / 100, fill=LH_GREEN + (255,), width=9)
+    t = text(((str(round(score * fill)), LH_GREEN),), 50, "Bold")
+    im.alpha_composite(t, ((n - t.width) // 2, (n - t.height) // 2 - 2))
+    im.info["pad"] = 0
+    return im
+
+
+def psi(t, c):
+    c0, c1, c2, c3 = c
+    frame = bg_frame("default", t).convert("RGBA")
+    kicker(frame, t, "QUALITY  ·  GOOGLE PAGESPEED INSIGHTS", CYAN, "Lighthouse scores for the live site")
+    put(frame, text(((("Report of 19 Nov 2026  ·  behave-kyndryl.happyglacier-e926a380.westus3.azurecontainerapps.io"), MUTED),), 22, "Regular"),
+        80, 182, ease(prog(t, 0.4, 0.6)))
+    for row, form in enumerate(("Desktop", "Mobile")):
+        y = 270 + row * 300
+        q = ease(prog(t, c1 + row * 1.2, 0.6))
+        put(frame, panel(1760, 262, 24, fill=CARD, border=EDGE, bw=2), 80, y + 20 * (1 - q), q)
+        put(frame, text(((form, WHITE),), 36, "Bold"), 130, y + 100 + 20 * (1 - q), q)
+        for i, (cat, score) in enumerate(zip(PSI_CATS, PSI_SCORES[form])):
+            start = c1 + row * 1.2 + 0.3 + i * 0.18
+            fill = smooth(prog(t, start, 1.1))
+            x = 560 + i * 370
+            hl = smooth(prog(t, c2 + i * 1.05, 0.25)) * (1 - smooth(prog(t, c2 + i * 1.05 + 1.0, 0.3)))
+            put(frame, gauge(score, round(fill * 40) / 40), x, y + 108 + 20 * (1 - q), q, "mm")
+            put(frame, text(((cat, WHITE if hl > 0.5 else SOFT),), 25, "Semibold" if hl > 0.5 else "Medium"), x, y + 196 + 20 * (1 - q), q, "mt")
+    x = 80
+    for i, (label, colour) in enumerate((("Agentic Browsing  4 / 4", LH_GREEN), ("llms.txt", CYAN), ("Agent manifest (ARD)", CYAN), ("robots.txt", CYAN))):
+        q = ease(prog(t, c3 + 0.3 + i * 0.45, 0.5))
+        ch = chip(label, colour, 26, 60, 22, 10, "Semibold")
+        put(frame, ch, x, 892 + 12 * (1 - q), q)
+        x += ch.width + 22
+    return frame
+
+
+SCENES = {"s1": s1, "s2": s2, "s2t": s2t, "s2b": s2b, "s8x": s8x, "s8": s8, "s9": s9, "mob": mob, "psi": psi}
 
 
 def timing(scene):
@@ -1209,7 +1418,7 @@ def render(scene):
             fade_in = 1.0
         o = min(fade_in, fade_out)
         if o < 1:
-            frame = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), frame, o)
+            frame = Image.blend(Image.new("RGBA", (W, H), BG + (255,)), frame, o)
         proc.stdin.write(frame.convert("RGB").tobytes())
     proc.stdin.close()
     proc.wait()
@@ -1230,7 +1439,15 @@ CHAPTERS = {
     "s5": ("03", "FIX", "An exact code change, approved by a second person"),
     "s6": ("04", "VERIFY", "Through the Tool Gateway, measured on the running service"),
     "s7": ("05", "LEARN", "Organizational memory in Azure AI Search"),
+    "s7r": ("06", "REPORT", "A shareable incident report, as a PDF"),
+    "t1": ("07", "OPERATIONS", "Every incident, its evidence and its errors"),
+    "t2": ("08", "ENGINEERING", "Agents, code, tests, security and change"),
+    "t3": ("09", "GOVERNANCE", "Knowledge, reports, audit and administration"),
+    "api": ("10", "API", "Every screen is also an API"),
+    "mob": ("11", "ANY DEVICE", "The same workspace on desktop and phone"),
+    "psi": ("12", "QUALITY", "Lighthouse scores, desktop and mobile"),
 }
+PANEL_FILL = (2, 12, 30) if SEA else (12, 24, 27)   # the sea theme's card colour (as in rebuild_from_master.py)
 
 
 def overlays():
@@ -1241,13 +1458,13 @@ def overlays():
         h = 132
         im = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
         shadow = Image.new("L", im.size, 0)
-        ImageDraw.Draw(shadow).rounded_rectangle([30, 36, 30 + w, 36 + h], 22, fill=150)
+        ImageDraw.Draw(shadow).rounded_rectangle([30, 36, 30 + w, 36 + h], 22, fill=70 if LIGHT else 150)
         shadow = shadow.filter(ImageFilter.GaussianBlur(14))
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
         sh.putalpha(shadow)
         im.alpha_composite(sh)
-        body = panel(w, h, 22, fill=(10, 12, 30, 228), border=(255, 255, 255, 46), bw=2).copy()
-        body.alpha_composite(gradient(8, h - 40, (VIOLET, CYAN), vertical=True), (0, 20))
+        body = panel(w, h, 22, fill=(255, 255, 255, 246) if LIGHT else PANEL_FILL + (244,), border=EDGE_ON, bw=2).copy()
+        body.alpha_composite(gradient(8, h - 40, (VIOLET, CYAN) if LIGHT else (HOT, HOT), vertical=True), (0, 20))
         body.alpha_composite(t1, (36, 22))
         body.alpha_composite(t2, (36, 58))
         im.alpha_composite(body, (30, 30))
@@ -1256,8 +1473,8 @@ def overlays():
         t = text(((label, WHITE),), 24, "Semibold", track=1)
         w, h = t.width + 64, 54
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(im).rounded_rectangle([0, 0, w - 1, h - 1], h // 2, fill=(10, 12, 30, 215), outline=(255, 255, 255, 50), width=2)
-        ImageDraw.Draw(im).ellipse([20, h // 2 - 7, 34, h // 2 + 7], fill=ROSE + (255,))
+        ImageDraw.Draw(im).rounded_rectangle([0, 0, w - 1, h - 1], h // 2, fill=(255, 255, 255, 240) if LIGHT else PANEL_FILL + (236,), outline=EDGE_ON, width=2)
+        ImageDraw.Draw(im).ellipse([20, h // 2 - 7, 34, h // 2 + 7], fill=(VIOLET if SEA else ROSE) + (255,))
         im.alpha_composite(t, (44, (h - t.height) // 2))
         im.save(OUT / f"label_{name}.png")
 
@@ -1266,8 +1483,8 @@ if __name__ == "__main__":
     overlays()
     scenes = [s for s in SCENES if not ONLY or s in ONLY or "stills" in ONLY]
     if "stills" in ONLY:
-        picks = {"s1": [1.2, 3.2, 5.0, 9.5, 12.5, 17.5], "s2": [6.0, 31.0], "s2t": [0.9, 2.5, 6.0, 10.0, 16.0, 23.0],
-                 "s2b": [34.0], "s8x": [2.0, 6.0, 10.0, 19.5], "s8": [26.5], "s9": [12.0, 25.0]}
+        picks = {"s1": [2.0, 5.0, 9.0, 14.5, 21.0, 24.0], "s2": [6.0, 31.0], "s2t": [0.9, 2.5, 6.0, 10.0, 16.0, 23.0],
+                 "s2b": [34.0], "s8x": [2.0, 6.0, 10.0, 19.5], "s8": [26.5], "s9": [12.0, 25.0], "mob": [3.0], "psi": [8.0, 14.0, 22.0]}
         targets = [s for s in ONLY if s in SCENES] or list(SCENES)
         for s in targets:
             stills(s, picks[s])

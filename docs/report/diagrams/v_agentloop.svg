@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 136" font-family="-apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d7873"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker></defs>
+<rect x="0" y="0" width="172" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="86.0" y="34.38" font-size="15.5" font-weight="700" fill="#002313" text-anchor="middle">Agent asks</text>
+<text x="86.0" y="52.84" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">for a tool</text>
+<rect x="207" y="0" width="172" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="293.0" y="34.38" font-size="15.5" font-weight="700" fill="#002313" text-anchor="middle">Allow-list</text>
+<text x="293.0" y="52.84" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">checked</text>
+<path d="M172,38 L207,38" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="414" y="0" width="172" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="500.0" y="34.38" font-size="15.5" font-weight="700" fill="#002313" text-anchor="middle">App runs it</text>
+<text x="500.0" y="52.84" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">read-only, logged</text>
+<path d="M379,38 L414,38" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="621" y="0" width="172" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="707.0" y="34.38" font-size="15.5" font-weight="700" fill="#002313" text-anchor="middle">Result returned</text>
+<text x="707.0" y="52.84" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">up to 6 rounds</text>
+<path d="M586,38 L621,38" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="828" y="0" width="172" height="76" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="914.0" y="34.38" font-size="15.5" font-weight="700" fill="#002313" text-anchor="middle">Answer checked</text>
+<text x="914.0" y="52.84" font-size="13" font-weight="400" fill="#57534f" text-anchor="middle">schema, evidence</text>
+<path d="M793,38 L828,38" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M707.0,76 L707.0,104 L86.0,104 L86.0,76" fill="none" stroke="#287079" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#z)"/>
+<text x="500" y="128" font-size="13" font-weight="600" fill="#287079" text-anchor="middle">loop until the agent answers</text>
+</svg>

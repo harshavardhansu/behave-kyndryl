@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 452" font-family="-apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d7873"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker></defs>
+<rect x="0" y="4" width="112" height="440" rx="8" fill="#1f5a61" stroke="#1f5a61" stroke-width="1.8"/>
+<text x="56" y="200" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Orchestrator</text>
+<text x="56" y="222" font-size="13" font-weight="400" fill="#e6f0ee" text-anchor="middle">picks the</text>
+<text x="56" y="239" font-size="13" font-weight="400" fill="#e6f0ee" text-anchor="middle">team, plans,</text>
+<text x="56" y="256" font-size="13" font-weight="400" fill="#e6f0ee" text-anchor="middle">reviews</text>
+<rect x="14" y="300" width="84" height="36" rx="4" fill="#1f5a61" stroke="#1f5a61" stroke-width="1.8"/>
+<text x="56" y="323" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Gate 1</text>
+<text x="128" y="26" font-size="13.5" font-weight="700" fill="#57534f" text-anchor="start">Layer</text>
+<text x="322" y="26" font-size="13.5" font-weight="700" fill="#57534f" text-anchor="start">Agents</text>
+<text x="622" y="26" font-size="13.5" font-weight="700" fill="#57534f" text-anchor="start">On our recorded incident</text>
+<rect x="124" y="44" width="868" height="73" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.4"/>
+<text x="140" y="76" font-size="18" font-weight="700" fill="#287079" text-anchor="start">Perceive</text>
+<text x="140" y="98" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">understand</text>
+<text x="322" y="74" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Intake, Log analysis,</text>
+<text x="322" y="93" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Observability, Repository</text>
+<text x="622" y="74" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Crash grouped and traced</text>
+<text x="622" y="93" font-size="14" font-weight="400" fill="#002313" text-anchor="start">to app.js line 49</text>
+<path d="M112,80.5 L124,80.5" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="124" y="125" width="868" height="73" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.4"/>
+<text x="140" y="157" font-size="18" font-weight="700" fill="#287079" text-anchor="start">Reason</text>
+<text x="140" y="179" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">correlate</text>
+<text x="322" y="155" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Knowledge retrieval,</text>
+<text x="322" y="174" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Root-cause analysis</text>
+<text x="622" y="155" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Unhandled CastError on an</text>
+<text x="622" y="174" font-size="14" font-weight="400" fill="#002313" text-anchor="start">invalid ID, confidence 0.95</text>
+<rect x="902" y="143" width="78" height="34" rx="4" fill="#fff" stroke="#1f5a61" stroke-width="1.8"/>
+<text x="941" y="165" font-size="13.5" font-weight="700" fill="#1f5a61" text-anchor="middle">Gate 2</text>
+<path d="M112,161.5 L124,161.5" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="124" y="206" width="868" height="73" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.4"/>
+<text x="140" y="238" font-size="18" font-weight="700" fill="#287079" text-anchor="start">Plan</text>
+<text x="140" y="260" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">decide</text>
+<text x="322" y="236" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Remediation, Testing,</text>
+<text x="322" y="255" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Security, Validation</text>
+<text x="622" y="236" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Exact diff: validate the ID,</text>
+<text x="622" y="255" font-size="14" font-weight="400" fill="#002313" text-anchor="start">return 404 instead of crashing</text>
+<rect x="902" y="224" width="78" height="34" rx="4" fill="#fff" stroke="#1f5a61" stroke-width="1.8"/>
+<text x="941" y="246" font-size="13.5" font-weight="700" fill="#1f5a61" text-anchor="middle">Gate 3</text>
+<path d="M112,242.5 L124,242.5" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="124" y="287" width="868" height="73" rx="6" fill="#e2efec" stroke="#1f5a61" stroke-width="1.4"/>
+<text x="140" y="319" font-size="18" font-weight="700" fill="#1f5a61" text-anchor="start">Act</text>
+<text x="140" y="341" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">execute safely</text>
+<text x="322" y="317" font-size="14" font-weight="400" fill="#002313" text-anchor="start">People approve; the</text>
+<text x="322" y="336" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Tool Gateway runs it</text>
+<text x="622" y="317" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Sandbox fix applied:</text>
+<text x="622" y="336" font-size="14" font-weight="400" fill="#002313" text-anchor="start">failed requests 10% to 0%</text>
+<rect x="902" y="305" width="78" height="34" rx="4" fill="#fff" stroke="#1f5a61" stroke-width="1.8"/>
+<text x="941" y="327" font-size="13.5" font-weight="700" fill="#1f5a61" text-anchor="middle">Gate 4</text>
+<path d="M112,323.5 L124,323.5" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="124" y="368" width="868" height="73" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.4"/>
+<text x="140" y="400" font-size="18" font-weight="700" fill="#287079" text-anchor="start">Learn</text>
+<text x="140" y="422" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">remember</text>
+<text x="322" y="398" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Incident summary,</text>
+<text x="322" y="417" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Azure AI Search memory</text>
+<text x="622" y="398" font-size="14" font-weight="400" fill="#002313" text-anchor="start">Same error later matched</text>
+<text x="622" y="417" font-size="14" font-weight="400" fill="#002313" text-anchor="start">to the approved fix</text>
+<path d="M112,404.5 L124,404.5" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="-apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d7873"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5a61"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker><marker id="z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#287079"/></marker></defs>
+<text x="0" y="18" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Today: proof of concept</text>
+<text x="530" y="18" font-size="15" font-weight="700" fill="#002313" text-anchor="start">At scale: same code, more services</text>
+<rect x="0" y="32" width="460" height="70" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="12" y="63.38" font-size="15.5" font-weight="700" fill="#002313" text-anchor="start">1 Container App replica</text>
+<text x="12" y="81.84" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">web, API and missions in one process</text>
+<rect x="0" y="118" width="222" height="62" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="12" y="145.22000000000003" font-size="15" font-weight="700" fill="#002313" text-anchor="start">SQLite</text>
+<text x="12" y="163.68000000000004" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">on Azure Files</text>
+<rect x="238" y="118" width="222" height="62" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="250" y="145.22000000000003" font-size="15" font-weight="700" fill="#002313" text-anchor="start">AI Search</text>
+<text x="250" y="163.68000000000004" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">free tier</text>
+<rect x="0" y="196" width="460" height="62" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="12" y="223.38000000000002" font-size="15.5" font-weight="700" fill="#002313" text-anchor="start">About $70 a month</text>
+<text x="12" y="241.84000000000003" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">model spend capped daily</text>
+<line x1="495" y1="30" x2="495" y2="290" stroke="#cfcbc6" stroke-width="1.6"/>
+<rect x="530" y="32" width="470" height="52" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="542" y="54.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">API replicas, autoscaled</text>
+<text x="542" y="72.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">stateless</text>
+<rect x="530" y="98" width="470" height="52" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="542" y="120.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Azure Service Bus</text>
+<text x="542" y="138.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">missions as messages</text>
+<path d="M765,84 L765,98" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="530" y="164" width="470" height="52" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="542" y="186.22000000000003" font-size="15" font-weight="700" fill="#002313" text-anchor="start">Mission workers</text>
+<text x="542" y="204.68000000000004" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">Container Apps jobs</text>
+<path d="M765,150 L765,164" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M640,216 L640,230" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M890,216 L890,230" fill="none" stroke="#7d7873" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="530" y="230" width="225" height="62" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="542" y="257.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">PostgreSQL</text>
+<text x="542" y="275.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">already supported</text>
+<rect x="775" y="230" width="225" height="62" rx="6" fill="#eef6f4" stroke="#287079" stroke-width="1.6"/>
+<text x="787" y="257.22" font-size="15" font-weight="700" fill="#002313" text-anchor="start">AI Search Standard</text>
+<text x="787" y="275.68" font-size="13" font-weight="400" fill="#57534f" text-anchor="start">per client</text>
+</svg>

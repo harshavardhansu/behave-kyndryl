@@ -15,7 +15,7 @@ const browser = await chromium.launch({ headless: true })
 const context = await browser.newContext({
   viewport: { width: 1600, height: 900 },
   deviceScaleFactor: 1,
-  recordVideo: { dir: out, size: { width: 1920, height: 1080 } },
+  recordVideo: { dir: out, size: { width: 1600, height: 900 } },   // native size: framed later, no padding
 })
 // A visible mouse pointer and click ripple (headless recordings have no cursor).
 await context.addInitScript(() => {
@@ -27,9 +27,9 @@ await context.addInitScript(() => {
     document.addEventListener('mousemove', (e) => { dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px' }, true)
     document.addEventListener('mousedown', (e) => {
       const ring = document.createElement('div')
-      ring.style.cssText = `position:fixed;z-index:2147483646;left:${e.clientX - 18}px;top:${e.clientY - 18}px;width:36px;height:36px;border-radius:50%;border:3px solid #2563eb;pointer-events:none;transition:transform .45s,opacity .45s`
+      ring.style.cssText = `position:fixed;z-index:2147483646;left:${e.clientX - 18}px;top:${e.clientY - 18}px;width:36px;height:36px;border-radius:50%;border:2px solid #ff462d;pointer-events:none;transition:transform .3s ease-out,opacity .3s ease-out`
       document.body.appendChild(ring)
-      requestAnimationFrame(() => { ring.style.transform = 'scale(1.8)'; ring.style.opacity = '0' })
+      requestAnimationFrame(() => { ring.style.transform = 'scale(1.5)'; ring.style.opacity = '0' })
       setTimeout(() => ring.remove(), 500)
     }, true)
   })
@@ -40,11 +40,15 @@ const pause = (ms) => new Promise((done) => setTimeout(done, ms))
 async function scene(id, body) {
   const page = await context.newPage()
   const started = Date.now()
-  marks[id] = { waits: [] }
+  marks[id] = { waits: [], focus: [] }
   const wait = async (fn) => {           // a slow, real wait: logged to be sped up later
     const from = (Date.now() - started) / 1000
     await fn()
     marks[id].waits.push([from, (Date.now() - started) / 1000])
+  }
+  const focus = async (locator) => {    // where the element being discussed is, for a gentle zoom in the edit
+    const box = await locator.boundingBox().catch(() => null)
+    if (box) marks[id].focus.push({ t: (Date.now() - started) / 1000, x: box.x, y: box.y, w: box.width, h: box.height })
   }
   const point = async (locator, click = true) => {
     await locator.scrollIntoViewIfNeeded()
@@ -54,12 +58,13 @@ async function scene(id, body) {
     if (click) await locator.click()
   }
   try {
-    await body(page, { wait, point })
+    await body(page, { wait, point, focus })
   } finally {
     marks[id].length = (Date.now() - started) / 1000
     const video = page.video()
     await page.close()
     renameSync(await video.path(), join(out, `${id}.webm`))
+    writeFileSync(join(out, 'marks.json'), JSON.stringify(marks, null, 2))   // after every scene, so a later failure keeps it
     console.log(id, 'recorded', marks[id].length.toFixed(1), 's, waits', marks[id].waits.map(([a, b]) => (b - a).toFixed(1)).join(', '))
   }
 }
@@ -78,7 +83,7 @@ async function switchRole(page, point, role) {
 }
 
 // -- Scene 3: hand over a project and its crash log; errors grouped and located -------------------
-await scene('s3', async (page, { wait, point }) => {
+await scene('s3', async (page, { wait, point, focus }) => {
   await page.goto(base + '/incidents', { waitUntil: 'networkidle' })
   await signIn(page, 'Incident Manager')
   await page.reload({ waitUntil: 'networkidle' })
@@ -112,23 +117,26 @@ await scene('s3', async (page, { wait, point }) => {
   await page.waitForSelector('.error-source .is-hit', { timeout: 30_000 })
   const hit = page.locator('.error-source .is-hit').first()
   await hit.scrollIntoViewIfNeeded()
+  await focus(page.locator('.error-source').first())
   await page.mouse.move(1150, (await hit.boundingBox()).y + 8, { steps: 15 })
   await pause(5000)
 })
 
 // -- Scene 4: the Orchestrator forms the team; agents investigate; a person approves the root cause --
-await scene('s4', async (page, { wait, point }) => {
+await scene('s4', async (page, { wait, point, focus }) => {
   await page.goto(base + '/war-room', { waitUntil: 'networkidle' })
   await pause(1500)
   await point(page.getByRole('button', { name: 'Start agent mission' }))
   const gate = page.locator('.mission-gate')
   await wait(() => gate.filter({ hasText: 'Approve the team' }).waitFor({ timeout: 180_000 }))
   await gate.scrollIntoViewIfNeeded()
+  await focus(gate)
   await pause(4500)  // the proposed team and the reasons
   await point(gate.getByRole('button', { name: 'Approve team' }))
   await wait(() => page.locator('.mission-gate.gate-root-cause').waitFor({ timeout: 400_000 }))
   const rc = page.locator('.mission-gate.gate-root-cause')
   await rc.scrollIntoViewIfNeeded()
+  await focus(rc)
   await pause(5000)  // the root cause, its evidence and confidence
   const approve = rc.getByRole('button', { name: /Approve root cause|Approve anyway/ })
   await point(approve)
@@ -136,13 +144,14 @@ await scene('s4', async (page, { wait, point }) => {
 })
 
 // -- Scene 5: the exact change; separation of duties; a second person approves; hand over ----------
-await scene('s5', async (page, { wait, point }) => {
+await scene('s5', async (page, { wait, point, focus }) => {
   await page.goto(base + '/war-room', { waitUntil: 'networkidle' })
   await wait(() => page.locator('.mission-gate.gate-fix').waitFor({ timeout: 400_000 }))
   const fix = page.locator('.mission-gate.gate-fix')
   const patch = fix.locator('.mission-patch')
   if (await patch.count()) {
     await patch.scrollIntoViewIfNeeded()
+    await focus(patch)
     await page.mouse.move(900, 500, { steps: 12 })
     await pause(5000)  // the coloured diff
   }
@@ -164,12 +173,13 @@ await scene('s5', async (page, { wait, point }) => {
 })
 
 // -- Scene 6: measured result through the Tool Gateway (payment sandbox run) -------------------------
-await scene('s6', async (page, { point }) => {
+await scene('s6', async (page, { point, focus }) => {
   await page.goto(base + '/', { waitUntil: 'networkidle' })
   await page.evaluate((id) => localStorage.setItem('agentica-incident', id), sandboxId)
   await page.goto(base + '/testing', { waitUntil: 'networkidle' })
   await pause(2500)
   await page.locator('tbody').scrollIntoViewIfNeeded()
+  await focus(page.locator('tbody').first())
   await page.mouse.move(700, 600, { steps: 15 })
   await pause(5500)  // failed run before, passed run after
   await point(page.locator('a[href="/changes"]'))
@@ -178,17 +188,18 @@ await scene('s6', async (page, { point }) => {
   await pause(1200)
   const table = page.locator('.dependency-table').first()
   await table.scrollIntoViewIfNeeded()
+  await focus(table)
   await page.mouse.move(900, (await table.boundingBox()).y + 60, { steps: 15 })
   await pause(6000)  // the gateway log
 })
 
 // -- Scene 7: memory: approve the resolution record; the same error again is recognised --------------
-await scene('s7', async (page, { point }) => {
+await scene('s7', async (page, { point, focus }) => {
   await page.goto(base + '/knowledge', { waitUntil: 'networkidle' })
   await signIn(page, 'Administrator')
   await page.reload({ waitUntil: 'networkidle' })
   await pause(1500)
-  await point(page.locator('button', { hasText: 'Resolution: Blog crashes' }).first())
+  await point(page.locator('button', { hasText: 'Resolution: Blog crashes' }).filter({ hasText: /draft/i }).first())
   await pause(2500)
   await point(page.getByRole('button', { name: 'Review knowledge draft' }))
   await pause(600)
@@ -215,6 +226,7 @@ await scene('s7', async (page, { point }) => {
   const memory = page.locator('text=Organizational memory').first()
   await memory.waitFor({ timeout: 60_000 })
   await memory.scrollIntoViewIfNeeded()
+  await focus(memory)
   await page.mouse.move(1000, (await memory.boundingBox()).y + 10, { steps: 15 })
   await pause(6000)
   marks.s7.secondIncident = second

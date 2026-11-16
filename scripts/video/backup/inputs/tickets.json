@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Order confirmation emails delayed by up to 40 minutes",
+    "description": "Since Monday's release of order-service 2.15, order confirmation emails arrive 20 to 40 minutes late. The queue dashboard shows the email queue growing during peak hours and the worker log repeats: 'SMTP rate limit 30 msgs/min reached, backing off 60s'. The previous release sent emails within a minute.",
+    "severity": "High",
+    "environment": "Production",
+    "service": "order-service",
+    "impact": "Customers contact support asking whether their order was placed; about 300 extra calls a day.",
+    "source": "Ticket import",
+    "detectedAt": "2026-12-10T14:05:00Z"
+  },
+  {
+    "title": "Search returns no results for product names with accents",
+    "description": "Searching for 'café' or 'crème' returns no products, while 'cafe' returns them. Started after the search index was rebuilt on 8 December. No errors in the inventory-service log.",
+    "severity": "Medium",
+    "environment": "Production",
+    "service": "inventory-service",
+    "impact": "French-language customers cannot find around 1,200 products.",
+    "source": "Ticket import",
+    "detectedAt": "2026-12-09T08:30:00Z"
+  },
+  {
+    "title": "Nightly sales export to finance missing the last hour",
+    "description": "The nightly CSV export for finance stops at 23:00 UTC instead of midnight. The job is scheduled at 00:05 Europe/London and filters orders with created_at < date_trunc('day', now()). It started when the clocks changed.",
+    "severity": "Medium",
+    "environment": "Production",
+    "service": "billing-worker",
+    "impact": "Finance reconciliation is off by one hour of sales every night.",
+    "source": "Ticket import",
+    "detectedAt": "2026-12-10T07:15:00Z"
+  }
+]

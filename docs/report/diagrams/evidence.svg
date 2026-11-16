@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" style="width:100%;height:auto;display:block"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5341d"/></marker></defs>
+<rect x="6" y="10" width="420" height="145" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="6" y1="10" x2="426" y2="10" stroke="#111111" stroke-width="2.2"/>
+<text x="20" y="34" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">INPUT: NODE.JS BLOG ZIP + CRASH LOG</text>
+<text x="20" y="56" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Real project, real log</text>
+<text x="20" y="78" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">CastError located at app.js:49;</text>
+<text x="20" y="94" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">verified diff; confidence 0.95</text>
+<circle cx="402" cy="50" r="11" fill="#e5341d"/>
+<text x="402" y="55" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<rect x="445" y="10" width="420" height="145" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="445" y1="10" x2="865" y2="10" stroke="#111111" stroke-width="2.2"/>
+<text x="459" y="34" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">INPUT: A SYMPTOM THE CODE CANNOT CAUSE</text>
+<text x="459" y="56" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Trap ticket</text>
+<text x="459" y="78" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">“cause not in this service”;</text>
+<text x="459" y="94" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">no fix proposed, escalated</text>
+<circle cx="841" cy="50" r="11" fill="#e5341d"/>
+<text x="841" y="55" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<rect x="884" y="10" width="420" height="145" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="884" y1="10" x2="1304" y2="10" stroke="#111111" stroke-width="2.2"/>
+<text x="898" y="34" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">INPUT: PRIVATE COPY OF A DJANGO APP</text>
+<text x="898" y="56" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Pull request</text>
+<text x="898" y="78" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">second person approved; PR on a</text>
+<text x="898" y="94" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">new branch, nothing merged</text>
+<circle cx="1280" cy="50" r="11" fill="#e5341d"/>
+<text x="1280" y="55" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<rect x="6" y="175" width="420" height="145" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="6" y1="175" x2="426" y2="175" stroke="#111111" stroke-width="2.2"/>
+<text x="20" y="199" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">INPUT: PAYMENT API SANDBOX, 50 USERS</text>
+<text x="20" y="221" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Measured resolution</text>
+<text x="20" y="243" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">10% failed → 0% after the fix;</text>
+<text x="20" y="259" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">80 s report to recovery</text>
+<circle cx="402" cy="215" r="11" fill="#e5341d"/>
+<text x="402" y="220" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<rect x="445" y="175" width="420" height="145" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="445" y1="175" x2="865" y2="175" stroke="#111111" stroke-width="2.2"/>
+<text x="459" y="199" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">INPUT: SAME ERROR, NEW INCIDENT</text>
+<text x="459" y="221" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Organizational memory</text>
+<text x="459" y="243" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">approved resolution recalled</text>
+<text x="459" y="259" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">from Azure AI Search</text>
+<circle cx="841" cy="215" r="11" fill="#e5341d"/>
+<text x="841" y="220" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<rect x="884" y="175" width="420" height="145" rx="3" fill="#fff" stroke="#d0d0d0" stroke-width="1.4"/>
+<line x1="884" y1="175" x2="1304" y2="175" stroke="#111111" stroke-width="2.2"/>
+<text x="898" y="199" font-size="10.5" font-weight="700" fill="#e5341d" text-anchor="start">INPUT: GITHUB REPOSITORY ON AZURE</text>
+<text x="898" y="221" font-size="14" font-weight="700" fill="#111111" text-anchor="start">Cloud run</text>
+<text x="898" y="243" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">full mission with real Foundry</text>
+<text x="898" y="259" font-size="11.5" font-weight="400" fill="#4a4a4a" text-anchor="start">agents; traced end to end</text>
+<circle cx="1280" cy="215" r="11" fill="#e5341d"/>
+<text x="1280" y="220" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+</svg>

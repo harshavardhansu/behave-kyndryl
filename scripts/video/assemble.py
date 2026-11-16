@@ -1,11 +1,16 @@
 """Assemble the demo video: animated scenes + live recordings + Azure voice-over + a light sound bed -> one 1080p MP4.
 
-    python scripts/video/assemble.py <video-work-dir> <output.mp4>
+    VIDEO_THEME=sea python scripts/video/assemble.py <video-work-dir> <output.mp4>
 
-Live recordings are cropped to the browser page (no grey border) and scaled to fill 1920x1080. Only the logged waiting
-periods are sped up, and those scenes carry a "waiting sped up" label; nothing the product did is cut.
+Three kinds of scene:
+- animated (motion.py): opening, Azure, architecture, pillars, the 2:47 a.m. story, business value, close;
+- live recordings of the real product (record.mjs, record_report.mjs): only the logged waiting periods are sped up,
+  and those scenes carry a "waiting sped up" label; nothing the product did is cut;
+- narration-timed recordings (record_tour.mjs): the platform tour, the API reference, PageSpeed Insights and the
+  two-device scene. Each step was filmed when the voice reached its cue, and is lined up with that cue here.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -13,6 +18,10 @@ import wave
 from pathlib import Path
 
 import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).parent))
+from ios_chrome import chrome, safe_insets  # noqa: E402
 
 V = Path(sys.argv[1]); OUTPUT = Path(sys.argv[2])
 FF = (V / "ffmpeg_path.txt").read_text().strip()
@@ -20,17 +29,24 @@ AUDIO, RAW, MOTION, WORK = V / "audio", V / "raw", V / "motion", V / "work"
 WORK.mkdir(exist_ok=True)
 durations = json.loads((AUDIO / "durations.json").read_text())
 cues = json.loads((AUDIO / "cues.json").read_text())
+spans = json.loads((AUDIO / "spans.json").read_text())
 marks = json.loads((RAW / "marks.json").read_text())
+tour = json.loads((RAW / "tour-marks.json").read_text())
 timing = json.loads((MOTION / "timing.json").read_text())
-FPS, LIVE_LEAD, LIVE_TAIL, MAX_WAIT_SHOWN, XF = 30, 0.5, 1.0, 2.5, 0.6
-VIEW_W, VIEW_H = 1600, 900  # the browser viewport inside the 1920x1080 recording
-ORDER = ["s1", "s2", "s2t", "s2b", "s3", "s4", "s5", "s6", "s7", "s8x", "s8", "s9"]
-TRANSITIONS = ["fadeblack", "circleopen", "fade", "circleopen", "smoothleft", "smoothleft", "smoothleft", "smoothleft", "circleclose", "smoothleft", "smoothleft"]
+FPS, LIVE_LEAD, LIVE_TAIL, MAX_WAIT_SHOWN, XF, SR = 30, 0.5, 1.0, 2.5, 0.6, 48000
+VIEW_W, VIEW_H = 1600, 900  # the browser viewport inside the recordings
+SEA = os.environ.get("VIDEO_THEME", "dark") == "sea"
+PANEL = (2, 12, 30) if SEA else (12, 24, 27)
+
+ORDER = ["s1", "s2", "s2t", "s2b", "s3", "s4", "s5", "s6", "s7", "s7r", "t1", "t2", "t3", "api", "mob", "psi", "s8x", "s8", "s9"]
+TIMED = {"t1", "t2", "t3", "api"}
+INTO = {"s2": "fadeblack", "s2t": "circleopen", "s2b": "fade", "s3": "circleopen", "t1": "fadeblack", "mob": "fade",
+        "s8x": "circleclose"}   # the transition into each scene; smoothleft otherwise
 CHAPTER_NAMES = {"s1": "Opening", "s2": "Built on Microsoft Azure", "s2t": "Technical architecture", "s2b": "Six pillars",
                  "s3": "Live: intake", "s4": "Live: investigation", "s5": "Live: fix and approval", "s6": "Live: verified result",
-                 "s7": "Live: organizational memory", "s8x": "Where it pays off", "s8": "Business value", "s9": "Close"}
-spans = json.loads((AUDIO / "spans.json").read_text())
-SR = 48000
+                 "s7": "Live: organizational memory", "s7r": "Live: incident report", "t1": "Platform: operations",
+                 "t2": "Platform: engineering", "t3": "Platform: governance", "api": "API reference", "mob": "Any device",
+                 "psi": "Quality: Lighthouse scores", "s8x": "Where it pays off", "s8": "Business value", "s9": "Close"}
 
 
 def run(args):
@@ -43,6 +59,24 @@ def length(path):
     info = subprocess.run([FF, "-hide_banner", "-i", str(path)], capture_output=True, text=True).stderr
     h, m, s = re.search(r"Duration: (\d+):(\d+):([\d.]+)", info).groups()
     return int(h) * 3600 + int(m) * 60 + float(s)
+
+
+SLIDE = "if(lt(t,0.5),-w,min(6,-w+(w+6)*(1-pow(1-(t-0.5)/0.6,3))))"
+
+
+def overlays_chain(base, total, label, chapter):
+    """The 'live product' label (top right) and the chapter card that slides in (top left)."""
+    return (f"[1:v]format=rgba[lab];[{base}][lab]overlay=W-w-34:30[b2];"
+            f"[2:v]format=rgba,fade=t=in:st=0.5:d=0.45:alpha=1,fade=t=out:st=5.4:d=0.5:alpha=1[ch];"
+            f"[b2][ch]overlay=x='{SLIDE}':y=72:eval=frame:shortest=1,format=yuv420p[v]")
+
+
+def encode(scene, source_args, filters, total, label):
+    out = WORK / f"{scene}.mp4"
+    run([*source_args, "-loop", "1", "-t", f"{total:.3f}", "-i", str(MOTION / label), "-loop", "1", "-t", f"{total:.3f}",
+         "-i", str(MOTION / f"chapter_{scene}.png"), "-filter_complex", filters, "-map", "[v]", "-t", f"{total:.3f}", "-r", str(FPS),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", str(out)])
+    return out
 
 
 def live_scene(scene):
@@ -61,19 +95,103 @@ def live_scene(scene):
     target = durations[scene] + LIVE_LEAD + LIVE_TAIL
     stretch = min(max(shown / target, 0.85), 1.5)   # a little faster or slower to meet the voice; then hold the last frame
     total = max(target, shown / stretch)
-    label = MOTION / ("label_fast.png" if waits else "label_live.png")
-    slide = "if(lt(t,0.5),-w,min(6,-w+(w+6)*(1-pow(1-(t-0.5)/0.6,3))))"
     chain = ("".join(f"[p{i}]" for i in range(len(cuts))) + f"concat=n={len(cuts)}:v=1:a=0,setpts=PTS/{stretch:.4f},"
-             f"crop={VIEW_W}:{VIEW_H}:0:0,scale=1920:1080:flags=lanczos,setsar=1,"
-             f"tpad=stop_mode=clone:stop_duration=60,trim=end={total:.3f}[base];"
-             f"[1:v]format=rgba[lab];[base][lab]overlay=W-w-34:30[b2];"
-             f"[2:v]format=rgba,fade=t=in:st=0.5:d=0.45:alpha=1,fade=t=out:st=5.4:d=0.5:alpha=1[ch];"
-             f"[b2][ch]overlay=x='{slide}':y=72:eval=frame:shortest=1,format=yuv420p[v]")
-    out = WORK / f"{scene}.mp4"
-    run(["-i", str(source), "-loop", "1", "-t", f"{total:.3f}", "-i", str(label), "-loop", "1", "-t", f"{total:.3f}", "-i", str(MOTION / f"chapter_{scene}.png"),
-         "-filter_complex", ";".join(parts) + ";" + chain, "-map", "[v]", "-t", f"{total:.3f}", "-r", str(FPS),
-         "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", str(out)])
+             f"crop={VIEW_W}:{VIEW_H}:0:0,scale=1920:1080:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=60,trim=end={total:.3f}[base];"
+             + overlays_chain("base", total, None, None))
+    out = encode(scene, ["-i", str(source)], ";".join(parts) + ";" + chain, total, "label_fast.png" if waits else "label_live.png")
     print(f"{scene}: recorded {raw_length:.1f}s, waits sped up {len(waits)}, shown {shown:.1f}s, speed x{stretch:.2f}, voice {durations[scene]:.1f}s, final {total:.1f}s")
+    return out, LIVE_LEAD
+
+
+def timed_parts(scene, recording, inp=0):
+    """Line each filmed step up with the sentence that names it: step k fills the time from cue k to cue k+1."""
+    starts, raw_length = tour[recording]["starts"], length(RAW / f"{recording}.webm")
+    c, total = cues[scene], durations[scene] + LIVE_LEAD + LIVE_TAIL
+    target = [0.0] + [LIVE_LEAD + x for x in c[1:]] + [total]
+    source = [max(0.0, starts[0] - LIVE_LEAD)] + starts[1:] + [min(raw_length, starts[-1] + total - (LIVE_LEAD + c[-1]))]
+    parts = []
+    for k in range(len(target) - 1):
+        speed = max(0.25, (source[k + 1] - source[k]) / (target[k + 1] - target[k]))
+        parts.append(f"[{inp}:v]trim=start={source[k]:.3f}:end={source[k + 1]:.3f},setpts=(PTS-STARTPTS)/{speed:.4f},fps={FPS}[{recording}{k}]")
+    chain = "".join(f"[{recording}{k}]" for k in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=0,tpad=stop_mode=clone:stop_duration=30,trim=end={total:.3f}"
+    return parts, chain, total
+
+
+def timed_scene(scene):
+    parts, chain, total = timed_parts(scene, scene)
+    filters = ";".join(parts) + f";{chain},crop={VIEW_W}:{VIEW_H}:0:0,scale=1920:1080:flags=lanczos,setsar=1[base];" + overlays_chain("base", total, None, None)
+    out = encode(scene, ["-i", str(RAW / f"{scene}.webm")], filters, total, "label_live.png")
+    print(f"{scene}: timed to {len(cues[scene])} cues, final {total:.1f}s")
+    return out, LIVE_LEAD
+
+
+# -- the two-device scene: the laptop and the phone, each showing its own recording --------------------------------
+LAP = (150, 205, 1120, 630)        # the laptop's screen: x, y, w, h
+PHONE = (1385, 150, 372, 805)      # the phone's screen
+
+
+def device_frames():
+    """One transparent overlay: a laptop lid and base around LAP, a phone bezel around PHONE (corners masked).
+    The phone also gets iOS chrome (phone_chrome.png); the recording sits in the safe area below the Dynamic Island."""
+    im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x, y, w, h = LAP
+    shadow = Image.new("L", im.size, 0)
+    sd = ImageDraw.Draw(shadow)
+    sd.rounded_rectangle([x - 26, y - 26 + 24, x + w + 26, y + h + 60], 30, fill=150)
+    px, py, pw, ph = PHONE
+    sd.rounded_rectangle([px - 16, py - 16 + 24, px + pw + 16, py + ph + 40], 60, fill=170)
+    screens = Image.new("L", im.size, 0)   # the shadow sits under the devices, never over their screens
+    ImageDraw.Draw(screens).rectangle([x, y, x + w - 1, y + h - 1], fill=255)
+    ImageDraw.Draw(screens).rounded_rectangle([px, py, px + pw - 1, py + ph - 1], 46, fill=255)
+    shadow = Image.composite(Image.new("L", im.size, 0), shadow.filter(ImageFilter.GaussianBlur(26)), screens)
+    shade = Image.new("RGBA", im.size, (0, 0, 0, 0)); shade.putalpha(shadow)
+    # laptop: lid (bezel) around the screen, then the base
+    lid = Image.new("RGBA", im.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lid)
+    ld.rounded_rectangle([x - 20, y - 20, x + w + 20, y + h + 26], 22, fill=(16, 20, 28, 255), outline=(70, 90, 120, 255), width=2)
+    ld.rectangle([x, y, x + w - 1, y + h - 1], fill=(0, 0, 0, 0))
+    ld.ellipse([x + w / 2 - 4, y - 13, x + w / 2 + 4, y - 5], fill=(40, 50, 64, 255))
+    ld.polygon([(x - 90, y + h + 26), (x + w + 90, y + h + 26), (x + w + 60, y + h + 52), (x - 60, y + h + 52)], fill=(52, 62, 80, 255))
+    ld.rounded_rectangle([x + w / 2 - 90, y + h + 26, x + w / 2 + 90, y + h + 34], 4, fill=(30, 38, 52, 255))
+    # phone: bezel with rounded screen corners and a camera island
+    ph_layer = Image.new("RGBA", im.size, (0, 0, 0, 0)); pd = ImageDraw.Draw(ph_layer)
+    pd.rounded_rectangle([px - 13, py - 13, px + pw + 13, py + ph + 13], 58, fill=(14, 18, 26, 255), outline=(70, 90, 120, 255), width=2)
+    hole = Image.new("L", im.size, 0)
+    ImageDraw.Draw(hole).rounded_rectangle([px, py, px + pw - 1, py + ph - 1], 46, fill=255)
+    ph_layer.putalpha(Image.composite(Image.new("L", im.size, 0), ph_layer.getchannel("A"), hole))
+    im.alpha_composite(shade); im.alpha_composite(lid); im.alpha_composite(ph_layer)
+    path = WORK / "devices.png"
+    im.save(path)
+    mask = Image.new("L", (pw, ph), 0)   # rounds the phone recording's corners to the screen's
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw - 1, ph - 1], 46, fill=255)
+    mask.save(WORK / "phone_mask.png")
+    chrome(pw, ph).save(WORK / "phone_chrome.png")   # status bar, Dynamic Island and home indicator over the screen
+    return path
+
+
+def mob_scene():
+    lp, lchain, total = timed_parts("mob", "mobd", 1)
+    pp, pchain, _ = timed_parts("mob", "mobp", 2)
+    x, y, w, h = LAP
+    px, py, pw, ph = PHONE
+    frames = device_frames()
+    st, sb = safe_insets(pw)
+    filters = ";".join([f"[0:v]trim=end={total:.3f},setpts=PTS-STARTPTS,fps={FPS}[bg]", *lp, *pp,
+                        f"{lchain},crop={VIEW_W}:{VIEW_H}:0:0,scale={w}:{h}:flags=lanczos,setsar=1[lap]",
+                        f"{pchain},scale={pw}:-2:flags=lanczos,setsar=1,crop={pw}:{ph - st - sb}:0:0,pad={pw}:{ph}:0:{st}:white,format=rgba[ph1]",
+                        f"[7:v]format=rgba[pc]", f"[ph1][pc]overlay=0:0,format=rgba[ph0]", f"[6:v]format=gray[pm]", f"[ph0][pm]alphamerge[pho]",
+                        f"[bg][lap]overlay={x}:{y}[a1]", f"[a1][pho]overlay={px}:{py}[a2]",
+                        f"[3:v]format=rgba[dev]", f"[a2][dev]overlay=0:0[a3]",
+                        f"[4:v]format=rgba[lab]", f"[a3][lab]overlay=W-w-34:30[b2]",
+                        f"[5:v]format=rgba,fade=t=in:st=0.5:d=0.45:alpha=1,fade=t=out:st=5.4:d=0.5:alpha=1[ch]",
+                        f"[b2][ch]overlay=x='{SLIDE}':y=72:eval=frame:shortest=1,format=yuv420p[v]"])
+    out = WORK / "mob.mp4"
+    run(["-i", str(MOTION / "mob.mp4"), "-i", str(RAW / "mobd.webm"), "-i", str(RAW / "mobp.webm"), "-loop", "1", "-t", f"{total:.3f}", "-i", str(frames),
+         "-loop", "1", "-t", f"{total:.3f}", "-i", str(MOTION / "label_live.png"), "-loop", "1", "-t", f"{total:.3f}", "-i", str(MOTION / "chapter_mob.png"),
+         "-loop", "1", "-t", f"{total:.3f}", "-i", str(WORK / "phone_mask.png"),
+         "-loop", "1", "-t", f"{total:.3f}", "-i", str(WORK / "phone_chrome.png"),
+         "-filter_complex", filters, "-map", "[v]", "-t", f"{total:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", str(out)])
+    print(f"mob: laptop + phone, final {total:.1f}s")
     return out, LIVE_LEAD
 
 
@@ -110,20 +228,18 @@ def whoosh(seconds=0.9):
     return (lowpass(noise, 6) - lowpass(noise, 60)) * env
 
 
-def tick():
-    t = np.arange(int(0.03 * SR)) / SR
-    return np.sin(2 * np.pi * 2400 * t) * np.exp(-t / 0.004)
+def shimmer(seconds=2.6):
+    t = np.arange(int(seconds * SR)) / SR
+    return sum(np.sin(2 * np.pi * f * t) * np.exp(-t / 0.9) for f in (1046.5, 1318.5, 1568.0, 2093.0)) / 4 * np.minimum(1, t / 0.05)
 
 
 def sound_bed(total, starts):
     bed = np.zeros(int(total * SR) + SR)
-    at = lambda scene, k: starts[ORDER.index(scene)] + timing[scene]["lead"] + cues[scene][k]
-    # opening: the stopwatch ticks fast, a soft hit when it stops at the measured recovery, a deeper one on the logo
-    stop = at("s1", 0) + 1.5
-    for k in np.arange(0.35, stop, 0.085):
-        add(bed, k, tick(), 0.045)
-    add(bed, stop, boom(1.6), 0.18)
-    add(bed, at("s1", 3) - 0.05, boom(2.8), 0.28)
+    lead = lambda scene: timing[scene]["lead"] if scene in timing else LIVE_LEAD
+    at = lambda scene, k: starts[ORDER.index(scene)] + lead(scene) + cues[scene][k]
+    # opening: a deep hit as the logo appears, a shimmer as the star crosses it (no whooshes between scenes)
+    add(bed, 0.55, boom(2.8), 0.26)
+    add(bed, 0.65, shimmer(), 0.05)
     # where it pays off: tension under "without", released when the agents take over
     t0, t2 = at("s8x", 0), at("s8x", 2)
     d = t2 - t0
@@ -148,10 +264,8 @@ def sound_bed(total, starts):
         add(bed, pos, sig * env, 0.028)
         pos += bar
         k += 1
-    for s in starts[1:]:
-        add(bed, s - 0.45, whoosh(), 0.09)
     add(bed, at("s9", 5) - 0.05, boom(2.8), 0.22)
-    bed *= np.clip((total - np.arange(len(bed)) / SR) / 3.0, 0, 1) * np.clip(np.arange(len(bed)) / SR / 0.6, 0, 1)
+    bed *= np.clip((total - np.arange(len(bed)) / SR) / 3.0, 0, 1) * np.clip(np.arange(len(bed)) / SR / 0.3, 0, 1)
     stereo = np.stack([bed, bed], axis=1)
     path = WORK / "bed.wav"
     with wave.open(str(path), "wb") as w:
@@ -196,11 +310,11 @@ def caption_pieces(text, start, end):
     return out
 
 
-READABLE = [("Two forty seven, A.M.", "2:47 a.m."), ("two forty seven, A.M.", "2:47 a.m."), ("GPT 4.1 mini", "GPT-4.1 mini"),
-            ("app dot js", "app.js"), ("line forty nine", "line 49"), ("one hundred incidents", "100 incidents"), ("four hours", "4 hours"),
+READABLE = [("Two forty seven, A.M.", "2:47 a.m."), ("two forty seven, A.M.", "2:47 a.m."), ("app dot js", "app.js"),
+            ("line forty nine", "line 49"), ("one hundred incidents", "100 incidents"), ("four hours", "4 hours"),
             ("thirty percent", "30%"), ("about seven thousand two hundred dollars", "about $7,200"), ("around seventy.", "around $70."),
             ("about seventy dollars", "about $70"), ("ten percent", "10%"), ("Fifty simultaneous", "50 simultaneous"),
-            ("Eighty seconds", "80 seconds"), ("eighty seconds", "80 seconds")]
+            ("Eighty seconds", "80 seconds"), ("eighty seconds", "80 seconds"), ("fourteen", "14"), ("L L M S dot text", "llms.txt")]
 
 
 def readable(text):
@@ -209,8 +323,8 @@ def readable(text):
     return text
 
 
-def build_captions(starts):
-    from PIL import Image, ImageDraw, ImageFont
+def build_captions(starts, total):
+    from PIL import ImageFont
     caps = []
     for i, scene in enumerate(ORDER):
         base = starts[i] + segments[scene][1]
@@ -230,7 +344,7 @@ def build_captions(starts):
             if txt:
                 w = f.getlength(txt)
                 d = ImageDraw.Draw(im)
-                d.rounded_rectangle([960 - w / 2 - 26, 14, 960 + w / 2 + 26, CAP_H - 14], 16, fill=(8, 10, 24, 200))
+                d.rounded_rectangle([960 - w / 2 - 31, 9, 960 + w / 2 + 31, CAP_H - 9], 18, fill=PANEL + (255,), outline=(255, 255, 255, 30), width=2)
                 d.text((960, CAP_H / 2), txt, font=f, fill=(250, 250, 252, 255), anchor="mm")
             cache[txt] = im.tobytes()
         return cache[txt]
@@ -249,9 +363,9 @@ def build_captions(starts):
     return out
 
 
-def chapters_file(starts):
+def chapters_file(starts, total):
     meta = WORK / "chapters.txt"
-    rows = [";FFMETADATA1", "title=Behave Kyndryl: agentic incident resolution on Microsoft Azure"]
+    rows = [";FFMETADATA1", "title=Behave Kyndryl: agentic incident resolution on Microsoft Azure (Team HacKyn)"]
     bounds = starts[1:] + [total]
     for scene, a, b in zip(ORDER, starts, bounds):
         rows += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={int(a * 1000)}", f"END={int(b * 1000)}", f"title={CHAPTER_NAMES[scene]}"]
@@ -262,7 +376,11 @@ def chapters_file(starts):
 # -- build ----------------------------------------------------------------------------------------------------
 segments = {}
 for scene in ORDER:
-    if scene in timing:
+    if scene == "mob":
+        segments[scene] = mob_scene()
+    elif scene in TIMED:
+        segments[scene] = timed_scene(scene)
+    elif scene in timing:
         segments[scene] = (MOTION / f"{scene}.mp4", timing[scene]["lead"])
     else:
         segments[scene] = live_scene(scene)
@@ -273,9 +391,10 @@ for i in range(1, len(ORDER)):
     starts.append(acc)
 total = starts[-1] + lengths[-1]
 bed = sound_bed(total, starts)
-captions = build_captions(starts)
-chapters = chapters_file(starts)
+captions = build_captions(starts, total)
+chapters = chapters_file(starts, total)
 
+# join the scenes in groups (keeps each ffmpeg graph small), then add voice, bed and captions in one pass
 inputs, graph = [], []
 for scene in ORDER:
     inputs += ["-i", str(segments[scene][0])]
@@ -285,7 +404,7 @@ inputs += ["-i", str(bed), "-i", str(captions), "-i", str(chapters)]
 prev = "[0:v]"
 for i in range(1, len(ORDER)):
     out = f"[x{i}]" if i < len(ORDER) - 1 else "[vx]"
-    graph.append(f"{prev}[{i}:v]xfade=transition={TRANSITIONS[i - 1]}:duration={XF}:offset={starts[i]:.3f}{out}")
+    graph.append(f"{prev}[{i}:v]xfade=transition={INTO.get(ORDER[i], 'smoothleft')}:duration={XF}:offset={starts[i]:.3f}{out}")
     prev = out
 n = len(ORDER)
 graph.append(f"[{2 * n + 1}:v]format=rgba,fps={FPS}[cap];[vx][cap]overlay=0:H-h-6:eof_action=pass,format=yuv420p[v]")
@@ -294,8 +413,14 @@ for i, scene in enumerate(ORDER):
     graph.append(f"[{n + i}:a]aresample={SR},aformat=channel_layouts=stereo,adelay=delays={ms}:all=1[a{i}]")
 graph.append("".join(f"[a{i}]" for i in range(n)) + f"[{2 * n}:a]amix=inputs={n + 1}:normalize=0:duration=longest,"
              f"atrim=0:{total:.3f},alimiter=limit=0.95[a]")
-run([*inputs, "-filter_complex", ";".join(graph), "-map", "[v]", "-map", "[a]", "-map_metadata", str(2 * n + 2), "-map_chapters", str(2 * n + 2), "-t", f"{total:.3f}", "-r", str(FPS),
-     "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
-     "-movflags", "+faststart", str(OUTPUT)])
+master = WORK / "master.mp4"
+run([*inputs, "-filter_complex", ";".join(graph), "-map", "[v]", "-map", "[a]", "-map_metadata", str(2 * n + 2), "-map_chapters", str(2 * n + 2),
+     "-t", f"{total:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+     "-ar", str(SR), "-movflags", "+faststart", str(master)])
+# the delivery file: two-pass, sized for the submission (about 95 MB at most)
+budget = int(min(3200, (95 * 8 * 1024) / total - 160))   # video kbit/s, leaving 160 kbit/s for audio
+for p in (1, 2):
+    run(["-i", str(master), "-map", "0", "-c:v", "libx264", "-preset", "slow", "-b:v", f"{budget}k", "-pass", str(p), "-passlogfile", str(WORK / "pass"),
+         "-pix_fmt", "yuv420p", *(["-an", "-f", "null", "/dev/null"] if p == 1 else ["-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(OUTPUT)])])
 print("scene starts:", {s: round(t, 1) for s, t in zip(ORDER, starts)})
-print(f"VIDEO {OUTPUT} {length(OUTPUT):.1f}s")
+print(f"VIDEO {OUTPUT} {length(OUTPUT):.1f}s, {OUTPUT.stat().st_size / 1e6:.1f} MB, video {budget} kbit/s")

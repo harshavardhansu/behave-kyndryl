@@ -18,6 +18,7 @@ import jwt
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
+from starlette.middleware.gzip import GZipMiddleware
 from pydantic import Field, ValidationError
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError
@@ -27,7 +28,7 @@ from .domain import ActionInput, DataClassification, EvidenceInput, IncidentInpu
 from .payment_sandbox import PaymentSandboxControl, PaymentSandboxControlAdapter
 from .providers import Assessment, ProviderError, configured_provider, validate_references
 from .seed import fresh_workspace, real_workspace, seed_workspace
-from . import platform_status, real_views
+from . import model_tiers, platform_status, real_views
 from .dependency_inventory import inventory as dependency_inventory
 from .ai_client import AIBudget, AIUnavailable, ai_configured, key_mode
 from .foundry_agents import get_all_agents
@@ -150,7 +151,10 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
             pause_interrupted(state)
             ensure_services(state, Projects.load(), now())  # connected projects (projects.json) appear in the service catalog
         database.mutate(recover)
-        if config.foundry_auto_sync and isinstance(application.state.mission_brain, FoundryBrain) and not database.read().get("foundryAgents"):
+        recorded = database.read().get("foundryAgents") or {}
+        # Sync when no agents exist yet, or when an agent was created on a different model than its tier now uses.
+        stale = not recorded or any((entry or {}).get("model") != model_tiers.deployment(config, role) for role, entry in recorded.items())
+        if config.foundry_auto_sync and isinstance(application.state.mission_brain, FoundryBrain) and stale:
             def sync_agents() -> None:
                 try:
                     results = application.state.mission_brain.agents.provision()
@@ -175,6 +179,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
         openapi_url="/api/openapi.json",
         swagger_ui_parameters={"syntaxHighlight.theme": "monokai", "tryItOutEnabled": True},
     )
+    application.add_middleware(GZipMiddleware, minimum_size=1024)   # the web bundle and JSON travel compressed
     application.state.store = database
     configure_connectors(config)  # connectors and task storage follow this application's settings
     knowledge_search.configure(config)  # organizational memory in Azure AI Search (when configured)
@@ -194,6 +199,11 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
         application.state.mission_brain.sandbox = application.state.sandbox_control
     sandbox_operation_lock = Lock()
     rate_buckets: dict[str, deque] = defaultdict(deque)
+
+    def public_block(action: str):
+        """Shared, open judge site: refuse actions that would damage the workspace for everyone else."""
+        if config.public_demo:
+            raise HTTPException(403, f"{action} is turned off on the public judge site, so the shared workspace stays intact for every visitor.")
     jwks = jwt.PyJWKClient(f"https://login.microsoftonline.com/{config.azure_tenant_id}/discovery/v2.0/keys", cache_keys=True, timeout=5) if config.mode == "production" else None
 
     @application.middleware("http")
@@ -201,11 +211,12 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
         host = request.url.hostname or ""
         if config.mode == "demo" and host not in {"localhost", "127.0.0.1", "::1", "testserver"}:
             extra_hosts = {item.strip().lower() for item in config.demo_hosts.split(",") if item.strip()}
-            if host.lower() not in extra_hosts or not config.require_platform_auth:
+            if host.lower() not in extra_hosts or not (config.require_platform_auth or config.public_demo):
                 return JSONResponse(status_code=403, content={"detail": "Demo access is restricted to loopback hosts."})
             # Behind Azure Container Apps sign-in: every request except the health probe must carry the
-            # signed-in user that the platform adds (and strips from client requests).
-            if request.url.path != "/api/v1/health" and not request.headers.get("x-ms-client-principal-id"):
+            # signed-in user that the platform adds (and strips from client requests). The public judge site has no
+            # platform sign-in; its protection is the blocked actions below plus the AI budget and rate limits.
+            if config.require_platform_auth and request.url.path != "/api/v1/health" and not request.headers.get("x-ms-client-principal-id"):
                 return JSONResponse(status_code=401, content={"detail": "Sign in required."})
         origin = request.headers.get("origin", "")
         if request.method not in {"GET", "HEAD", "OPTIONS"}:
@@ -225,7 +236,9 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
         bucket.append(timestamp)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Cache-Control"] = "no-store"
+        # Hashed build files never change under the same name: let browsers keep them. Everything else stays uncached.
+        # A response that sets its own caching rule (the workspace snapshot's ETag) keeps it.
+        response.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable" if request.url.path.startswith("/assets/") else "no-store")
         response.headers["Referrer-Policy"] = "same-origin"
         return response
 
@@ -274,13 +287,19 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
 
     Auth = Annotated[dict, Depends(authenticated)]
 
+    workspace_kind = {"value": "demo", "at": -1e9}
+
     @application.get("/api/v1/health")
     def health():
+        """Liveness and readiness probe: must answer fast even while a mission is writing to the database.
+        It checks that the database answers; the workspace kind (a full read) is refreshed at most once a minute."""
         result = {"status": "ok", "database": "AVAILABLE", "mode": config.mode,
                   "execution": "Tool Gateway: Payment API sandbox and opted-in pull requests only, after a separate human approval"}
         try:
             database.check_health()
-            result["workspace"] = database.read().get("workspaceKind", "demo")
+            if monotonic() - workspace_kind["at"] > 60:
+                workspace_kind.update(value=database.read().get("workspaceKind", "demo"), at=monotonic())
+            result["workspace"] = workspace_kind["value"]
         except SQLAlchemyError:
             return JSONResponse(status_code=503, content={**result, "status": "unavailable", "database": "UNAVAILABLE"})
         return result
@@ -312,8 +331,12 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
         database.mutate(lambda state: audit(state, auth["user"], "Signed out", auth["user"]["id"]))
         return {"message": "Signed out."}
 
+    def public_json(data: dict) -> Response:
+        """JSON for the site with model deployment names shown as their tier."""
+        return Response(model_tiers.public_text(config, json.dumps(data, default=str)), media_type="application/json")
+
     @application.get("/api/v1/workspace")
-    def snapshot(auth: Auth):
+    def snapshot(request: Request, auth: Auth):
         require(auth["user"], "read")
         state = database.read()
         state.pop("idempotency", None)
@@ -349,7 +372,17 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
         state["gateway"] = sorted(state.get("gateway", []), key=lambda entry: entry["startedAt"], reverse=True)[:50]
         state["audit"].sort(key=lambda event: event["timestamp"], reverse=True)
         state["incidents"].sort(key=lambda incident: incident["detectedAt"], reverse=True)
-        return state
+        # The browser polls this snapshot. An ETag lets an unchanged snapshot come back as an empty 304
+        # instead of the whole workspace again ("as of" time is left out of the tag so it does not defeat it).
+        # The site names the model tier, never the deployment (model_tiers.public_text).
+        stamp = state.pop("snapshotAt", None)
+        tag = '"' + hashlib.sha256(json.dumps(state, sort_keys=True, default=str).encode()).hexdigest()[:32] + '"'
+        if stamp is not None:
+            state["snapshotAt"] = stamp
+        headers = {"ETag": tag, "Cache-Control": "private, no-cache"}
+        if request.headers.get("if-none-match") == tag:
+            return Response(status_code=304, headers=headers)
+        return Response(model_tiers.public_text(config, json.dumps(state, default=str)), media_type="application/json", headers=headers)
 
     @application.get("/api/v1/gateway")
     def gateway_catalog(auth: Auth):
@@ -394,7 +427,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
     @application.get("/api/v1/foundry/agents")
     def list_foundry_agents(auth: Auth):
         require(auth["user"], "read")
-        return foundry_agent_status(config, database)
+        return public_json(foundry_agent_status(config, database))
 
     class FoundrySyncInput(StrictModel):
         roles: list[str] = Field(default_factory=list, max_length=14)
@@ -404,6 +437,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
     def sync_foundry_agents(payload: FoundrySyncInput, auth: Auth):
         """Create or update the agents in the Azure AI Foundry project (needs Microsoft Entra sign-in)."""
         require(auth["user"], "admin:write")
+        public_block("Re-creating the Foundry agents")
         service = application.state.mission_brain.agents if hasattr(application.state.mission_brain, "agents") else FoundryAgentService(config, database)
         try:
             results = service.provision(payload.roles or None, payload.force)
@@ -411,7 +445,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
             raise HTTPException(503, str(error)) from None
         created = [item for item in results if item["action"] != "unchanged"]
         database.mutate(lambda state: audit(state, auth["user"], "Foundry agents synced", "foundry", next_state=f"{len(created)} created or updated, {len(results) - len(created)} unchanged"))
-        return {**foundry_agent_status(config, database), "results": results}
+        return public_json({**foundry_agent_status(config, database), "results": results})
 
     @application.post("/api/v1/incidents", status_code=201)
     def create_incident(payload: IncidentInput, auth: Auth):
@@ -577,6 +611,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
         Backs up the current data first. Demo mode only.
         """
         require(auth["user"], "admin:write")
+        public_block("Clearing the workspace")
         if config.mode != "demo":
             raise HTTPException(403, "Demo data can only be reset in demo mode.")
         if config.workspace == "real" and payload.mode != "real":
@@ -588,6 +623,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
         target_state = real_workspace(config.mode) if payload.mode == "real" else fresh_workspace() if is_fresh else seed_workspace(True)
         ensure_services(target_state, Projects.load(), now())
         database.reset(target_state)
+        workspace_kind["at"] = -1e9  # the health check reports the new workspace kind straight away
         knowledge_search.refresh(lambda: database.read()["knowledge"])
         action_name = {"real": "Real workspace initialized", "fresh": "Fresh workspace initialized"}.get(payload.mode, "Demo data reset")
         next_state = {"real": "Real workspace (no demonstration records)", "fresh": "Fresh workspace (demo activities cleared)"}.get(payload.mode, "Fresh demo stories")
@@ -1037,6 +1073,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
     @application.put("/api/v1/admin/policy")
     def update_policy(payload: PolicyInput, auth: Auth):
         require(auth["user"], "admin:write")
+        public_block("Changing the workspace policy")
 
         def update(state: dict):
             previous = json.dumps(state["policy"])
@@ -1199,6 +1236,8 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
         state = database.read()
         incident = find(state, "incidents", incident_id)
         mission = pick_mission(state, incident_id)
+        if mission:
+            mission = json.loads(model_tiers.public_text(config, json.dumps(mission, default=str)))
         pdf_bytes = generate_mission_report_pdf(incident, mission, state) if mission else generate_incident_resolution_pdf(incident, state)
         database.mutate(lambda s: audit(s, auth["user"], "Resolution report PDF exported", incident_id))
         return Response(
@@ -1236,6 +1275,8 @@ def create_app(settings: Settings | None = None, store: Store | None = None, san
             candidate = (static_root / full_path).resolve()
             if full_path and candidate.is_file() and candidate.is_relative_to(static_root):
                 return FileResponse(candidate)
+            if Path(full_path).suffix:   # a missing file (robots.txt, ard.json, ...) is a 404, not the app's HTML
+                return JSONResponse(status_code=404, content={"detail": "Not found."})
             return FileResponse(static_root / "index.html")
 
     return application
