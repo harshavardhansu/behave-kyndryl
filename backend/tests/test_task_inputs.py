@@ -3,6 +3,7 @@
 import io
 import stat
 import zipfile
+from datetime import datetime, timedelta, timezone
 
 import pytest
 from fastapi.testclient import TestClient
@@ -82,7 +83,7 @@ def client():
 def new_task(client, **extra) -> str:
     body = {"title": "Employee list page fails with a server error", "description": "Opening the employee list returns a 500 error since this morning for every user.",
             "severity": "High", "environment": "Production", "service": "hr-portal", "impact": "Nobody in HR can see the employee list.",
-            "detectedAt": "2026-11-14T09:15:00+00:00", **extra}
+            "detectedAt": (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat(timespec="seconds"), **extra}  # recent, so it falls in the 7-day trends
     response = client.post("/api/v1/incidents", json=body)
     assert response.status_code == 201, response.text
     return response.json()["id"]
